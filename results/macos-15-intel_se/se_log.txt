@@ -1,0 +1,20 @@
+機種 iPhone SE (3rd generation) / iOS 26.2 (23C54)
+[    0s se] == タイトル
+[   47s se] 環境 {"dpr": 2, "inner": [375, 549], "screen": [375, 667], "vv": [375, 549], "coarse": true, "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1"}
+[   96s se] 音の状態 AudioContext=running
+[  102s se] イベントCGの項目 なし（未解放）
+[  122s se] -- タイトル OK
+[  122s se] == プロローグ
+[  284s se] 文章の流れる速さ 毎秒22px
+[  353s se] -- プロローグ NG ボタンが出てこない: #pskip
+[  353s se] == 第一章の戦闘
+[  481s se] -- 第一章の戦闘 NG ボタンが出てこない: #msg .txt
+[  481s se] まとめ {
+ "結果": {
+  "タイトル": "OK",
+  "プロローグ": "NG ボタンが出てこない: #pskip",
+  "第一章の戦闘": "NG ボタンが出てこない: #msg .txt"
+ },
+ "エラー": [],
+ "配置": {}
+}
