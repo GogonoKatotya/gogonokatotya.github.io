@@ -1,0 +1,22 @@
+機種 iPhone SE (3rd generation) / iOS 26.2 (23C54)
+[    0s se] == タイトル
+[   15s se] 環境 {"dpr": 2, "inner": [375, 549], "screen": [375, 667], "vv": [375, 549], "coarse": true, "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1"}
+[   43s se] 音の状態 AudioContext=running
+[   63s se] イベントCGの項目 なし（未解放）
+[   88s se] -- タイトル OK
+[   88s se] == プロローグ
+[  164s se] 文章の流れる速さ 毎秒20px
+[  372s se] -- プロローグ NG 会話が進まない（最後の台詞：ここが第七部隊…。僕の初めての任務だ。）
+[  372s se] == 第一章の戦闘
+[  541s se] -- 第一章の戦闘 NG 会話が進まない（最後の台詞：あれは……！）
+[  541s se] まとめ {
+ "結果": {
+  "タイトル": "OK",
+  "プロローグ": "NG 会話が進まない（最後の台詞：ここが第七部隊…。僕の初めての任務だ。）",
+  "第一章の戦闘": "NG 会話が進まない（最後の台詞：あれは……！）"
+ },
+ "エラー": [],
+ "配置": {}
+}
+落ちた記録 ExcUserFault_MobileSafari-2026-12-18-153212.ips {"is_simulated":1,"app_name":"MobileSafari","timestamp":"2026-12-18 15:32:12.00 +0000","app_version":"26.2","slice_uuid":"cebbdbfa-f927-36b9-82f8-1fa9bfb836aa","build_version":"8623.1.14.10.9","platform":7,"bundleID":"com.apple.mobilesafari","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"macOS 15.8.3 (24H241)","roots_installed":0,"name":"MobileSafari","incident_id":"CCBE570B-26BD-443D-A5D8-CE3C12BDCEFC"} {   "uptime" : 530,   "procRole" : "Unspecified",   "version" : 2,   "userID" : 501,   "deployVersion" : 210,   "modelCode" : "Macmini6,2",   "coalitionID" : 892,   "osVersion" : {     "train" : "macOS 15.8.3",     "build" : "24H241",     "releaseType" : "User"   },   "captureTime" : "2026-12-18 15:21:31.2749 +0000",   "codeSigningMonitor" : 0,   "incident" : "CCBE570B-26BD-443D-A5D8-CE3C12BDCEFC",   "pid" : 4813,   "cpuType" : "X86-64",   "roots_installed" : 0,   "bug_type" : "309",   "procLaunch" : "2026-12-18 15:21:24.4033 +0000",   "procStartAbsTime" : 532631996656,   "procName" : "MobileSafari",   "procPath" : "\/Volumes\/VOLUME\/*\/MobileSafari.app\/MobileSafari",   "bundleInfo" : {"CFBundleShortVersionString":"26.2","CFBundleVersion":"8623.1.14.10.9","CFBundleIdentifier":"com.apple.mobilesafari"},   "storeInfo" : {"deviceIdentifierForVendor":"7C3764E2-6BCB-5DC7-9BF0-2C816D52453B","thirdParty":true},   "parentProc" : "launchd_sim",   "parentPid" : 1515,   "coalitionName" : "com.apple.CoreSimulator.SimDevice.677D7FDC-B4CD-4A3E-94E5-F4E91D4D3319
+落ちた記録 com.apple.WebKit.GPU-2026-12-18-153213.ips {"app_name":"com.apple.WebKit.GPU","timestamp":"2026-12-18 15:32:13.00 +0000","app_version":"","slice_uuid":"7ca1076c-d315-33d4-87cc-9f03a302c839","build_version":"8623.1.14.10.9","platform":7,"bundleID":"com.apple.WebKit.GPU","share_with_app_devs":0,"is_first_party":1,"bug_type":"309","os_version":"macOS 15.8.3 (24H241)","roots_installed":0,"name":"com.apple.WebKit.GPU","incident_id":"C2C618C9-8D41-4B8F-83ED-421E7A346A13"} {   "uptime" : 800,   "procRole" : "Foreground",   "version" : 2,   "userID" : 501,   "deployVersion" : 210,   "modelCode" : "Macmini6,2",   "coalitionID" : 892,   "osVersion" : {     "train" : "macOS 15.8.3",     "build" : "24H241",     "releaseType" : "User"   },   "captureTime" : "2026-12-18 15:25:52.2619 +0000",   "codeSigningMonitor" : 0,   "incident" : "C2C618C9-8D41-4B8F-83ED-421E7A346A13",   "pid" : 8479,   "cpuType" : "X86-64",   "roots_installed" : 0,   "bug_type" : "309",   "procLaunch" : "2026-12-18 15:24:05.7990 +0000",   "procStartAbsTime" : 693947043838,   "procExitAbsTime" : 794485796199,   "procName" : "com.apple.WebKit.GPU",   "procPath" : "\/Volumes\/VOLUME\/*\/com.apple.WebKit.GPU",   "bundleInfo" : {"CFBundleVersion":"8623.1.14.10.9","CFBundleIdentifier":"com.apple.WebKit.GPU"},   "parentProc" : "launchd_sim",   "parentPid" : 1515,   "coalitionName" : "com.apple.CoreSimulator.SimDevice.677D7FDC-B4CD-4A3E-94E5-F4E91D4D3319",   "crashReporterKey" : "EBA2F0FF-0568-E2EF-C21A-33832E39C27C",   "appleIntelligenceStatus" : {"reasons":["country
