@@ -13,10 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-15-intel, dev: normal, ios: '26', m: mask}
-          - {os: macos-15-intel, dev: normal, ios: '26', m: nomask}
-          - {os: macos-15-intel, dev: se, ios: '26', m: mask}
-          - {os: macos-15-intel, dev: se, ios: '26', m: nomask}
+          - {os: macos-15-intel, dev: normal, ios: '26', m: a}
+          - {os: macos-15-intel, dev: normal, ios: '26', m: b}
+          - {os: macos-15-intel, dev: se, ios: '26', m: a}
+          - {os: macos-15-intel, dev: se, ios: '26', m: b}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     steps:
@@ -27,7 +27,7 @@ jobs:
           sudo safaridriver --enable
       - name: Test
         timeout-minutes: 65
-        run: python3 -u mac.py ${{ matrix.dev }} 1500 ${{ matrix.ios }} ${{ matrix.m }}
+        run: python3 -u mac.py ${{ matrix.dev }} 1500 ${{ matrix.ios }}
       - name: Save results
         if: always()
         run: |

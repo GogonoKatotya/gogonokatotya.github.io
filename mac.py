@@ -74,6 +74,6 @@ finally:
   import glob
   for f in glob.glob(os.path.expanduser('~/Library/Logs/DiagnosticReports/*')):
     print('落ちた記録',os.path.basename(f),flush=True)
-    if 'Safari' in f or 'WebContent' in f or 'WebKit' in f:LOG.append('落ちた記録 '+os.path.basename(f)+' '+open(f,errors='replace').read()[:1500].replace('\n',' '))
+    if 'Safari' in f or 'WebContent' in f or 'WebKit' in f:LOG.append('落ちた記録 '+os.path.basename(f)+' '+open(f,errors='replace').read()[:400].replace('\n',' '));tx=open(f,errors='replace').read();import re;LOG.append('  理由 '+' '.join(re.findall(r'"(?:exception|termination|asi)" *: *\{[^}]*\}',tx))[:900]+' 時刻 '+' '.join(re.findall(r'"(?:captureTime|procLaunch)" *: *"[^"]*"',tx)))
   drv.terminate();open(OUT+'/'+which+'_log.txt','w').write('\n'.join(LOG)+'\n')
 sys.exit(code)
