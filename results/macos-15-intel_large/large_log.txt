@@ -1,0 +1,41 @@
+機種 iPhone 16 Pro Max / iOS 18.6 (22G86)
+[    0s large] == タイトル
+[   46s large] 環境 {"dpr": 3, "inner": [440, 760], "screen": [440, 956], "vv": [440, 760], "coarse": true, "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1"}
+[   83s large] 音の状態 AudioContext=running
+[  101s large] イベントCGの項目 なし（未解放）
+[  126s large] -- タイトル OK
+[  126s large] == プロローグ
+[  379s large] -- プロローグ OK 台詞2
+[  379s large] == セーブとロード
+[  517s large] -- セーブとロード NG 台詞が違う：セーブ時「本当は、外までお迎えに出るつも」→ロード後「本当は、外までお迎えに出るつもりだったんですけど……間に合いませんでした。」
+[  517s large] == 第一章の戦闘
+[  593s large] 戦闘1 ターン1 noa:38/38 celestia:33/33 nasha:18/18 e1:14/14 e2:14/14 e3:14/14
+[  647s large] ▲配置 行動の選択 画面外 戦闘  「薙ぎ払いTP5なし」 17,725,135,771 / 440,760
+[  733s large] 戦闘1 ターン2 noa:26/38 celestia:33/33 nasha:18/18 e1:14/14 e2:14/14 e3:14/14
+[  757s large] ▲配置 スクロールしないと押せない 戦闘「この向きで薙ぎ払う」
+[  868s large] 戦闘1 ターン3 noa:34/38 celestia:33/33 nasha:18/18 e3:7/14 r1:14/14 r2:14/14
+[  876s large] 途中で開き直す
+[  954s large] 戦闘1 ターン4 noa:30/38 celestia:33/33 nasha:18/18 r1:14/14 r2:14/14
+[ 1012s large] 戦闘1 ターン5 noa:26/38 celestia:29/33 nasha:18/18 r1:1/14 r2:1/14
+[ 1043s large] 戦闘2 ターン1 noa:38/38 celestia:33/33 nasha:18/18 b1:90/90 s1:14/14 s2:14/14
+[ 1096s large] 戦闘2 ターン2 noa:38/38 celestia:16/33 nasha:18/18 b1:90/90 s1:14/14 s2:14/14
+[ 1136s large] 戦闘2 ターン3 noa:38/38 celestia:11/33 nasha:18/18 b1:75/90 s1:7/14 s2:14/14
+[ 1164s large] 戦闘2 ターン4 noa:34/38 celestia:10/33 nasha:18/18 b1:60/90 s2:14/14
+[ 1190s large] 戦闘2 ターン5 noa:34/38 celestia:5/33 nasha:18/18 b1:49/90 s2:7/14
+[ 1213s large] 戦闘2 ターン6 noa:34/38 celestia:17/33 nasha:18/18 b1:44/90
+[ 1249s large] 戦闘2 ターン7 noa:34/38 celestia:15/33 nasha:2/18 b1:28/90
+[ 1282s large] 戦闘2 ターン8 noa:34/38 celestia:15/33 b1:8/90
+[ 1316s large] -- 第一章の戦闘 OK 勝利（ターン8、途中再開OK）
+[ 1316s large] まとめ {
+ "結果": {
+  "タイトル": "OK",
+  "プロローグ": "OK 台詞2",
+  "セーブとロード": "NG 台詞が違う：セーブ時「本当は、外までお迎えに出るつも」→ロード後「本当は、外までお迎えに出るつもりだったんですけど……間に合いませんでした。」",
+  "第一章の戦闘": "OK 勝利（ターン8、途中再開OK）"
+ },
+ "エラー": [],
+ "配置": {
+  "画面外 戦闘  「薙ぎ払いTP5なし」 17,725,135,771 / 440,760": "行動の選択",
+  "スクロールしないと押せない 戦闘「この向きで薙ぎ払う」": "戦闘"
+ }
+}
