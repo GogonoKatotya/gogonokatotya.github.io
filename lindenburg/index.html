@@ -112,6 +112,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #pbg{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.04);opacity:0;transition:opacity 2s ease-out,transform 70s linear}
 #pro.run #pbg{transform:scale(1);opacity:1}
 #pshade{position:absolute;inset:0;background:linear-gradient(#000b,#000c 35%,#000c 70%,#000e);opacity:0;transition:opacity 3.5s ease-in-out}
+#pwin{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 64px,#000 112px);mask-image:linear-gradient(transparent 64px,#000 112px)}
 #pscroll{position:absolute;left:0;right:0;top:100%;padding:0 8%;text-align:center;font-size:clamp(13px,4vw,17px);font-weight:500;line-height:2.1;letter-spacing:.06em;text-shadow:0 0 10px #000,0 1px 3px #000}
 #pscroll p{margin:0 0 2.4em}#pscroll span{display:block;white-space:nowrap}
 #pscroll .big{font-size:1.18em;font-weight:700;letter-spacing:.08em}
@@ -287,10 +288,13 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 #mtab button.on{background:#ffcf6e;color:#2a2620}
 #mtab #mclose{flex:.7;background:#0000;border:1px solid #fff4}
 #slots{overflow-y:auto;padding:8px 10px 12px;display:flex;flex-direction:column;gap:6px}
-.slot{display:grid;grid-template-columns:62px 1fr auto;gap:2px 8px;text-align:left;padding:9px 10px;border-radius:9px;background:#f4efe3;color:#2a2620;min-height:52px}
-.slot b{grid-row:span 2;align-self:center;font-size:13px}
-.slot .sl{font-size:13px;font-weight:700}.slot .st2{font-size:11px;color:#8d7a58;justify-self:end}
-.slot .ln{grid-column:2/4;font-size:12px;color:#5a4630;overflow:hidden;line-height:1.6;min-height:1.6em;white-space:nowrap;text-overflow:ellipsis}
+.slot{flex:none;height:60px;overflow:hidden;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 8px;align-content:center;text-align:left;padding:9px 10px;border-radius:9px;background:#f4efe3;color:#2a2620;min-height:52px}
+.slot b{grid-row:1/3;align-self:center;font-size:13px}
+.slot .sl{font-size:13.5px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.slot.empty b{grid-row:1}.slot.empty .sl{align-self:center}
+.slot .sb{grid-column:2/4;font-size:12px;font-weight:700;color:#7a5f38;overflow:hidden;line-height:1.5;white-space:nowrap;text-overflow:ellipsis}
+.slot .st2{font-size:11px;color:#8d7a58;justify-self:end}
+.slot .ln{grid-column:2/4;font-size:12px;color:#5a4630;overflow:hidden;line-height:1.6;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:374px){.slot .sl{font-size:12.5px}.slot .st2{font-size:10px}.slot{grid-template-columns:36px minmax(0,1fr) auto;column-gap:6px}}
 .slot.empty{background:#3a3328;color:#bfb6a4}
 
 #mnote{padding:8px 12px 0;font-size:12px;color:#cfc6b0;line-height:1.6}
@@ -443,6 +447,7 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #cgf.hid .bar,#cgf.hid .dn{display:none}
 #bcInfo .t-btns{gap:8px}#bcInfo .t-btn{white-space:nowrap;padding-left:12px;padding-right:12px;letter-spacing:.08em}
 .bsus{font-style:normal;color:#a8352a;font-weight:700}
+.nb{display:inline-block}
 .bnote{font-size:12.5px;line-height:1.7;color:#6a5a48;text-align:center;margin:0 0 14px}
 .blist{width:100%;max-width:420px;flex:1;overflow:auto}
 .brow{appearance:none;font:inherit;display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid #d9c49a;background:#fffdf8;margin-bottom:10px;cursor:pointer;text-align:left;color:inherit}
@@ -486,7 +491,7 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 
   <div id="pro" class="scene">
     <div id="pbg"></div><div id="pshade"></div>
-    <div id="pscroll">
+    <div id="pwin"><div id="pscroll">
       <p><span>この世界には、</span><span>いくつもの種族が生きている。</span></p>
       <p><span>大地に暮らす人間。</span><span>天上に住まう天使。</span><span>渓谷に棲む竜族。</span><span>そして、地の底に国をつくる悪魔族。</span></p>
       <p><span>悪魔が地上に姿を見せることは、</span><span>長らくなかった。</span><span>人々が恐れていたのは、</span><span>悪魔の魔力が獣に宿った「魔獣」</span><span>くらいのものだった。</span></p>
@@ -496,7 +501,7 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
       <p><span>だが、彼に下された辞令は――</span></p>
       <p class="big"><span>城塞都市リンデンブルク郊外</span><span>自警団、第七部隊。</span></p>
       <p><span>思いがけない辞令に戸惑いながらも、</span><span>ノアは王都を後にした。</span><span>街を守るという決意の火を、</span><span>胸に灯して。</span></p>
-    </div>
+    </div></div>
     <div class="pfade" id="pft"></div><div class="pfade" id="pfb"></div>
     <button id="pskip">スキップ</button>
     <div id="ctitle"><div><small>第一章</small><b>第七部隊出撃</b></div></div>
@@ -541,7 +546,7 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   </div>
   <div id="gv" class="gx" role="dialog" aria-label="イベントCG"><h2>イベントCG<small id="gvN"></small></h2><div class="ggrid" id="gvG"></div><button class="gback" id="gvB">戻る</button></div>
   <div id="cgf" role="dialog" aria-label="CG"><img id="cgfI" alt=""><div class="dn" id="cgfD"></div><div class="bar"><button id="cgfB">戻る</button><button id="cgfH">非表示</button></div></div>
-  <div id="bsv" class="gx" role="dialog" aria-label="ボスチャレンジ"><h2>ボスチャレンジ</h2><p class="bnote" style="text-wrap:balance">本編で戦ったボスが、強化されて立ちはだかります。<br>行動・好感度・特別ボーナスなしで、何度でも挑戦できます。</p><div class="blist" id="bsvL"></div><button class="gback" id="bsvB">戻る</button></div>
+  <div id="bsv" class="gx" role="dialog" aria-label="ボスチャレンジ"><h2>ボスチャレンジ</h2><p class="bnote" style="text-wrap:balance">本編で戦ったボスが、強化されて立ちはだかります。<br><span class="nb">行動・好感度・特別ボーナスなしで、</span><span class="nb">何度でも挑戦できます。</span></p><div class="blist" id="bsvL"></div><button class="gback" id="bsvB">戻る</button></div>
   <div class="t-ov t-modal" id="bcInfo" role="dialog" style="z-index:33"><div class="t-card"><h2 id="bcN"></h2><p id="bcT" style="font-size:13.5px"></p><div class="t-btns"><button class="t-btn" id="bcNo">やめる</button><button class="t-btn t-pri" id="bcGo">挑戦する</button><button class="t-btn t-pri" id="bcCont" style="display:none">続きから</button></div></div></div>
   <div id="bcCov"></div>
   <div id="tap" role="button" aria-label="タップしてスタート"><b>タップしてスタート</b><p>このゲームは音が流れます。<br>音量にご注意ください。</p></div>
@@ -14549,6 +14554,8 @@ function startLoad(s0,msg){$('start').style.display='none';const s={...s0};if(s.
   toast(msg);}
 let MENU='save';
 function fmt(t){const d=new Date(t),p=n=>String(n).padStart(2,'0');return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+function slotIn(s){const h=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),m=String(s.label).match(/^(.+?)（(.+)）$/);
+  return `<span class="sl">${h(m?m[1]:s.label)}</span><span class="st2">${fmt(s.when)}</span>${s.line?`<span class="ln">${h(s.line)}</span>`:m?`<span class="sb">${h(m[2])}</span>`:''}`;}
 function renderMenu(){const all=readAll();$('mtab').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===MENU));
   $('mnote').innerHTML=MENU==='code'?'セーブを選ぶと、その保存コード（QRコード）を表示します。別の端末で続きを遊ぶときに使います。':MENU==='load'?'<button id="qrpick">QRコードの画像から読み込む</button>':'';
   if($('qrpick'))$('qrpick').onclick=e=>{e.stopPropagation();const y=$('cfyes'),n=$('cfno'),ty=y.textContent,tn=n.textContent,back=()=>{y.textContent=ty;n.textContent=tn;};
@@ -14556,7 +14563,7 @@ function renderMenu(){const all=readAll();$('mtab').querySelectorAll('button').f
     ask('QRコードの画像から読み込む','保存コードを表示したときに撮った、QRコードのスクリーンショットを選んでください。',()=>{back();$('qrfile').value='';$('qrfile').click();});
     const no=n.onclick;n.onclick=ev=>{back();no(ev);};$('confirm').addEventListener('click',ev=>{if(ev.target===$('confirm'))back();},{once:true});};
   const rows=MENU==='load'&&all.a?[['a','自動']]:[];for(let i=1;i<=NSLOT;i++)rows.push([String(i),'No.'+i]);
-  $('slots').innerHTML=rows.map(([k,n])=>{const s=all[k];return `<button class="slot${s?'':' empty'}" data-k="${k}"><b>${n}</b>${s?`<span class="sl">${s.label}</span><span class="st2">${fmt(s.when)}</span><span class="ln">${s.line.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span>`:'<span class="sl">――</span>'}</button>`;}).join('');
+  $('slots').innerHTML=rows.map(([k,n])=>{const s=all[k];return `<button class="slot${s?'':' empty'}" data-k="${k}"><b>${n}</b>${s?slotIn(s):'<span class="sl">――</span>'}</button>`;}).join('');
   $('slots').querySelectorAll('.slot').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.k;
     const s=all[k];
     if(MENU==='save'){SFX.tap();ask('セーブしますか？',s?`No.${k}（${fmt(s.when)}）のデータは上書きされます。`:`No.${k}にセーブします。`,()=>{if(doSave(k))renderMenu();});}
