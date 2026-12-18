@@ -191,6 +191,8 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 #start .t-list button.t-small{font-size:clamp(15px,4.4cqw,18px)}
 #start .t-toast{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:rgba(58,47,36,.86);color:#fff;font-size:13px;padding:8px 14px;border-radius:3px;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
 #start .t-toast.on{opacity:1}
+#start .t-by{position:absolute;left:0;right:0;bottom:calc(max(1.5cqh,8px) + env(safe-area-inset-bottom,0px)*.5);text-align:center;font-size:11.5px;line-height:1.3;letter-spacing:.08em;color:#8a7a62;opacity:0;pointer-events:none}
+#start.menu .t-by{animation:tFadeIn .9s .3s ease-out both}
 #start .t-note{position:absolute;top:8px;right:10px;font-size:11px;color:#a89a88;letter-spacing:.05em}
 #app.ontitle #menu,#app.ontitle #opt{z-index:22}
 #app.ontitle #confirm,#app.ontitle #qrbox{z-index:24}
@@ -203,7 +205,7 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 #tap b{font-weight:700;font-size:20px;letter-spacing:.3em;padding-left:.3em;color:#7a5418;animation:tBlink 2.2s 3.3s ease-in-out infinite}
 #tap p{margin:0;font-size:12.5px;line-height:1.8;color:#8a7a68;text-align:center}
 @keyframes tBlink{0%,100%{opacity:1}50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){#start *,#tap *{animation:none!important;transition:none!important}#start .t-art,#start .t-logo,#start .t-menu{opacity:1}}
+@media (prefers-reduced-motion:reduce){#start *,#tap *{animation:none!important;transition:none!important}#start .t-art,#start .t-logo,#start .t-by,#start .t-menu{opacity:1}}
 .t-ov{position:fixed;inset:0;z-index:30;display:none;font-family:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;color:#3a2f24;user-select:text;-webkit-user-select:text;--gold2:#b8862f;--gold3:#7a5418;--ink:#3a2f24}
 .t-ov.on{display:block}
 .t-modal{background:rgba(255,255,255,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:6%}
@@ -534,6 +536,7 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
         <button class="t-back" data-go="m-gal">戻る</button>
       </div>
     </nav>
+    <div class="t-by">© 2026 午後の加ﾄ茶</div>
     <div class="t-note">試作</div>
   </div>
   <div id="gv" class="gx" role="dialog" aria-label="イベントCG"><h2>イベントCG<small id="gvN"></small></h2><div class="ggrid" id="gvG"></div><button class="gback" id="gvB">戻る</button></div>
