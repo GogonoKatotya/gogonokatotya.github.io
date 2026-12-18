@@ -1,0 +1,41 @@
+機種 iPhone SE (3rd generation) / iOS 26.2 (23C54)
+[    0s se] == タイトル
+[   13s se] 環境 {"dpr": 2, "inner": [375, 549], "screen": [375, 667], "vv": [375, 549], "coarse": true, "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1"}
+[   32s se] 音の状態 AudioContext=running
+[   36s se] イベントCGの項目 なし（未解放）
+[   49s se] -- タイトル OK
+[   49s se] == プロローグ
+[   86s se] 文章の流れる速さ 毎秒16px
+[  202s se] -- プロローグ OK 台詞2
+[  202s se] == セーブとロード
+[  247s se] -- セーブとロード OK 同じ台詞に戻った「よかった。お待ちしていました。」
+[  247s se] == 第一章の戦闘
+[  312s se] 戦闘1 ターン1 noa:38/38 celestia:33/33 nasha:18/18 e1:14/14 e2:14/14 e3:14/14
+[  324s se] ▲配置 行動の選択 画面外 戦闘  「薙ぎ払いTP5なし」 15,526,115,567 / 375,549
+[  348s se] 戦闘1 ターン2 noa:26/38 celestia:33/33 nasha:18/18 e1:14/14 e2:14/14 e3:14/14
+[  370s se] 戦闘1 ターン3 noa:34/38 celestia:33/33 nasha:18/18 e3:7/14 r1:14/14 r2:14/14
+[  370s se] 途中で開き直す
+[  412s se] 戦闘1 ターン4 noa:30/38 celestia:33/33 nasha:18/18 r1:14/14 r2:14/14
+[  428s se] 戦闘1 ターン5 noa:26/38 celestia:29/33 nasha:18/18 r1:1/14 r2:1/14
+[  457s se] 戦闘2 ターン1 noa:38/38 celestia:33/33 nasha:18/18 b1:90/90 s1:14/14 s2:14/14
+[  492s se] 戦闘2 ターン2 noa:38/38 celestia:16/33 nasha:18/18 b1:90/90 s1:14/14 s2:14/14
+[  511s se] 戦闘2 ターン3 noa:38/38 celestia:11/33 nasha:18/18 b1:75/90 s1:7/14 s2:14/14
+[  531s se] 戦闘2 ターン4 noa:34/38 celestia:10/33 nasha:18/18 b1:60/90 s2:14/14
+[  549s se] 戦闘2 ターン5 noa:34/38 celestia:5/33 nasha:18/18 b1:49/90 s2:7/14
+[  565s se] 戦闘2 ターン6 noa:34/38 celestia:17/33 nasha:18/18 b1:44/90
+[  588s se] 戦闘2 ターン7 noa:34/38 celestia:15/33 nasha:2/18 b1:28/90
+[  605s se] 戦闘2 ターン8 noa:34/38 celestia:15/33 b1:8/90
+[  619s se] -- 第一章の戦闘 OK 勝利（ターン8、途中再開OK）
+[  619s se] まとめ {
+ "結果": {
+  "タイトル": "OK",
+  "プロローグ": "OK 台詞2",
+  "セーブとロード": "OK 同じ台詞に戻った「よかった。お待ちしていました。」",
+  "第一章の戦闘": "OK 勝利（ターン8、途中再開OK）"
+ },
+ "エラー": [],
+ "配置": {
+  "画面外 戦闘  「薙ぎ払いTP5なし」 15,526,115,567 / 375,549": "行動の選択"
+ }
+}
+落ちた記録 ExcUserFault_MobileSafari-2026-12-18-144853.ips {"is_simulated":1,"app_name":"MobileSafari","timestamp":"2026-12-18 14:48:53.00 +0000","app_version":"26.2","slice_uuid":"cebbdbfa-f927-36b9-82f8-1fa9bfb836aa","build_version":"8623.1.14.10.9","platform":7,"bundleID":"com.apple.mobilesafari","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"macOS 15.8.3 (24H241)","roots_installed":0,"name":"MobileSafari","incident_id":"C36B1B39-1A13-4359-B518-CFFD63D249D6"} {   "uptime" : 510,   "procRole" : "Unspecified",   "version" : 2,   "userID" : 501,   "deployVersion" : 210,   "modelCode" : "Macmini6,2",   "coalitionID" : 949,   "osVersion" : {     "train" : "macOS 15.8.3",     "build" : "24H241",     "releaseType" : "User"   },   "captureTime" : "2026-12-18 14:43:01.0684 +0000",   "codeSigningMonitor" : 0,   "incident" : "C36B1B39-1A13-4359-B518-CFFD63D249D6",   "pid" : 6877,   "cpuType" : "X86-64",   "roots_installed" : 0,   "bug_type" : "309",   "procLaunch" : "2026-12-18 14:42:44.3604 +0000",   "procStartAbsTime" : 497092274650,   "procName" : "MobileSafari",   "procPath" : "\/Volumes\/VOLUME\/*\/MobileSafari.app\/MobileSafari",   "bundleInfo" : {"CFBundleShortVersionString":"26.2","CFBundleVersion":"8623.1.14.10.9","CFBundleIdentifier":"com.apple.mobilesafari"},   "storeInfo" : {"deviceIdentifierForVendor":"7C3764E2-6BCB-5DC7-9BF0-2C816D52453B","thirdParty":true},   "parentProc" : "launchd_sim",   "parentPid" : 1734,   "coalitionName" : "com.apple.CoreSimulator.SimDevice.92F8024E-2BD3-43AB-9A83-94DAB4434FC4
