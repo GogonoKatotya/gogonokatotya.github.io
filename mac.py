@@ -62,7 +62,10 @@ try:
   if 'probe' in sys.argv:
     import probe;probe.run(D1,rq,ud,sh);code=0
   else:
-    t=scenario.T(D1,which,LOG);t.run(limit);code=0
+    t=scenario.T(D1,which,LOG)
+    if 'mask' in sys.argv or 'nomask' in sys.argv:
+      import diag;diag.run(t,'nomask' in sys.argv);code=0
+    else:t.run(limit);code=0
 finally:
   if rec:
     rec.send_signal(2)

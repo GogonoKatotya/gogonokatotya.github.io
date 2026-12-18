@@ -13,9 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-15-intel, dev: normal, ios: '26'}
-          - {os: macos-15-intel, dev: se, ios: '26'}
-          - {os: macos-15-intel, dev: large, ios: '18'}
+          - {os: macos-15-intel, dev: normal, ios: '26', m: mask}
+          - {os: macos-15-intel, dev: normal, ios: '26', m: nomask}
+          - {os: macos-15-intel, dev: se, ios: '26', m: mask}
+          - {os: macos-15-intel, dev: se, ios: '26', m: nomask}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     steps:
@@ -26,12 +27,12 @@ jobs:
           sudo safaridriver --enable
       - name: Test
         timeout-minutes: 65
-        run: python3 -u mac.py ${{ matrix.dev }} 1500 ${{ matrix.ios }}
+        run: python3 -u mac.py ${{ matrix.dev }} 1500 ${{ matrix.ios }} ${{ matrix.m }}
       - name: Save results
         if: always()
         run: |
-          mkdir -p "results/${{ matrix.os }}_${{ matrix.dev }}"; rm -rf "results/${{ matrix.os }}_${{ matrix.dev }}"/*; ls out | wc -l
-          cp -R out/. "results/${{ matrix.os }}_${{ matrix.dev }}/" || true
+          mkdir -p "results/${{ matrix.os }}_${{ matrix.dev }}_${{ matrix.m }}"; rm -rf "results/${{ matrix.os }}_${{ matrix.dev }}_${{ matrix.m }}"/*; ls out | wc -l
+          cp -R out/. "results/${{ matrix.os }}_${{ matrix.dev }}_${{ matrix.m }}/" || true
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add results && git commit -qm "結果 ${{ matrix.os }} ${{ matrix.dev }} [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin iphone-test && git push -q origin HEAD:iphone-test && break; sleep 5; done
