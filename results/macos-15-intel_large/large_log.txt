@@ -1,0 +1,39 @@
+機種 iPhone 16 Pro Max / iOS 18.6 (22G86)
+[    0s large] == タイトル
+[   29s large] 環境 {"dpr": 3, "inner": [440, 760], "screen": [440, 956], "vv": [440, 760], "coarse": true, "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1"}
+[   67s large] 音の状態 AudioContext=running
+[   82s large] イベントCGの項目 なし（未解放）
+[  109s large] -- タイトル OK
+[  109s large] == プロローグ
+[  207s large] 文章の流れる速さ 毎秒21px
+[  236s large] -- プロローグ NG ボタンが出てこない: #pskip
+[  236s large] == 第一章の戦闘
+[  317s large] 戦闘1 ターン1 noa:38/38 celestia:33/33 nasha:18/18 e1:14/14 e2:14/14 e3:14/14
+[  348s large] ▲配置 行動の選択 画面外 戦闘  「薙ぎ払いTP5なし」 17,725,135,771 / 440,760
+[  373s large] 戦闘1 ターン2 noa:26/38 celestia:33/33 nasha:18/18 e1:14/14 e2:14/14 e3:14/14
+[  403s large] ▲配置 スクロールしないと押せない 戦闘「この向きで薙ぎ払う」
+[  457s large] 戦闘1 ターン3 noa:34/38 celestia:33/33 nasha:18/18 e3:7/14 r1:14/14 r2:14/14
+[  461s large] 途中で開き直す
+[  510s large] 戦闘1 ターン4 noa:30/38 celestia:33/33 nasha:18/18 r1:14/14 r2:14/14
+[  529s large] 戦闘1 ターン5 noa:26/38 celestia:29/33 nasha:18/18 r1:1/14 r2:1/14
+[  557s large] 戦闘2 ターン1 noa:38/38 celestia:33/33 nasha:18/18 b1:90/90 s1:14/14 s2:14/14
+[  589s large] 戦闘2 ターン2 noa:38/38 celestia:16/33 nasha:18/18 b1:90/90 s1:14/14 s2:14/14
+[  610s large] 戦闘2 ターン3 noa:38/38 celestia:11/33 nasha:18/18 b1:75/90 s1:7/14 s2:14/14
+[  641s large] 戦闘2 ターン4 noa:34/38 celestia:10/33 nasha:18/18 b1:60/90 s2:14/14
+[  670s large] 戦闘2 ターン5 noa:34/38 celestia:5/33 nasha:18/18 b1:49/90 s2:7/14
+[  695s large] 戦闘2 ターン6 noa:34/38 celestia:17/33 nasha:18/18 b1:44/90
+[  721s large] 戦闘2 ターン7 noa:34/38 celestia:15/33 nasha:2/18 b1:28/90
+[  938s large] 戦闘2 ターン8 noa:34/38 celestia:15/33 b1:8/90
+[  973s large] -- 第一章の戦闘 OK 勝利（ターン8、途中再開OK）
+[  973s large] まとめ {
+ "結果": {
+  "タイトル": "OK",
+  "プロローグ": "NG ボタンが出てこない: #pskip",
+  "第一章の戦闘": "OK 勝利（ターン8、途中再開OK）"
+ },
+ "エラー": [],
+ "配置": {
+  "画面外 戦闘  「薙ぎ払いTP5なし」 17,725,135,771 / 440,760": "行動の選択",
+  "スクロールしないと押せない 戦闘「この向きで薙ぎ払う」": "戦闘"
+ }
+}
