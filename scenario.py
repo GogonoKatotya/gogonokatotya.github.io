@@ -73,11 +73,18 @@ class T:
     s.shot('会話が進まない',False);raise Stop('会話が進まない（最後の台詞：%s）'%last)
   def boot(s):
     s.wait("document.readyState==='complete'&&document.querySelector('#tap')",90,'ページの読み込み');s.drain();time.sleep(4.5)
+  def start(s):
+    for k in range(4):
+      if s.rect('#tap'):s.tap('#tap',pause=2)
+      if s.js("return document.querySelector('#start').classList.contains('menu')"):
+        if k:s.log('%d回目のタップで始まった'%(k+1))
+        time.sleep(1.5);return
+    s.shot('始まらない',False);raise Stop('タップしても始まらない')
   # ---- 4か所
   def title(s):
     s.d.goto(URL);s.boot()
     s.log('環境',json.dumps(s.js("const v=visualViewport;return {ua:navigator.userAgent,inner:[innerWidth,innerHeight],vv:[v.width,v.height],dpr:devicePixelRatio,screen:[screen.width,screen.height],coarse:matchMedia('(pointer:coarse)').matches}"),ensure_ascii=False))
-    s.shot('起動');s.tap('#tap',pause=2);s.wait("document.querySelector('#start').classList.contains('menu')",8,'タップで始まらない');s.shot('タイトル')
+    s.shot('起動');s.start();s.shot('タイトル')
     s.log('音の状態',s.js("try{return 'AudioContext='+AC.state}catch(e){return '読めない '+e.message}"))
     s.tap('#m-top [data-go="m-gal"]');s.shot('ギャラリー');s.log('イベントCGの項目',s.js("return document.querySelector('#bCG').getClientRects().length?'あり':'なし（未解放）'"));s.tap('#bBoss',pause=1);s.shot('ボスチャレンジ');s.tap('#bsv .gback')
     s.tap('#m-gal .t-back');s.tap('#tsys',pause=.8);s.shot('システム');s.tap('#optx')
@@ -101,7 +108,7 @@ class T:
     for _ in range(3):s.tap('#msg .txt',pause=.5)
     if s.js("return !!document.querySelector('#choices').children.length"):s.tap('#choices button,#choices>*',pause=1)
     a=s.line();s.tap('#sl');s.shot('セーブ画面');s.tap('#slots .slot[data-k="1"]');s.shot('セーブの確認');s.tap('#cfyes',pause=.6);s.shot('セーブ後');s.tap('#mclose')
-    s.d.goto('https://gogonokatotya.github.io/');time.sleep(2);s.d.goto(URL);s.boot();s.tap('#tap',pause=2);s.tap('#loadstart',pause=.8);s.shot('ロード画面')
+    s.d.goto('https://gogonokatotya.github.io/');time.sleep(2);s.d.goto(URL);s.boot();s.start();s.tap('#loadstart',pause=.8);s.shot('ロード画面')
     s.tap('#slots .slot[data-k="1"]');s.tap('#cfyes',pause=3)
     s.wait("document.querySelector('#adv').classList.contains('on')&&!document.querySelector('#fade').classList.contains('on')&&document.querySelector('#msg .txt').textContent",20,'ロード後の画面');time.sleep(1);b=s.line();s.shot('ロード後')
     if a!=b:raise Stop('台詞が違う：セーブ時「%s」→ロード後「%s」'%(a,b))
@@ -121,7 +128,7 @@ class T:
     s.d.tap(*r);time.sleep(pause)
   def battle(s,limit=780,resume_at=2):
     s.js("const K='v7-ch1-save',a=JSON.parse(localStorage.getItem(K)||'{}');const ver=(a['1']||a.a||{}).ver;a.a={ver,scene:'sortie',step:0,log:[],aff0:{nasha:3,harold:0,celes:3,mina:0},when:Date.now(),label:'出撃',line:''};localStorage.setItem(K,JSON.stringify(a));return ver")
-    s.d.goto(URL);s.boot();s.tap('#tap',pause=2);s.tap('#loadstart',pause=.8);s.tap('#slots .slot[data-k="a"]');s.tap('#cfyes',pause=5);s.shot('街道')
+    s.d.goto(URL);s.boot();s.start();s.tap('#loadstart',pause=.8);s.tap('#slots .slot[data-k="a"]');s.tap('#cfyes',pause=5);s.shot('街道')
     s.talk("q('#prep.on')",120);time.sleep(1.5);s.shot('出撃準備');s.tap('#plist .prow',pause=1);s.shot('隊員の詳細');s.tap('#pdx');s.tap('#pgo',pause=1)
     t=time.time()+60
     while time.time()<t:
@@ -168,7 +175,7 @@ class T:
         continue
       if not resumed and turn>resume_at and not b['sel']:
         resumed=True;before=(turn,[(u['id'],u['hp']) for u in b['units']])
-        s.log('途中で開き直す');s.d.goto('https://gogonokatotya.github.io/');time.sleep(2);s.d.goto(URL);s.boot();s.tap('#tap',pause=2);s.shot('途中再開のボタン');s.tap('#brsm',pause=5)
+        s.log('途中で開き直す');s.d.goto('https://gogonokatotya.github.io/');time.sleep(2);s.d.goto(URL);s.boot();s.start();s.shot('途中再開のボタン');s.tap('#brsm',pause=5)
         t=time.time()+40
         while time.time()<t:
           b=s.bs()

@@ -22,7 +22,9 @@ class D:
   def js(s,c,*a):return rq('POST',s.s+'/execute/sync',{'script':c,'args':list(a)})
   def goto(s,u):rq('POST',s.s+'/url',{'url':u})
   def tap(s,x,y):
-    rq('POST',s.s+'/actions',{'actions':[{'type':'pointer','id':'f1','parameters':{'pointerType':'touch'},'actions':[{'type':'pointerMove','duration':0,'x':round(x),'y':round(y),'origin':'viewport'},{'type':'pointerDown','button':0},{'type':'pause','duration':60},{'type':'pointerUp','button':0}]}]})
+    # 押したあと DELETE で指を離す（まとめて送ると離す動きが届かず、長押しになる）
+    rq('POST',s.s+'/actions',{'actions':[{'type':'pointer','id':'f1','parameters':{'pointerType':'touch'},'actions':[{'type':'pointerMove','duration':0,'x':round(x),'y':round(y),'origin':'viewport'},{'type':'pointerDown','button':0},{'type':'pointerUp','button':0}]}]})
+    rq('DELETE',s.s+'/actions')
   def shot(s,n):
     f='%s/%s.png'%(OUT,n)
     try:sh('xcrun','simctl','io',s.ud,'screenshot',f,t=60,strict=1)
