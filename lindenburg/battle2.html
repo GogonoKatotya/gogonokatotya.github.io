@@ -258,7 +258,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   <div id="rules" class="hidden"><div class="rbox"><div class="rhd"><b>遊び方</b><button id="ruleClose" class="icon" aria-label="閉じる">×</button></div>
     <div class="rtab"><button data-r="0" class=on>基本</button><button data-r="1">線と色</button><button data-r="2">仲間の技</button><button data-r="3">地形と敵</button></div>
     <div class="rpgs"><div class="rpg on"><h3>1ターンの流れ</h3>
-    <ol><li>動かす仲間をタップ</li><li>水色のマスをタップして移動<small>動かないときは「その場で行動」</small></li><li>攻撃・技・待機から選ぶ</li><li>全員が動いたら「ターン終了」</li></ol>
+    <ol><li>動かす仲間をタップ</li><li>水色のマスをタップして移動<small>動かないときは「その場で行動」</small></li><li>攻撃・技・待機から選ぶ<small>届く敵を2回タップしても攻撃できる</small></li><li>全員が動いたら「ターン終了」</li></ol>
     <h3>勝ち負け</h3>
     <p>敵をすべて倒すと勝利。<br><b class="hl">★ノアが倒れると敗北</b><br>ほかの仲間が倒れても、戦闘は続く。</p>
     <h3>TP</h3>
@@ -1017,6 +1017,7 @@ async function animateMove(u,path){
   }
   delete u.rx;delete u.ry;u.walking=false;S.busy=false;
 }
+const atkLabel=u=>({name:u.id==='nasha'?'光の矢':u.id==='theo'?'弓':'攻撃',desc:`攻${u.atk}${u.buff?'+'+u.buff:''}・射程${u.rmin===u.rmax?u.rmax:u.rmin+'〜'+u.rmax}`});
 function onTile(x,y){
   if(S.phase!=='player'||dialogOpen()||S.busy||S.mode==='anim'||WHOLD===S)return;
   if(tutActive()&&!tutTile(x,y))return;
@@ -1035,6 +1036,7 @@ function onTile(x,y){
     S.mode='act';S.skill=null;render();return;
   }
   if(S.mode==='confirm'&&u){const c=S.confirm;S.confirm=null;S.mode=c==='steam'?'move':'act';render();return;}
+  if(u&&S.mode==='act'&&(o===u||(o&&o.side==='E'))){const l=targetsFor(u,'attack');if(o===u?l.length:l.includes(o)){S.lastSkill=atkLabel(u);S.mode='target';render();}return;}
   if(u&&S.mode&&S.mode!=='move')return; // 行動選択中はボタンで
   if(o&&o.side==='A'&&!o.acted){camShow(o.x,2);S.sel=o.id;S.mode='move';S.inspect=null;S.orig=null;render();voice(o);tutDone('sel',o.id);return;}
   S.sel=null;S.mode=null;
