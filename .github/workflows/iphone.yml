@@ -15,6 +15,7 @@ jobs:
         include:
           - {os: xcode-27, dev: normal}
           - {os: macos-26, dev: small}
+          - {os: macos-15-intel, dev: normal}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 50
     steps:
