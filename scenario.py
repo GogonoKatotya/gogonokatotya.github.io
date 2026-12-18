@@ -96,7 +96,7 @@ class T:
   def prologue(s):
     s.tap('#go',pause=1)
     if s.js("return !!document.querySelector('#htip.on')"):
-      s.shot('ホーム画面の案内');s.tap('#htip .skip');s.shot('セーブの注意');s.tap('#htip .skip')
+      s.shot('ホーム画面の案内');s.tap('#htip .skip');s.shot('ブラウザのまま遊ぶ前');s.tap('#htip .start')
     else:s.log('ホーム画面の案内は出なかった')
     s.wait("document.querySelector('#pro').classList.contains('on')&&!document.querySelector('#tfade.on')",15,'プロローグ');time.sleep(3.5);s.shot('プロローグ')
     g="return parseFloat((document.querySelector('#pscroll').style.transform.match(/-?[\\d.]+px/)||['0'])[0])";e=time.time()+90;y0=None
