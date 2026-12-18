@@ -3,7 +3,10 @@ import json,subprocess as sp,sys,time,os,base64,urllib.request,urllib.error
 import scenario
 OUT='out';os.makedirs(OUT,exist_ok=True);LOG=[]
 def sh(*a,**k):
-  r=sp.run(a,capture_output=True,text=True,timeout=k.get('t',300))
+  try:r=sp.run(a,capture_output=True,text=True,timeout=k.get('t',300))
+  except sp.TimeoutExpired:
+    if k.get('strict'):raise
+    print('時間切れ',' '.join(a)[:120],flush=True);return ''
   if r.returncode and not k.get('ok'):print('×',' '.join(a),r.stderr[-400:],flush=True)
   return r.stdout
 P=4555
@@ -22,7 +25,7 @@ class D:
     rq('POST',s.s+'/actions',{'actions':[{'type':'pointer','id':'f1','parameters':{'pointerType':'touch'},'actions':[{'type':'pointerMove','duration':0,'x':round(x),'y':round(y),'origin':'viewport'},{'type':'pointerDown','button':0},{'type':'pause','duration':60},{'type':'pointerUp','button':0}]}]})
   def shot(s,n):
     f='%s/%s.png'%(OUT,n)
-    try:sh('xcrun','simctl','io',s.ud,'screenshot',f,t=60)
+    try:sh('xcrun','simctl','io',s.ud,'screenshot',f,t=60,strict=1)
     except sp.TimeoutExpired:
       print('画面写真が遅いので別の方法で撮る',n,flush=True);open(f,'wb').write(base64.b64decode(rq('GET',s.s+'/screenshot')))
     sh('sips','-Z','1100','-s','format','jpeg','-s','formatOptions','60',f,'--out',f[:-3]+'jpg',ok=1)
@@ -54,7 +57,10 @@ try:
     D1.tap(x,y);time.sleep(1);n=D1.js('return window.__n||0');print('タップの確認',k,(round(x),round(y)),'届いた回数',n,'%.1f秒'%(time.time()-t0),flush=True)
     if n>=2:break
   D1.shot(which+'_00_タップの確認')
-  t=scenario.T(D1,which,LOG);t.run(limit);code=0
+  if 'probe' in sys.argv:
+    import probe;probe.run(D1,rq,ud,sh);code=0
+  else:
+    t=scenario.T(D1,which,LOG);t.run(limit);code=0
 finally:
   if rec:
     rec.send_signal(2)

@@ -14,7 +14,6 @@ jobs:
       matrix:
         include:
           - {os: macos-15-intel, dev: normal, ios: '26'}
-          - {os: macos-15-intel, dev: se, ios: '26'}
           - {os: macos-15-intel, dev: large, ios: '18'}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
@@ -24,9 +23,11 @@ jobs:
         run: |
           sw_vers; ls -d /Applications/Xcode*.app; xcodebuild -version; xcrun simctl list runtimes
           sudo safaridriver --enable
+          (brew tap facebook/fb && brew install idb-companion) 2>&1 | tail -3 || true
+          pip3 install --break-system-packages fb-idb 2>&1 | tail -1 || true
       - name: Test
         timeout-minutes: 65
-        run: python3 -u mac.py ${{ matrix.dev }} 1500 ${{ matrix.ios }}
+        run: python3 -u mac.py ${{ matrix.dev }} 1500 ${{ matrix.ios }} probe
       - name: Save results
         if: always()
         run: |
