@@ -482,7 +482,7 @@ function tickTimer(){const now=performance.now();if(!document.hidden){TIMER.left
   if(TIMER.left<=0){const f=TIMER.end;stopTimer();if(f)f();return;}TIMER.raf=requestAnimationFrame(tickTimer);}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)TIMER.t0=performance.now();});
 function stopTimer(){cancelAnimationFrame(TIMER.raf);TIMER.end=null;$('tbar').classList.add('hidden');}
-function showDialog(lines,done){S.dlg=lines.slice();S.dlgDone=done||null;TYB.cur=null;renderDialog();}
+function showDialog(lines,done){if(BON.ch){S.dlg=[];S.dlgDone=null;renderDialog();if(done)done();return;}S.dlg=lines.slice();S.dlgDone=done||null;TYB.cur=null;renderDialog();}
 const HEART='<path d="M20 35 C6 25 2 17 2 11 C2 5.5 6.5 2 11 2 C15 2 18 4.5 20 8 C22 4.5 25 2 29 2 C33.5 2 38 5.5 38 11 C38 17 34 25 20 35Z"/>';
 function showAff(n){const d=$('dialog');let a=document.getElementById('baff');if(!a){a=document.createElement('div');a.id='baff';d.appendChild(a);}
   a.className=n>0?'up':'down';a.innerHTML='';
@@ -1028,10 +1028,11 @@ async function endTurn(){
     if(b.btp>=b.btpMax){const ph=b.halfDone?BOSS_PHASES.late:BOSS_PHASES.early;if(S.phaseKey!==(b.halfDone?'late':'early')){S.phaseKey=b.halfDone?'late':'early';S.teleN=0;}const ul=ph[(S.teleN||0)%ph.length];S.teleN=(S.teleN||0)+1;b.btp-=b.btpMax;S.tele={kind:ul.kind,ult:ul,tiles:teleTiles(b,ul.kind)};await camGo(b.x);render();banner('魔獣が力を溜めている！','e');await wait(900);}}}
   S.turn++;startPlayerTurn();
 }
-function win(){
+async function win(){
   if(STAGE===1){toStage2();return;}
   markDown();EV[2].turns=S.turn;clearAuto();const evh=evalHTML();
   S.phase='over';render();
+  if(BON.ch){const s0=S;await wait(900);if(S!==s0)return;}/* 台詞がないぶん、倒れたあとに間を置く */
   if(parent!==window){showDialog([[NR,'――親玉の体は崩れ、紫の靄となって消えていった。']],()=>{try{parent.postMessage({bgm:'kikan'},'*');parent.postMessage({battle:'win',turn:S.turn,ev:evh,down:downAll(),res:evalData()},'*');}catch(e){}});return;}
   showDialog([[NR,'――親玉の体は崩れ、紫の靄となって消えていった。']],()=>{$('overTitle').textContent='勝利';$('overText').innerHTML=evh;$('over').classList.remove('hidden');try{parent.postMessage({bgm:'kikan'},'*');}catch(e){}});
   setTimeout(()=>{const b=$('againBtn');b.textContent='次へ';b.onclick=()=>{try{parent.postMessage({battle:'win',turn:S.turn,ev:evh,down:downAll()},'*');}catch(e){}};},0);
@@ -1413,6 +1414,7 @@ document.getElementById('chBtn').onclick=()=>{CH=CH===4?1:4;document.getElementB
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
 document.addEventListener('pointerdown',()=>{try{parent!==window&&parent.acWake&&parent.acWake();}catch(e){}},{passive:true,capture:true});
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('contextmenu',e=>e.preventDefault(),{capture:true});
 </script>
 <div id="sfade"></div>
 <div id="rwbox" class="hidden"></div>
