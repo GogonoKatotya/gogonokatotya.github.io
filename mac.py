@@ -21,25 +21,39 @@ class D:
   def tap(s,x,y):
     rq('POST',s.s+'/actions',{'actions':[{'type':'pointer','id':'f1','parameters':{'pointerType':'touch'},'actions':[{'type':'pointerMove','duration':0,'x':round(x),'y':round(y),'origin':'viewport'},{'type':'pointerDown','button':0},{'type':'pause','duration':60},{'type':'pointerUp','button':0}]}]})
   def shot(s,n):
-    f='%s/%s.png'%(OUT,n);sh('xcrun','simctl','io',s.ud,'screenshot',f)
+    f='%s/%s.png'%(OUT,n)
+    try:sh('xcrun','simctl','io',s.ud,'screenshot',f,t=60)
+    except sp.TimeoutExpired:
+      print('画面写真が遅いので別の方法で撮る',n,flush=True);open(f,'wb').write(base64.b64decode(rq('GET',s.s+'/screenshot')))
     sh('sips','-Z','1100','-s','format','jpeg','-s','formatOptions','60',f,'--out',f[:-3]+'jpg',ok=1)
     if os.path.exists(f[:-3]+'jpg'):os.remove(f)
 which=sys.argv[1];limit=int(sys.argv[2])
 d=json.loads(sh('xcrun','simctl','list','-j'));rts=[r for r in d['runtimes'] if r.get('isAvailable') and 'iOS' in r['name']]
-print('使えるiOS',[r['name'] for r in rts]);rt=max(rts,key=lambda r:[int(x) for x in r['version'].split('.')])
+print('使えるiOS',[r['name'] for r in rts]);want=sys.argv[3] if len(sys.argv)>3 else '';c=[r for r in rts if r['version'].startswith(want)] or rts;rt=max(c,key=lambda r:[int(x) for x in r['version'].split('.')])
 types=[t for t in rt.get('supportedDeviceTypes',[]) if 'iPhone' in t['name']];names=[t['name'] for t in types];print('使える機種',names,flush=True)
-pref={'small':['iPhone SE (3rd generation)','iPhone 13 mini','iPhone 12 mini','iPhone 17e','iPhone 16e'],'normal':['iPhone 18','iPhone 17','iPhone 16','iPhone 15'],'large':['iPhone 18 Pro Max','iPhone 17 Pro Max','iPhone 16 Pro Max']}[which]
+pref={'se':['iPhone SE (3rd generation)'],'small':['iPhone SE (3rd generation)','iPhone 13 mini','iPhone 12 mini','iPhone 17e','iPhone 16e'],'normal':['iPhone 18','iPhone 17','iPhone 16','iPhone 15'],'large':['iPhone 18 Pro Max','iPhone 17 Pro Max','iPhone 16 Pro Max']}[which]
 nm=next((n for n in pref if n in names),names[-1]);ty=next(t for t in types if t['name']==nm)
 ud=sh('xcrun','simctl','create','test-'+which,ty['identifier'],rt['identifier']).strip()
 LOG.append('機種 %s / %s (%s)'%(nm,rt['name'],rt.get('buildversion')));print(LOG[-1],ud,flush=True)
-sh('xcrun','simctl','boot',ud);sh('xcrun','simctl','bootstatus',ud,'-b',t=900);time.sleep(20)
+sh('xcrun','simctl','boot',ud);sh('xcrun','simctl','bootstatus',ud,'-b',t=900);time.sleep(30)
+# Safari の初回案内を先に出し切っておく
+for _ in range(2):
+  sh('xcrun','simctl','openurl',ud,'https://gogonokatotya.github.io/',t=120);time.sleep(25)
+  sh('xcrun','simctl','terminate',ud,'com.apple.mobilesafari',ok=1);time.sleep(4)
 drv=sp.Popen(['safaridriver','-p',str(P),'--diagnose']);time.sleep(4);rec=None;code=1
 try:
   for k in range(3):
     try:D1=D(ud,rt['version'],nm);break
     except Exception as e:print('接続に失敗',k+1,str(e)[:600],flush=True);time.sleep(20)
   else:raise SystemExit('仮想iPhoneに接続できない')
-  rec=sp.Popen(['xcrun','simctl','io',ud,'recordVideo','--codec=h264','--force',OUT+'/'+which+'.mov'])
+  # 案内の吹き出しが残っていたら、タップが届くまで閉じるボタンの辺りと余白を押す
+  D1.goto('https://gogonokatotya.github.io/');time.sleep(6)
+  D1.js("window.__n=0;addEventListener('pointerdown',()=>window.__n++,true);document.body.style.minHeight='100vh'")
+  W,H=D1.js('return [innerWidth,innerHeight]');t0=time.time()
+  for k,(x,y) in enumerate([(W/2,H*.6),(W-38,H-155),(W-38,H-157),(W-36,H-150),(W-40,H-160),(W/2,H*.5),(W/2,H*.3)]):
+    D1.tap(x,y);time.sleep(1);n=D1.js('return window.__n');print('タップの確認',k,(round(x),round(y)),'届いた回数',n,'%.1f秒'%(time.time()-t0),flush=True)
+    if n>=2:break
+  D1.shot(which+'_00_タップの確認')
   t=scenario.T(D1,which,LOG);t.run(limit);code=0
 finally:
   if rec:
