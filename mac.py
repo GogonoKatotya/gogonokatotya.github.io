@@ -47,9 +47,9 @@ for _ in range(2):
   sh('xcrun','simctl','terminate',ud,'com.apple.mobilesafari',ok=1);time.sleep(4)
 drv=sp.Popen(['safaridriver','-p',str(P),'--diagnose']);time.sleep(4);rec=None;code=1
 try:
-  for k in range(3):
+  for k in range(6):
     try:D1=D(ud,rt['version'],nm);break
-    except Exception as e:print('接続に失敗',k+1,str(e)[:600],flush=True);time.sleep(20)
+    except Exception as e:print('接続に失敗',k+1,str(e)[:200],flush=True);sh('xcrun','simctl','terminate',ud,'com.apple.mobilesafari',ok=1);time.sleep(40)
   else:raise SystemExit('仮想iPhoneに接続できない')
   # 案内の吹き出しが残っていたら、タップが届くまで閉じるボタンの辺りと余白を押す
   D1.goto('https://gogonokatotya.github.io/');time.sleep(6)

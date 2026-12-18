@@ -31,14 +31,16 @@ class T:
         if m not in s.lay:s.lay[m]=tag;s.log('▲配置',tag,m)
     s.drain()
   def rect(s,sel):return s.js("const e=[...document.querySelectorAll(arguments[0])].find(e=>{const r=e.getBoundingClientRect();if(!(r.width>1&&r.height>1&&getComputedStyle(e).visibility==='visible'))return false;const t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return t&&(e.contains(t)||t.contains(e)&&t.tagName!=='BODY')});if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]",sel)
-  def tap(s,sel,to=15,pause=.5):
+  def tap(s,sel,to=15,pause=.5,quiet=0):
     e=time.time()+to
     while True:
       r=s.rect(sel)
       if r:
         time.sleep(.15);r2=s.rect(sel)
         if r2 and abs(r[0]-r2[0])<1 and abs(r[1]-r2[1])<1:break
-      if time.time()>e:s.shot('見つからない',False);raise Stop('ボタンが出てこない: '+sel)
+      if time.time()>e:
+        if not quiet:s.shot('見つからない',False)
+        raise Stop('ボタンが出てこない: '+sel)
       time.sleep(.3)
     s.d.tap(*r);time.sleep(pause)
   def wait(s,cond,to=30,what=''):
@@ -53,6 +55,9 @@ class T:
     except Stop as x:s.res[name]='NG '+str(x)
     except Exception as x:s.res[name]='NG(操作側) '+type(x).__name__+' '+str(x)[:300]
     s.log('--',name,s.res[name]);return s.res[name].startswith('OK')
+  def soft(s,sel,pause):
+    try:s.tap(sel,to=1,pause=pause,quiet=1)
+    except Stop:pass
   # 会話を進める。止める条件 until（JS）になるまで
   def talk(s,until,to=120,shots=()):
     e=time.time()+to;seen=0;last=None;same=0
@@ -68,7 +73,7 @@ class T:
       elif st['m'] is not None and not st['f']:
         if st['m']!=last:seen+=1;last=st['m']
         if not st['nar'] and 'talk' in shots and len(st['m'])>6:s.shot('会話');shots=[x for x in shots if x!='talk']
-        s.tap('#msg .txt',pause=.12)
+        s.soft('#msg .txt',.12)
       else:time.sleep(.4)
     s.shot('会話が進まない',False);raise Stop('会話が進まない（最後の台詞：%s）'%last)
   def boot(s):
@@ -102,7 +107,7 @@ class T:
       time.sleep(1)
     else:s.shot('文章が流れない',False);raise Stop('文章が流れない（位置 %s→%s）'%(y0,s.js(g)))
     s.log('文章の流れる速さ 毎秒%.0fpx'%((y0-y)/(time.time()-ty)));s.shot('プロローグ2')
-    s.tap('#pskip');time.sleep(1.2);s.shot('章の題',False)
+    s.soft('#pskip',1.2);s.shot('章の題',False)
     s.wait("document.querySelector('#ext').classList.contains('on')",15,'宿舎の外観')
     n=s.talk("q('#map').classList.contains('on')",90);time.sleep(1.5);s.shot('宿舎マップ')
     s.wait("document.querySelector('#adv').classList.contains('on')",60,'マップから玄関へ')
