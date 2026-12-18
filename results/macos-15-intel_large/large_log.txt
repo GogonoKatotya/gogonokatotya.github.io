@@ -1,17 +1,1 @@
 機種 iPhone 16 Pro Max / iOS 18.6 (22G86)
-[    0s large] == タイトル
-[   18s large] 環境 {"dpr": 3, "inner": [440, 760], "screen": [440, 956], "vv": [440, 760], "coarse": true, "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1"}
-[   50s large] -- タイトル NG 待っても変わらない: タップで始まらない
-[   50s large] == プロローグ
-[   72s large] -- プロローグ NG ボタンが出てこない: #go
-[   72s large] == 第一章の戦闘
-[  100s large] -- 第一章の戦闘 NG ボタンが出てこない: #loadstart
-[  100s large] まとめ {
- "結果": {
-  "タイトル": "NG 待っても変わらない: タップで始まらない",
-  "プロローグ": "NG ボタンが出てこない: #go",
-  "第一章の戦闘": "NG ボタンが出てこない: #loadstart"
- },
- "エラー": [],
- "配置": {}
-}
