@@ -68,5 +68,9 @@ finally:
     rec.send_signal(2)
     try:rec.wait(60)
     except Exception:rec.kill()
+  import glob
+  for f in glob.glob(os.path.expanduser('~/Library/Logs/DiagnosticReports/*')):
+    print('落ちた記録',os.path.basename(f),flush=True)
+    if 'Safari' in f or 'WebContent' in f or 'WebKit' in f:LOG.append('落ちた記録 '+os.path.basename(f)+' '+open(f,errors='replace').read()[:1500].replace('\n',' '))
   drv.terminate();open(OUT+'/'+which+'_log.txt','w').write('\n'.join(LOG)+'\n')
 sys.exit(code)

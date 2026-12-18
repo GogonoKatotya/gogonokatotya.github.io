@@ -94,15 +94,24 @@ class T:
       s.shot('ホーム画面の案内');s.tap('#htip .skip');s.shot('セーブの注意');s.tap('#htip .skip')
     else:s.log('ホーム画面の案内は出なかった')
     s.wait("document.querySelector('#pro').classList.contains('on')&&!document.querySelector('#tfade.on')",15,'プロローグ');time.sleep(3.5);s.shot('プロローグ')
-    a=s.js("return document.querySelector('#pscroll').style.transform");time.sleep(9);b=s.js("return document.querySelector('#pscroll').style.transform");s.shot('プロローグ2')
-    if a==b:raise Stop('文章が流れない')
+    g="return parseFloat((document.querySelector('#pscroll').style.transform.match(/-?[\\d.]+px/)||['0'])[0])";e=time.time()+90;y0=None
+    while time.time()<e:
+      y=s.js(g)
+      if y0 is None and y<-1:y0=y;ty=time.time()
+      if y0 is not None and y<y0-120:break
+      time.sleep(1)
+    else:s.shot('文章が流れない',False);raise Stop('文章が流れない（位置 %s→%s）'%(y0,s.js(g)))
+    s.log('文章の流れる速さ 毎秒%.0fpx'%((y0-y)/(time.time()-ty)));s.shot('プロローグ2')
     s.tap('#pskip');time.sleep(1.2);s.shot('章の題',False)
     s.wait("document.querySelector('#ext').classList.contains('on')",15,'宿舎の外観')
     n=s.talk("q('#map').classList.contains('on')",90);time.sleep(1.5);s.shot('宿舎マップ')
     s.wait("document.querySelector('#adv').classList.contains('on')",60,'マップから玄関へ')
     s.talk("q('#stage .st')&&vis(m=q('#msg'))&&!m.classList.contains('nar')".replace('m=',''). replace('&&!m.','&&!q("#msg").'),90);time.sleep(1.2);s.shot('玄関の会話');return '台詞%d'%n
   def line(s):
-    if not s.js("return document.querySelector('#msg .nx').style.visibility!=='hidden'"):s.tap('#msg .txt')
+    e=time.time()+20
+    while time.time()<e:
+      if s.js("return document.querySelector('#msg .nx').style.visibility!=='hidden'&&document.querySelector('#msg .txt').textContent.length>0"):break
+      time.sleep(.5)
     return s.js("return document.querySelector('#msg .txt').textContent")
   def save(s):
     for _ in range(3):s.tap('#msg .txt',pause=.5)
@@ -124,7 +133,7 @@ class T:
       time.sleep(.3)
     s.d.tap(r[0],r[1]);time.sleep(pause);return True
   def tile(s,x,y,pause=.5):
-    r=s.js(BW+"const fr=document.getElementById('battle').getBoundingClientRect(),q=w.document.getElementById('board').getBoundingClientRect(),k=fr.width/w.innerWidth;const [a,b]=w.eval('[W,H]');return [fr.left+(q.left+(arguments[0]+.5)*q.width/a)*k,fr.top+(q.top+(arguments[1]+.5)*q.height/b)*k]",x,y)
+    r=s.js(BW+"const fr=document.getElementById('battle').getBoundingClientRect(),k=fr.width/w.innerWidth,bd=w.document.getElementById('board');const [a,b]=w.eval('[W,H]');let q=bd.getBoundingClientRect();const ty=q.top+(arguments[1]+.5)*q.height/b;if(ty<8||ty>w.innerHeight-8){w.scrollBy(0,ty-w.innerHeight/2);q=bd.getBoundingClientRect();}return [fr.left+(q.left+(arguments[0]+.5)*q.width/a)*k,fr.top+(q.top+(arguments[1]+.5)*q.height/b)*k]",x,y)
     s.d.tap(*r);time.sleep(pause)
   def battle(s,limit=780,resume_at=2):
     s.js("const K='v7-ch1-save',a=JSON.parse(localStorage.getItem(K)||'{}');const ver=(a['1']||a.a||{}).ver;a.a={ver,scene:'sortie',step:0,log:[],aff0:{nasha:3,harold:0,celes:3,mina:0},when:Date.now(),label:'出撃',line:''};localStorage.setItem(K,JSON.stringify(a));return ver")
