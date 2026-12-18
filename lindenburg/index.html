@@ -160,7 +160,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #htip .btns{display:flex;flex-direction:column;gap:8px}
 #htip button{font:inherit;border:0;border-radius:10px;padding:11px;font-size:15px;font-weight:700;cursor:pointer}
 #htip .add{background:#a8352a;color:#fff}
-#htip .skip{background:#d9cfb8;color:#2a2620}
+#htip .skip,#htip .start{background:none;color:#7a6a52;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:9px}
+#htip{overflow-y:auto}#htip .card{margin:auto}
+#htip .did,#htip .back,#htip .ext{background:#a8352a;color:#fff}
+#htip .sub{background:none;color:#7a6a52;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:9px}#htip .btns.two{gap:0}
+@media(max-height:620px){#htip .cmp{display:none!important}}
+#htip ol{list-style:none;padding:0;counter-reset:n}#htip ol li{position:relative;counter-increment:n;padding:5px 8px 5px 34px;line-height:1.55}
+#htip ol li:before{content:counter(n);position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:#8d7a58;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+#htip li.key{background:#f6dfa4;border-radius:9px;font-weight:700;margin-top:3px}#htip li.key:before{background:#a8352a}
+#htip ul{margin:0 0 10px;padding-left:1.3em;font-size:14px;line-height:1.6}
+#htip .mi{width:24px;height:24px;border-radius:6px;vertical-align:-7px;margin-right:1px}
+#htip .big{text-align:center;margin:4px 0 12px}#htip .big .ic{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 10px;box-shadow:0 0 0 4px #e0b04a,0 4px 14px #0006}#htip .big b{font-size:17px;line-height:1.5}
+#htip .cmp{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 10px;font-size:11.5px;color:#7a6a52;text-align:center}#htip .cmp em{font-style:normal;color:#a8352a;font-weight:800;font-size:17px}#htip .cmp .g{color:#a8352a;font-weight:700}
+#htip .ph{display:block;width:44px;height:78px;margin:0 auto 4px;border:2px solid #2a2620;border-radius:8px;background:url(img/icon/icon-192.png) center/cover}#htip .ph.bar{border-color:#8d7a58;box-shadow:inset 0 11px #d5d5d5,inset 0 -15px #d5d5d5}
 #htip label{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:#7a6a52;margin-top:10px}
 #htip .sh{display:inline-block;vertical-align:-3px;width:16px;height:16px}
 html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
@@ -14638,36 +14650,50 @@ $('go').onclick=()=>{if(!AC)try{AC=new (window.AudioContext||window.webkitAudioC
   const goOn=()=>titleDecide(()=>{$('start').style.display='none';if(BOOT)startLoad(BOOT,'保存コードから読み込みました');else runFrom('pro');});
   if(!BOOT&&homeTipWanted())homeTip(null,goOn);else goOn();};
 let HT_EVT=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();HT_EVT=e;});
+window.addEventListener('appinstalled',()=>{htMark(1);const el=$('htip');if(el&&el.classList.contains('on')){const b=el.querySelector('.did');if(b)b.click();}});
 const htIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const htStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}catch(e){return false;}};
 function homeTipWanted(){try{if(localStorage.getItem('v7-hometip-off'))return false;}catch(e){}
   if(htStandalone())return false;try{if(window.top!==window.self)return false;}catch(e){return false;}
   try{if(!matchMedia('(pointer:coarse)').matches)return false;}catch(e){}return true;}
-function homeTip(kind,done){kind=kind||(htIOS()?'ios':'android');
+const htApp=()=>/\bLine\//i.test(navigator.userAgent)?'line':/FBAN|FBAV|Instagram|Twitter/i.test(navigator.userAgent)?'app':'';
+const htMark=v=>{try{v?localStorage.setItem('v7-hometip-added','1'):localStorage.removeItem('v7-hometip-added');}catch(e){}};
+function homeTip(kind,done,page){kind=kind||(htIOS()?'ios':'android');const ios=kind==='ios';
   let el=$('htip');if(!el){el=document.createElement('div');el.id='htip';document.body.appendChild(el);}
   const share='<svg class="sh" viewBox="0 0 24 24" fill="none" stroke="#2a6fd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5v10h14V11h-1"/></svg>';
-  const canPrompt=kind==='android'&&HT_EVT;
-  el.innerHTML=`<div class="card"><div class="hd"><img src="img/icon/icon-192.png" alt=""><b>ホーム画面に<br>追加しませんか？</b></div>
-   <p>ホーム画面のアイコンから開くと、アプリのように全画面で遊べます。</p>
-   ${kind==='ios'?`<ol><li>共有ボタン ${share} をタップ（見当たらないときは「…」から「共有」）</li><li>「ホーム画面に追加」を選ぶ</li><li>右上の「追加」をタップ</li></ol>
-   <div class="note">ホーム画面から開いたゲームと、このブラウザで遊んだゲームのセーブは別々になります。追加したら、ホーム画面のアイコンから始めてください。</div>`
-   :canPrompt?`<div class="note">追加したら、ホーム画面のアイコンから始めてください。</div>`
-   :`<ol><li>ブラウザのメニュー（︙）を開く</li><li>「ホーム画面に追加」または「アプリをインストール」を選ぶ</li></ol>
-   <div class="note">追加したら、ホーム画面のアイコンから始めてください。</div>`}
-   ${kind!=='ios'?`<div class="note">ブラウザの「閲覧履歴データの削除」で「Cookieとサイトデータ」を消すと、セーブデータも消えます。大事なセーブは「保存コード」を控えておくと安心です。</div>`:''}
-   <div class="btns">${canPrompt?'<button class="add">ホーム画面に追加する</button>':''}<button class="skip">このまま始める</button></div>
-   <label><input type="checkbox" class="off"> 次から表示しない</label></div>`;
-  const close=()=>{try{if(el.querySelector('.off').checked)localStorage.setItem('v7-hometip-off','1');}catch(e){}el.classList.remove('on');if(done)done();};
-  el.querySelector('.skip').onclick=()=>{SFX.tap();
-    if(kind!=='ios'){close();return;}
-    const off=el.querySelector('.off').checked;
-    el.querySelector('.card').innerHTML=`<div class="hd"><img src="img/icon/icon-192.png" alt=""><b>セーブデータについて</b></div>
-     <p>ブラウザで遊ぶ場合、しばらくこのゲームを開かないと、iPhoneの仕組みでセーブデータが消えることがあります（目安：7日）。</p>
-     <div class="note">長く遊ばない間も残したいときは、ホーム画面に追加するか、セーブ画面の「保存コード」を控えておいてください。</div>
-     <div class="btns"><button class="skip">わかりました</button></div><input type="checkbox" class="off" hidden ${off?'checked':''}>`;
-    el.querySelector('.skip').onclick=()=>{SFX.tap();close();};};
-  const ad=el.querySelector('.add');if(ad)ad.onclick=async()=>{SFX.tap();try{HT_EVT.prompt();await HT_EVT.userChoice;}catch(e){}HT_EVT=null;ad.remove();};
-  el.classList.add('on');}
+  const ic='<img class="ic" src="img/icon/icon-192.png" alt="">',app=`<span class="nb"><img class="mi" src="img/icon/icon-192.png" alt=""><b>「リンデンブルク戦記」</b></span>`;
+  const added=()=>{try{return !!localStorage.getItem('v7-hometip-added');}catch(e){return false;}};
+  const close=()=>{el.classList.remove('on');if(done)done();};
+  const shot=`<div class="cmp"><div><i class="ph bar"></i>ブラウザ</div><em>→</em><div class="g"><i class="ph"></i>ホーム画面から</div></div>`;
+  const P={
+   how:()=>{const pr=!ios&&HT_EVT;return `<div class="hd">${ic}<b>全画面で遊ぶのが<br>おすすめです</b></div>${shot}
+     <p>ホーム画面に追加すると、上下のバーが消えて広い画面で遊べます。</p>
+     <ol>${pr?'<li>下の赤いボタンを押して、追加する</li>':ios?`<li>共有ボタン ${share} をタップ（見当たらないときは「…」から「共有」）</li><li>「ホーム画面に追加」を選び、右上の「追加」をタップ</li>`:'<li>ブラウザのメニュー（︙）を開く</li><li>「ホーム画面に追加」または「アプリをインストール」を選ぶ</li>'}
+     <li class="key">ホーム画面に戻り、${app}の<span class="nb">アイコンから始める</span></li></ol>
+     <div class="btns">${pr?'<button class="add">ホーム画面に追加する</button>':'<button class="did">ホーム画面に追加した</button>'}<button class="skip">追加せず、ブラウザのまま遊ぶ</button></div>
+     <label><input type="checkbox" class="off"> 次から表示しない</label>`;},
+   go:()=>`<div class="big">${ic}<b>ホーム画面の<br>このアイコンから開いてください</b></div>
+     <ol><li>このページを閉じて、ホーム画面に戻る</li><li class="key">${app}をタップ</li></ol>
+     <div class="note">この画面のまま始めると、全画面になりません。${ios?'ここでのセーブも、アイコンから開いたゲームには引き継がれません。':''}</div>
+     <div class="btns two"><button class="back sub">手順をもう一度見る</button><button class="skip">ブラウザのまま遊ぶ</button></div>`,
+   stay:()=>`<div class="hd">${ic}<b>ブラウザのまま<br>遊びますか？</b></div>
+     <ul><li>上下のバーの分、画面が狭くなります。</li>${ios?'<li>しばらく開かないと、iPhoneの仕組みでセーブデータが消えることがあります（目安：7日）。</li><li>あとでホーム画面に追加しても、ここでのセーブはそのままでは引き継がれません。</li>':'<li>ブラウザの「閲覧履歴データの削除」で「Cookieとサイトデータ」を消すと、セーブデータも消えます。</li>'}</ul>
+     <div class="note">大事なセーブは、セーブ画面の「保存コード」を控えておくと安心です。</div>
+     <div class="btns"><button class="back">全画面で遊ぶ（おすすめ）</button><button class="start">ブラウザのまま始める</button></div>`,
+   app:()=>{const ln=htApp()!=='app',br=ios?'Safari':'Chromeなどのブラウザ';return `<div class="hd">${ic}<b>${ln?'LINEの中で':'アプリの中で'}<br>開いています</b></div>${shot}
+     <p>${br}で開き直すと、ホーム画面に追加して全画面で遊べます。</p>
+     ${ln?'<div class="note">開き直せないときは、この画面のメニュー（︙や共有ボタン）から「ブラウザで開く」を選んでください。</div>':'<div class="note">この画面のメニューから「ブラウザで開く」を選んでください。</div>'}
+     <div class="note">ここでのセーブは、開き直した先には引き継がれません。続きから遊ぶときは「保存コード」を使ってください。</div>
+     <div class="btns">${ln?'<button class="ext">ブラウザで開き直す</button>':''}<button class="start">このまま遊ぶ</button></div>`;}};
+  const show=k=>{const off=el.querySelector('.off')&&el.querySelector('.off').checked;
+    el.innerHTML=`<div class="card">${P[k]()}</div>`;el.scrollTop=0;
+    const on=(c,f)=>{const x=el.querySelector(c);if(x)x.onclick=()=>{SFX.tap();f(x);};};
+    on('.did',()=>{htMark(1);show('go');});on('.back',()=>{if(k==='go')htMark(0);show('how');});
+    on('.skip',()=>{const o=el.querySelector('.off');if(o&&o.checked)try{localStorage.setItem('v7-hometip-off','1');}catch(e){}if(k==='go'||!ios)close();else show('stay');});
+    on('.start',close);
+    on('.ext',()=>{const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');location.href=u.href;});
+    on('.add',async x=>{const ev=HT_EVT;x.disabled=true;let ok=false;try{ev.prompt();ok=(await ev.userChoice).outcome==='accepted';}catch(e){}HT_EVT=null;if(ok){htMark(1);show('go');}else show('how');});};
+  show(page||(htApp()?'app':added()?'go':'how'));el.classList.add('on');}
 $('again').onclick=()=>{$('fade').classList.remove('on');runFrom('pro');};
 $('loadstart').onclick=()=>{if(!AC)try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}CD.load();BZ.load();MENU='load';renderMenu();$('menu').classList.add('on');};
 var TONE_TO=null;
@@ -14901,7 +14927,7 @@ if(DEBUG){
     <label>サブナックの残りHP <input type="number" id="d2hp" value="55" min="1" max="100" step="1">％</label> <button class="bt" id="db2hp" style="background:#5a3a8a;color:#fff">HPを指定して始める</button>
    </div>
    <h4>ボスチャレンジの見え方（選ぶとすぐ反映）</h4><div class="r">${rad('dbbc',[['','進み具合どおり'],['lock','隠した状態'],['open','戦闘できる状態']])}</div>
-   <h4>ホーム画面に追加の案内（見た目の確認）</h4><div class="r"><button class="bt" id="dbht1">iPhone版</button><button class="bt" id="dbht2">Android版</button></div>
+   <h4>ホーム画面に追加の案内（見た目の確認）</h4><div class="r"><button class="bt" id="dbht1">iPhone版</button><button class="bt" id="dbht2">Android版</button><button class="bt" id="dbht3">追加したあと</button><button class="bt" id="dbht4">LINEの中</button></div>
    <div><button class="bt" id="dbx">閉じる</button></div></div>`;
   document.body.appendChild(d);
   d.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{d.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
@@ -14925,7 +14951,7 @@ if(DEBUG){
   const go=(sc,aff,lbl)=>startLoad({ver:VER,scene:sc,step:0,log:[],aff0:aff,when:Date.now(),label:'デバッグ',line:''},'デバッグ：'+lbl);
   $('db1go').onclick=()=>{boot();const sc=$('dbs1').value;go(sc,aff1(),LOCNAME[sc]||sc);};
   $('db1boss').onclick=()=>{boot();dbgBoss(aff1());};
-  $('dbht1').onclick=()=>homeTip('ios');$('dbht2').onclick=()=>homeTip('android');
+  $('dbht1').onclick=()=>homeTip('ios',null,'how');$('dbht2').onclick=()=>homeTip('android',null,'how');$('dbht3').onclick=()=>homeTip(null,null,'go');$('dbht4').onclick=()=>homeTip(null,null,'app');
   $('db2go').onclick=()=>{boot();const v=$('dbs2').value;if(v[0]==='@'){window.DBG2={from:v.slice(1)};go('c2h',aff2(),v==='@zakoTalk'?'雑魚戦前':'ボス戦前');}else go(v,aff2(),LOCNAME[v]||v);};
   $('db2zako').onclick=()=>{boot();window.DBG2={from:'zako'};go('c2h',aff2(),'雑魚戦');};
   $('db2boss').onclick=()=>{boot();window.DBG2={from:'boss'};go('c2h',aff2(),'サブナック戦');};
