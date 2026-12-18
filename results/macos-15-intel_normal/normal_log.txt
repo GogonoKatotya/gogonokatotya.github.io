@@ -1,0 +1,29 @@
+機種 iPhone 17 / iOS 26.2 (23C54)
+[    0s normal] == タイトル
+[   12s normal] 環境 {"dpr": 3, "inner": [402, 714], "screen": [402, 874], "vv": [402, 714], "coarse": true, "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1"}
+[   66s normal] 音の状態 AudioContext=running
+[   90s normal] イベントCGの項目 なし（未解放）
+[  137s normal] -- タイトル OK
+[  137s normal] == プロローグ
+[  196s normal] -- プロローグ NG 文章が流れない
+[  196s normal] == 第一章の戦闘
+[  393s normal] 戦闘1 ターン1 noa:38/38 celestia:33/33 nasha:18/18 e1:14/14 e2:14/14 e3:14/14
+[  413s normal] ▲配置 行動の選択 画面外 戦闘  「薙ぎ払いTP5なし」 17,685,123,730 / 402,714
+[  438s normal] 戦闘1 ターン2 noa:26/38 celestia:33/33 nasha:18/18 e1:14/14 e2:14/14 e3:14/14
+[  453s normal] ▲配置 スクロールしないと押せない 戦闘「この向きで薙ぎ払う」
+[  511s normal] 戦闘1 ターン3 noa:34/38 celestia:33/33 nasha:18/18 e3:7/14 r1:14/14 r2:14/14
+[  517s normal] 途中で開き直す
+[  611s normal] 戦闘1 ターン4 noa:30/38 celestia:33/33 nasha:18/18 r1:14/14 r2:14/14
+[  630s normal] -- 第一章の戦闘 NG(操作側) RuntimeError DELETE actions: {"value":{"error":"no such window","message":"","stacktrace":""}}
+[  630s normal] まとめ {
+ "結果": {
+  "タイトル": "OK",
+  "プロローグ": "NG 文章が流れない",
+  "第一章の戦闘": "NG(操作側) RuntimeError DELETE actions: {\"value\":{\"error\":\"no such window\",\"message\":\"\",\"stacktrace\":\"\"}}"
+ },
+ "エラー": [],
+ "配置": {
+  "画面外 戦闘  「薙ぎ払いTP5なし」 17,685,123,730 / 402,714": "行動の選択",
+  "スクロールしないと押せない 戦闘「この向きで薙ぎ払う」": "戦闘"
+ }
+}
