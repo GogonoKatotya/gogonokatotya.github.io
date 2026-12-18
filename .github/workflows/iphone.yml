@@ -1,0 +1,38 @@
+name: iphone-test
+on:
+  push:
+    branches: [iphone-test]
+permissions:
+  contents: write
+concurrency:
+  group: iphone-test
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: xcode-27, dev: normal}
+          - {os: macos-26, dev: small}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - name: Xcode
+        run: |
+          sw_vers; ls -d /Applications/Xcode*.app; xcodebuild -version; xcrun simctl list runtimes
+          sudo safaridriver --enable
+      - name: Test
+        timeout-minutes: 40
+        run: python3 -u mac.py ${{ matrix.dev }} 900
+      - name: Save results
+        if: always()
+        run: |
+          mkdir -p "results/${{ matrix.os }}_${{ matrix.dev }}"; rm -rf "results/${{ matrix.os }}_${{ matrix.dev }}"/*
+          for f in out/*.mov; do [ -f "$f" ] && { avconvert -s "$f" -o "${f%.mov}.mp4" -p PresetMediumQuality --replace || true; }; done
+          find out -name '*.mov' -delete; find out -size +45M -delete; ls -la out || true
+          cp -R out/. "results/${{ matrix.os }}_${{ matrix.dev }}/" || true
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results && git commit -qm "結果 ${{ matrix.os }} ${{ matrix.dev }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin iphone-test && git push -q origin HEAD:iphone-test && break; sleep 5; done
