@@ -48,10 +48,10 @@ try:
   else:raise SystemExit('仮想iPhoneに接続できない')
   # 案内の吹き出しが残っていたら、タップが届くまで閉じるボタンの辺りと余白を押す
   D1.goto('https://gogonokatotya.github.io/');time.sleep(6)
-  D1.js("window.__n=0;addEventListener('pointerdown',()=>window.__n++,true);document.body.style.minHeight='100vh'")
+  D1.js("window.__n=0;addEventListener('pointerdown',()=>window.__n++,true);addEventListener('click',e=>e.preventDefault(),true);document.querySelectorAll('a').forEach(a=>a.removeAttribute('href'))")
   W,H=D1.js('return [innerWidth,innerHeight]');t0=time.time()
   for k,(x,y) in enumerate([(W/2,H*.6),(W-38,H-155),(W-38,H-157),(W-36,H-150),(W-40,H-160),(W/2,H*.5),(W/2,H*.3)]):
-    D1.tap(x,y);time.sleep(1);n=D1.js('return window.__n');print('タップの確認',k,(round(x),round(y)),'届いた回数',n,'%.1f秒'%(time.time()-t0),flush=True)
+    D1.tap(x,y);time.sleep(1);n=D1.js('return window.__n||0');print('タップの確認',k,(round(x),round(y)),'届いた回数',n,'%.1f秒'%(time.time()-t0),flush=True)
     if n>=2:break
   D1.shot(which+'_00_タップの確認')
   t=scenario.T(D1,which,LOG);t.run(limit);code=0
