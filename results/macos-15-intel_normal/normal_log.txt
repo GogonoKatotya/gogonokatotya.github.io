@@ -1,0 +1,17 @@
+機種 iPhone 17 / iOS 26.2 (23C54)
+[    0s normal] == タイトル
+[   38s normal] 環境 {"dpr": 3, "inner": [402, 714], "screen": [402, 874], "vv": [402, 714], "coarse": true, "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1"}
+[  349s normal] -- タイトル NG(操作側) TimeoutExpired Command '('xcrun', 'simctl', 'io', '5EBCCA7C-C7DC-4E74-87AC-5BA98C2D864D', 'screenshot', 'out/normal_01_起動.png')' timed out after 300 seconds
+[  349s normal] == プロローグ
+[  561s normal] -- プロローグ NG ボタンが出てこない: #go
+[  561s normal] == 第一章の戦闘
+[  818s normal] -- 第一章の戦闘 NG ボタンが出てこない: #loadstart
+[  818s normal] まとめ {
+ "結果": {
+  "タイトル": "NG(操作側) TimeoutExpired Command '('xcrun', 'simctl', 'io', '5EBCCA7C-C7DC-4E74-87AC-5BA98C2D864D', 'screenshot', 'out/normal_01_起動.png')' timed out after 300 seconds",
+  "プロローグ": "NG ボタンが出てこない: #go",
+  "第一章の戦闘": "NG ボタンが出てこない: #loadstart"
+ },
+ "エラー": [],
+ "配置": {}
+}
