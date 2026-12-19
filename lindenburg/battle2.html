@@ -1447,7 +1447,7 @@ function renderPanel(){
         small([['キャンセル',()=>{S.mode='act';S.skill=null;render();}]]);}
     }else if(S.mode==='target'||S.mode==='skill'){
       const sk={buff:'加護をかける仲間',link:'もう一度動かす仲間',heal:'癒す仲間',guard:'かばう仲間',herb:'薬草を渡す仲間',ember:'紅蓮薬を渡す仲間'}[S.skill];
-      tip(`${S.mode==='target'?'攻撃する敵':sk}をタップ。地図の札が結果の予告。`);
+      tip(`${S.mode==='target'?'攻撃する敵':sk}をタップ。${S.mode==='target'?'敵の上の数字は、与えるダメージ。':S.skill==='heal'||S.skill==='herb'?'仲間の上の数字は、回復するHP。':''}`);
       small([['キャンセル',()=>{S.mode='act';S.skill=null;render();}]]);
     }
   }
