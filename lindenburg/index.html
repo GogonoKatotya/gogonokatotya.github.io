@@ -14670,6 +14670,7 @@ function homeTip(kind,done,page){kind=kind||(htIOS()?'ios':'android');const ios=
      <p>ホーム画面に追加すると、上下のバーが消えて広い画面で遊べます。</p>
      <ol>${pr?'<li>下の赤いボタンを押して、追加する</li>':ios?`<li>共有ボタン ${share} をタップ（見当たらないときは「…」から「共有」）</li><li>「ホーム画面に追加」を選び、右上の「追加」をタップ</li>`:'<li>ブラウザのメニュー（︙）を開く</li><li>「ホーム画面に追加」または「アプリをインストール」を選ぶ</li>'}
      <li class="key">ホーム画面に戻り、${app}の<span class="nb">アイコンから始める</span></li></ol>
+     ${ios?'<div class="note">「ホーム画面に追加」がないときは、Safariで開き直してください（Discordなどのアプリの中では、出ないことがあります）。</div>':''}
      <div class="btns">${pr?'<button class="add">ホーム画面に追加する</button>':'<button class="did">ホーム画面に追加した</button>'}<button class="skip">追加せず、ブラウザのまま遊ぶ</button></div>
      <label><input type="checkbox" class="off"> 次から表示しない</label>`;},
    go:()=>`<div class="big">${ic}<b>ホーム画面の<br>このアイコンから開いてください</b></div>
