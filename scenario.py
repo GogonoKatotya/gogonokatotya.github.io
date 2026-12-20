@@ -228,7 +228,38 @@ class T:
       if b['mode']=='confirm':s.btap('#actions button','使う');continue
       time.sleep(.3)
     s.shot('時間切れ');return '最後までは未完（ターン%dまで問題なし、途中再開%s）'%(turn,'OK' if resumed else '未確認')
+  # ---- 会話の文字送りと折り返し（2026-12-21 追加）。玄関でナーシャに会ってから、執務室（ハロルド）の手前まで
+  MON="""if(!window.__M){window.__M={lines:[],moved:0};let key=null,prev=null,cur=null;setInterval(()=>{const el=document.querySelector('#msg .txt');if(!el)return;const t=el.textContent;
+   if(!t||!el.classList.contains('phr'))return;const sp=[...el.querySelectorAll('span span')];if(t!==key){key=t;prev=null;
+    const m=document.querySelector('#msg').getBoundingClientRect();const L=[];let ly=null,c='';for(const e of sp){const y=Math.round(e.getBoundingClientRect().top);if(ly!==null&&Math.abs(y-ly)>5){L.push(c);c='';}ly=y;c+=e.textContent;}L.push(c);
+    cur={t,L,moved:0,wide:el.scrollWidth>el.clientWidth+1,out:m.bottom>innerHeight+1||m.top<0,box:[Math.round(m.top),Math.round(m.bottom),innerHeight]};__M.lines.push(cur);}
+   const r=sp.map(e=>e.classList.contains('un')?null:(b=>[b.left,b.top])(e.getBoundingClientRect()));
+   if(prev&&cur&&!cur.moved)for(let i=0;i<r.length;i++)if(r[i]&&prev[i]&&(Math.abs(r[i][0]-prev[i][0])>1||Math.abs(r[i][1]-prev[i][1])>1)){cur.moved=1;__M.moved++;break;}prev=r;},16);}return [typeof PHR,typeof PHR=='object'&&PHR.phrases('まずは、ハロルド団長にご挨拶なさってください。').join('|')]"""
+  def greet(s):
+    s.log('折り返しの部品',s.js(s.MON));e=time.time()+300;last=None;n=0;mid=0
+    while time.time()<e:
+      st=s.js("const q=x=>document.querySelector(x);return {map:!!q('#map.on'),loc:(q('#loc')||{}).textContent||'',c:!!q('#choices').children.length,f:q('#fade').classList.contains('on'),t:q('#msg .txt').textContent,typing:q('#msg .nx').style.visibility==='hidden',vis:getComputedStyle(q('#msg')).visibility==='visible'}")
+      if st['map'] or '執務室' in st['loc']:break
+      if st['c']:s.shot('選択肢');s.tap('#choices button,#choices>*',pause=1);continue
+      if st['f'] or not st['vis'] or not st['t']:time.sleep(.3);continue
+      if st['t']!=last:
+        last=st['t'];n+=1
+        if st['typing'] and len(st['t'])>=18 and mid<3:mid+=1;s.shot('文字送りの途中',False)
+      if st['typing']:time.sleep(.15);continue
+      if n<=12:s.shot('台詞%02d'%n)
+      time.sleep(.4);s.tap('#msg .txt',pause=.3)
+    else:s.shot('止まった',False);raise Stop('ハロルドの手前まで進まない（最後の台詞：%s）'%last)
+    time.sleep(1.5);s.shot('執務室へのマップ');s.drain()
+    M=s.js("return window.__M")
+    for l in M['lines']:s.log('台詞','／'.join(l['L']),'【動いた】' if l['moved'] else '','【横にはみ出し】' if l['wide'] else '','【画面外】%s'%l['box'] if l['out'] else '')
+    bad=[l['t'] for l in M['lines'] if l['moved'] or l['wide'] or l['out']]
+    if bad:raise Stop('問題のある台詞 %d：%s'%(len(bad),' / '.join(x[:20] for x in bad)))
+    return '台詞%d、文字が動いた台詞0、はみ出し0'%len(M['lines'])
   def run(s,limit=780):
+    s.d.goto(URL);s.boot();s.log('環境',json.dumps(s.js("return {ua:navigator.userAgent,inner:[innerWidth,innerHeight],dpr:devicePixelRatio}"),ensure_ascii=False));s.start()
+    if s.step('プロローグ',s.prologue):s.step('玄関〜ハロルドの手前',s.greet)
+    s.log('まとめ',json.dumps({'結果':s.res,'エラー':s.errs,'配置':s.lay},ensure_ascii=False,indent=1))
+  def run_full(s,limit=780):
     s.step('タイトル',s.title) 
     if s.step('プロローグ',s.prologue):s.step('セーブとロード',s.save)
     s.step('第一章の戦闘',lambda:s.battle(limit))
