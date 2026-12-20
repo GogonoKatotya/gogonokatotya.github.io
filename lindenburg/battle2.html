@@ -212,13 +212,23 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .t2 #stepbar .sts{flex-wrap:nowrap;white-space:nowrap}.t2 #info{font-size:12.5px}.t2 .tip{font-size:12px;line-height:1.45}.t2 .tip .skd,.t2 .tip .skd+br{display:none}.t2 #dialog{padding:8px 10px}
 #turnNo,#phase,#fore{white-space:nowrap}#fore{text-align:right;line-height:1.35}#turnNo small{white-space:nowrap}
 @media(max-width:390px){#turnNo{font-size:16px;letter-spacing:0}#turnNo small{margin-left:4px!important}#phase{font-size:11px;padding:3px 8px}#fore{font-size:11px}#hud .hl,#hud .hr{gap:6px}}
+body.st1 .bossOnly{display:none}
+#menuBtn{position:relative;width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none;line-height:1}
+#menuBtn svg{width:18px;height:18px;flex:none}#menuBtn .ml{font-size:10px;font-weight:700;line-height:1;white-space:nowrap}
+#menuBtn.unseen{background:#e0b04a;color:#2a2110;animation:mring 1.8s ease-out infinite}
+@keyframes mring{0%{box-shadow:0 0 0 0 #ffd76acc}70%,100%{box-shadow:0 0 0 9px #ffd76a00}}
+#menuBtn .mc{display:none}.mcue #menuBtn{z-index:7}
+.mcue #menuBtn .mc{display:block;position:absolute;top:calc(100% + 10px);right:0;background:#fffaf0;color:#2a2620;border:2px solid #b8862b;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 3px 10px #0009;pointer-events:none;animation:mbob 1s ease-in-out infinite}
+#menuBtn .mc:before{content:"";position:absolute;right:15px;top:-9px;border:8px solid transparent;border-bottom-color:#b8862b;border-top:0}
+@keyframes mbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+#rules{z-index:10}#overRule{display:block;margin:10px auto 0}
 </style>
 </head>
 <body>
 <div id="app">
   <header id="hud">
     <div class="hl"><span id="turnNo"></span><span id="phase" class="pill"></span></div>
-    <div class="hr"><span id="fore"></span><button id="menuBtn" class="icon" aria-label="メニュー"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="hr"><span id="fore"></span><button id="menuBtn" class="icon" aria-label="メニュー"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="ml" aria-hidden="true">メニュー</span><span class="mc" aria-hidden="true">「遊び方」はここ</span></button></div>
   </header>
   <nav id="party" aria-label="仲間"></nav>
   <div id="boardWrap"><div id="boardInner"><svg id="board" viewBox="0 0 384 384" xmlns="http://www.w3.org/2000/svg"></svg><svg id="fxs" viewBox="0 0 384 384" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -266,9 +276,9 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
     <div class="two"><div>行動する<b>＋1</b></div><div>待機する<b>＋3</b></div></div>
     <h3>困ったときは</h3>
     <p>右上のメニューから、2つの戻り方を選べる。</p>
-    <ul><li><b>このターンをやり直す</b><small>何度でも使える。評価の★も減らない</small></li><li><b>巻き戻し</b><small>前のターンのはじめへ戻る。1回の戦闘で3回まで</small></li></ul>
-    <h3>評価の★</h3>
-    <ul><li>ボス戦を<span class="goalN">8</span>ターン以内に終える</li><li>巻き戻しを使わない</li><li>全員が倒れずに終える</li></ul></div>
+    <ul><li><b>このターンをやり直す</b><small>何度でも使える<span class="bossOnly">。評価の★も減らない</span></small></li><li><b>巻き戻し</b><small>前のターンのはじめへ戻る。1回の戦闘で3回まで</small></li></ul>
+    <div class="bossOnly"><h3>評価の★</h3>
+    <ul><li>ボス戦を<span class="goalN">8</span>ターン以内に終える</li><li>巻き戻しを使わない</li><li>全員が倒れずに終える</li></ul></div></div>
 <div class="rpg"><h3>敵から伸びる線</h3>
     <div class="ln"><svg width="46" height="10"><path d="M2 5H44" stroke="#ff6b5e" stroke-width="3.5"/></svg><span><b>赤い線</b>　次の敵のターンに届く攻撃。数字は受けるダメージ。</span></div>
     <div class="ln"><svg width="46" height="10"><path d="M2 5H44" stroke="#ff8a80" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/></svg><span><b>薄い点線</b>　狙われているが、届かない攻撃。</span></div>
@@ -287,7 +297,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </div>
   </div></div>
 </div>
-<div id="over" class="hidden"><div class="box"><div id="overTitle"></div><div id="overText"></div><button id="againBtn">もう一度</button></div></div>
+<div id="over" class="hidden"><div class="box"><div id="overTitle"></div><div id="overText"></div><button id="againBtn">もう一度</button><button id="overRule" class="sub hidden">遊び方を見る</button></div></div>
 
 <script>
 const W=8,H=8,T=48;let VIS=8;const HEAL=12,HEAL_RANGE=2,GUARD_ID='none',TAUNT_RANGE=4,BUFF=6,LEADER='noa',STANCE=4,TP_ACT=1,TP_WAIT=3;let GOAL_TURNS=8;
@@ -545,6 +555,7 @@ function showAff(n){const d=$('dialog');let a=document.getElementById('baff');if
 function renderDialog(){
   const d=$('dialog');
   if(S.units&&$('sheet'))renderPanel();
+  menuCue();
   if(!S.dlg.length){d.classList.add('hidden');return;}
   d.classList.remove('hidden');
   d.querySelector('.who').textContent=S.dlg[0][0];
@@ -574,7 +585,7 @@ const dialogOpen=()=>S.dlg.length>0;
 
 function newGame(){TI=TDONE?TUT.length:-1;HIST=[];RW=RW_MAX;EV[STAGE]={rw:false,down:false,turns:0};
   S={sbNext:'single',wedge:null,wedgeDone:false,said:{},turn:1,phase:'player',sel:null,mode:null,orig:null,skill:null,usedLink:false,inspect:null,units:mkUnits(),preview:null,fx:[],tmp:[],dlg:[],bossTalked:false,tele:null,teleN:0,phaseKey:null};
-  $('over').classList.add('hidden');$('fx').innerHTML='';
+  $('over').classList.add('hidden');$('fx').innerHTML='';$('overRule').classList.add('hidden');
   startPlayerTurn();
 }
 function startPlayerTurn(){
@@ -1131,7 +1142,7 @@ function markDown(){if(S.units.some(u=>u.side==='A'&&u.hp<=0))EV[STAGE].down=tru
 function recordTurn(){markDown();HIST=HIST.filter(h=>h.s.turn<S.turn);HIST.push(snapAll());autoSave();}
 function restore(sn){setStage(sn.stage);CARRY=sn.carry;if(!TDONE){TI=sn.ti;TDONE=sn.tdone;}else TI=TUT.length;EV=JSON.parse(JSON.stringify(sn.ev));
   S=Object.assign(JSON.parse(JSON.stringify(sn.s)),{fx:[],tmp:[],dlg:[],dlgDone:null,preview:null,inspect:null,busy:false,phase:'player',sel:null,mode:null});
-  $('over').classList.add('hidden');$('fx').innerHTML='';refresh();renderDialog();
+  $('over').classList.add('hidden');$('fx').innerHTML='';$('overRule').classList.add('hidden');refresh();renderDialog();
   if(STAGE===2){try{parent.postMessage({bgm:CH2?'boss2':'boss'},'*');}catch(e){}}
   banner(`<small>TURN ${S.turn}</small>味方のターン`,'p');tutTurnStart();}
 const turnHead=()=>HIST.find(h=>h.s.turn===S.turn&&h.stage===STAGE);
@@ -1214,11 +1225,11 @@ async function toStage2(){
 }
 function lose(leader){
   if(CH2&&leader){loseCh2();return;}
-  S.phase='over';render();{const b=$('againBtn');b.textContent='もう一度';b.onclick=()=>newGame();}
+  S.phase='over';render();$('overRule').classList.remove('hidden');{const b=$('againBtn');b.textContent='もう一度';b.onclick=()=>newGame();}
   $('overTitle').textContent='撤退';$('overText').textContent=leader?'隊長のノアが倒れてしまった。ノアに向かう赤い線を、かばう・引きつける・位置で減らそう。':'全員が倒れてしまった。赤い線の先と、予測HPを見直してみよう。';$('over').classList.remove('hidden');
 }
 
-function render(){if(S.mode!=='move')hideVoice();
+function render(){document.body.classList.toggle('st1',STAGE===1);if(S.mode!=='move')hideVoice();
   const s=S,g=[];const u=selU();
   g.push('<defs><filter id="ol" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="d"/><feFlood flood-color="#1a1418" flood-opacity=".8"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#ff4d3f"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9a9a9a"/></marker></defs>');
   g.push(`<image href="${U(GROUND)}" x="0" y="0" width="${W*T}" height="${H*T}" style="image-rendering:pixelated"/>`);
@@ -1498,6 +1509,11 @@ $('ruleClose').onclick=()=>$('rules').classList.add('hidden');
 $('rules').onclick=e=>{if(e.target.id==='rules')$('rules').classList.add('hidden');};
 $('resetBtn').onclick=()=>{const r=$('resetBtn');if(!r.classList.contains('warn')){r.classList.add('warn');r.textContent='もう一度押すと最初から';return;}closeMenu();newGame();};
 $('againBtn').onclick=()=>newGame();
+function menuSeen(){try{return !!window.__ms||!!localStorage.getItem('v7-menu-seen');}catch(e){return !!window.__ms;}}
+function menuCue(){const c=S&&S.dlg&&S.dlg[0];$('menuBtn').classList.toggle('unseen',!BON.ch&&S&&!menuSeen());document.body.classList.toggle('mcue',!!(c&&c[1].includes('右上のメニュー')));}
+$('menuBtn').addEventListener('click',()=>{window.__ms=1;try{localStorage.setItem('v7-menu-seen','1');}catch(e){}menuCue();});
+$('overRule').onclick=()=>$('rules').classList.remove('hidden');
+setTimeout(menuCue,0);
 window.menuState=()=>({early:S.phase==='player'&&!S.busy&&!dialogOpen(),ch:!!BON.ch,redo:canRedo(),rw:canRw(),rwN:RW,tut:tutActive()});
 window.menuDo=k=>{if(k==='rules')$('rules').classList.remove('hidden');else if(k==='early')endTurn();else if(k==='redo')redoTurn();else if(k==='quit'){clearAuto();try{parent.postMessage({battle:'quit'},'*');}catch(e){}}else if(k==='rw')openRewind();else if(k==='reset')newGame();};
 try{if(parent!==window&&typeof parent.openOptBattle==='function')$('menuBtn').onclick=()=>parent.openOptBattle();}catch(e){}
@@ -1664,7 +1680,7 @@ function evalData2(st=2){const t=EV[st].turns;
 function evalHTML2(st=2){const t=EV[st].turns,ok=[t<=GOAL_TURNS,!EV[st].rw,!EV[st].down],n=ok.filter(Boolean).length;
   const m=v=>v?'<b style="color:#3f8a4a">達成</b>':'<span style="color:#9a8f80">未達成</span>';
   return `<b style="color:#b8902e;font-size:18px;letter-spacing:.1em">${'★'.repeat(n)}${'☆'.repeat(3-n)}</b><br>ターン数（${GOAL_TURNS}ターン以内）：${m(ok[0])}　${t}ターン<br>巻き戻しなし：${m(ok[1])}<br>全員生存：${m(ok[2])}`;}
-async function loseCh2(){S.phase='over';render();
+async function loseCh2(){S.phase='over';render();$('overRule').classList.remove('hidden');
   const aff=id=>AFF2[id==='celestia'?'celes':id]||0;
   const sc=['theo','celestia','nasha'].map(id=>unit(S,id)).filter(a=>a&&a.hp>0).sort((a,b)=>aff(b.id)-aff(a.id))[0];
   const L=[['ノア','……みんな、逃げ……ろ……','frustrated']];if(sc)L.push(SCREAM[sc.id]);
