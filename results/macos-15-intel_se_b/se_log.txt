@@ -1,0 +1,42 @@
+機種 iPhone SE (3rd generation) / iOS 26.2 (23C54)
+[   18s se] 環境 {"ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1", "inner": [375, 549], "dpr": 2}
+[   25s se] == プロローグ
+[   97s se] 案内のあと
+[  172s se] 文章の流れる速さ 毎秒19px
+[  237s se] -- プロローグ OK 台詞2
+[  237s se] == 玄関〜ハロルドの手前
+[  237s se] 折り返しの部品 ['object', 'まずは、|ハロルド団長に|ご挨拶なさってください。']
+[  301s se] 選択肢を選んだ
+[  350s se] 選択肢を選んだ
+[  381s se] 台詞 あらあら……もう着いて／いらしたんですね。   
+[  381s se] 台詞 あの……今日から来られる／隊長さん、ですよね？   
+[  381s se] 台詞 ああ、そうだよ。ノアだ。   
+[  381s se] 台詞 よかった。／お待ちしていました。   
+[  381s se] 台詞 本当は、外までお迎えに出る／つもりだったんですけど……／間に合いませんでした。   
+[  381s se] 台詞 では、改めまして。   
+[  381s se] 台詞 ようこそ、第七部隊へ。   
+[  381s se] 台詞 アナスタシアです。ナーシャと／お呼びください。   
+[  381s se] 台詞 よろしく頼む。   
+[  381s se] 台詞 まあ、ご丁寧に。こちらこそ、／よろしくお願いしますね。   
+[  381s se] 台詞 ナーシャは、ノアの足元に置かれた鞄に目を／やった。   
+[  381s se] 台詞 お荷物、重そうですね。／お部屋は奥の居住棟に／ご用意してありますから、／あとでご案内しますね。   
+[  381s se] 台詞 ありがとう、助かるよ。   
+[  381s se] 台詞 ふふ。隊長さんがいらっしゃる／日を、ずっとお待ちして／いたんです。   
+[  381s se] 台詞 社交辞令にしては、その声はどこか／弾んでいた。よほど待ち望まれていたらしい。   
+[  381s se] 台詞 何かお聞きになりたいことは／ありますか？   
+[  381s se] 台詞 ハロルド団長はどちらに？   
+[  381s se] 台詞 団長でしたら、執務室に／おられます。   
+[  381s se] 台詞 執務室までご案内しますね。／こちらです。   
+[  381s se] 台詞 ナーシャは軽やかに身を翻すと、先に立って／歩き出した。   
+[  381s se] 台詞 失礼します。   
+[  381s se] -- 玄関〜ハロルドの手前 OK 台詞21、文字が動いた台詞0、はみ出し0
+[  381s se] まとめ {
+ "結果": {
+  "プロローグ": "OK 台詞2",
+  "玄関〜ハロルドの手前": "OK 台詞21、文字が動いた台詞0、はみ出し0"
+ },
+ "エラー": [],
+ "配置": {}
+}
+落ちた記録 ExcUserFault_MobileSafari-2026-12-20-214333.ips {"is_simulated":1,"app_name":"MobileSafari","timestamp":"2026-12-20 21:43:33.00 +0000","app_version":"26.2","slice_uuid":"cebbdbfa-f927-36b9-82f8-1fa9bfb836aa","build_version":"8623.1.14.10.9","platform":7,"bundleID":"com.apple.mobilesafari","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"macOS 15.8.3 (24H241)","roots_installed":0,"name":"MobileSafari","incident_id":"B9D4
+  理由 "exception" : {"codes":"0x600000000000001f, 0x0000000000000000","reason":0,"message":"namespc 31 reason_code 0x0000000000000000","subtype":"GUARD_TYPE_USER","type":"EXC_GUARD","rawCodes":[6917529027641081887,0],"namespc":31} "termination" : {"namespace":"WEBKIT","flags":518,"code":0} 時刻 "captureTime" : "2026-12-20 21:33:59.2378 +0000" "procLaunch" : "2026-12-20 21:33:49.9263 +0000"
