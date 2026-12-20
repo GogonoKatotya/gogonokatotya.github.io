@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>リンデンブルク戦記</title>
+<script src="phrase.js"></script>
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -565,12 +566,13 @@ function renderDialog(){
   const ln=d.querySelector('.line'),txt=cur[1],vid=pf?pf[0]:null;
   const heart=()=>{};
   let sp=40;try{const v=localStorage.getItem('msgSpeed');sp=[70,40,18,0][v===null?1:+v];}catch(e){}
-  TYB.fin=()=>{clearInterval(TYB.t);TYB.typing=false;ln.textContent=txt;heart();};
+  TYB.fin=()=>{clearInterval(TYB.t);TYB.typing=false;P.all();heart();};
+  const P=PHR.lay(ln,txt);
   if(!sp){TYB.fin();return;}
-  TYB.typing=true;let i=0;ln.textContent='';
-  TYB.t=setInterval(()=>{i++;ln.textContent=txt.slice(0,i);const c=txt[i-1];
+  TYB.typing=true;let i=0;
+  TYB.t=setInterval(()=>{P.show(i++);const c=P.chars[i-1];
     if(vid&&c&&!/[\s、。，．・…‥！？!?「」『』（）()〜ー―—]/.test(c))try{parent.blip&&parent.blip(vid==='celes'?'celes':vid);}catch(e){}
-    if(i>=txt.length)TYB.fin();},sp);
+    if(i>=P.n)TYB.fin();},sp);
 }
 const TYB={t:0,cur:null,typing:false,fin:()=>{}};
 $('dialog').addEventListener('click',()=>{

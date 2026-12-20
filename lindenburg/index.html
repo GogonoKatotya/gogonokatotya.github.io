@@ -16,6 +16,7 @@
 <script>window.DEBUG_SWITCH=false;</script>
 <script>window.CG_GALLERY=false;if(!CG_GALLERY)document.documentElement.classList.add('nocg');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="phrase.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -12773,14 +12774,14 @@ function playBlip(f,v){const t=AC.currentTime,g=AC.createGain(),lp=AC.createBiqu
 function blip(c){const f=VOICE[c];if(!f||!AC)return;const now=performance.now();if(now-lastBlip<BLIP_GAP)return;lastBlip=now;playBlip(f,0.95);}
 const TY={timer:0,full:'',done:true};
 function hlText(t){const esc=x=>x.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));return {p:t.replace(/[【】]/g,''),h:esc(t).replace(/【([^】]*)】/g,'<span class="hl">$1</span>')};}
-function typeText(el,t,c){clearTimeout(TY.timer);const H=hlText(t);t=H.p;TY.full=t;TY.html=H.h;const ms=SPEEDS[speedIdx].ms;
- if(!ms){el.innerHTML=TY.html;TY.done=true;return;}
- TY.done=false;el.textContent='';const chars=[...t];let i=0,n=0;
- const step=()=>{if(i>=chars.length){el.innerHTML=TY.html;TY.done=true;$('msg').querySelector('.nx').style.visibility='';return;}
-  const ch=chars[i++];el.textContent+=ch;if(c&&!QUIET.test(ch))blip(c);
+function typeText(el,t,c){clearTimeout(TY.timer);const P=PHR.lay(el,t,'hl');TY.full=t.replace(/[【】]/g,'');TY.P=P;const ms=SPEEDS[speedIdx].ms;
+ if(!ms){P.all();TY.done=true;$('msg').querySelector('.nx').style.visibility='';return;}
+ TY.done=false;let i=0;
+ const step=()=>{if(i>=P.n){TY.done=true;$('msg').querySelector('.nx').style.visibility='';return;}
+  const ch=P.chars[i];P.show(i++);if(c&&!QUIET.test(ch))blip(c);
   TY.timer=setTimeout(step,/[。！？!?…]/.test(ch)?ms*4:/[、]/.test(ch)?ms*2.5:ms);};
  $('msg').querySelector('.nx').style.visibility='hidden';step();}
-function finishType(){clearTimeout(TY.timer);$('msg').querySelector('.txt').innerHTML=TY.html||TY.full;TY.done=true;$('msg').querySelector('.nx').style.visibility='';}
+function finishType(){clearTimeout(TY.timer);if(TY.P)TY.P.all();TY.done=true;$('msg').querySelector('.nx').style.visibility='';}
 $('msg').onclick=()=>{if(!TY.done){finishType();return;}if(wait){const w=wait;wait=null;SFX.next();w();}};
 {let dn=null;const now=()=>TY.done?wait:TY,ok=()=>{const a=$('app').classList,m=$('msg');
    return (a.contains('adv')||a.contains('talkover'))&&!a.contains('inbattle')&&!a.contains('ontitle')&&m.offsetParent!==null&&getComputedStyle(m).visibility==='visible'&&!$('fade').classList.contains('on')
@@ -12807,7 +12808,7 @@ const LIMIT_BASE=6.2,LIMIT_PER_CHAR=0.1;
 function limitMs(opts){const n=opts.reduce((a,o)=>a+[...o.t].length,0);return Math.round((LIMIT_BASE+n*LIMIT_PER_CHAR)*10)*100;}
 function choose(c){if(c.timed===true)c.timed=limitMs(c.opts);return new Promise(res=>{
   const m=$('msg');m.querySelector('.nx').style.display='none';
-  if(c.prompt){m.classList.add('nar');m.querySelector('.txt').textContent=c.prompt;}
+  if(c.prompt){m.classList.add('nar');PHR.lay(m.querySelector('.txt'),c.prompt,'hl').all();}
   const box=document.createElement('div');box.className='cbox'+(c.timed?' timed':'');
   box.innerHTML=(c.timed?`<div class="chead"><span class="hg">⏳</span>時間制限</div><div class="tb"><i></i></div>`:'')+(c.note?`<div style="font-size:12px;color:#ffe2a8;margin:-2px 2px 8px">${c.note}</div>`:'')+c.opts.map((o,i)=>`<button class="copt" data-i="${i}">${o.t}</button>`).join('');
   box.classList.add('open','ready');$('choices').innerHTML='';$('choices').appendChild(box);SFX.open();
