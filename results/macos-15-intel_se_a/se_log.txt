@@ -1,0 +1,19 @@
+機種 iPhone SE (3rd generation) / iOS 26.2 (23C54)
+[   17s se] 環境 {"ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1", "inner": [375, 549], "dpr": 2}
+[   21s se] == プロローグ
+[   39s se] 案内のあと
+[  114s se] 文章の流れる速さ 毎秒14px
+[  186s se] -- プロローグ OK 台詞2
+[  186s se] == 玄関〜ハロルドの手前
+[  186s se] 折り返しの部品 ['object', 'まずは、|ハロルド団長に|ご挨拶なさってください。']
+[  405s se] -- 玄関〜ハロルドの手前 NG ボタンが出てこない: #choices button,#choices>*
+[  405s se] まとめ {
+ "結果": {
+  "プロローグ": "OK 台詞2",
+  "玄関〜ハロルドの手前": "NG ボタンが出てこない: #choices button,#choices>*"
+ },
+ "エラー": [],
+ "配置": {}
+}
+落ちた記録 ExcUserFault_MobileSafari-2026-12-20-211331.ips {"is_simulated":1,"app_name":"MobileSafari","timestamp":"2026-12-20 21:13:31.00 +0000","app_version":"26.2","slice_uuid":"cebbdbfa-f927-36b9-82f8-1fa9bfb836aa","build_version":"8623.1.14.10.9","platform":7,"bundleID":"com.apple.mobilesafari","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"macOS 15.8.3 (24H241)","roots_installed":0,"name":"MobileSafari","incident_id":"DDFB
+  理由 "exception" : {"codes":"0x600000000000001f, 0x0000000000000000","reason":0,"message":"namespc 31 reason_code 0x0000000000000000","subtype":"GUARD_TYPE_USER","type":"EXC_GUARD","rawCodes":[6917529027641081887,0],"namespc":31} "termination" : {"namespace":"WEBKIT","flags":518,"code":0} 時刻 "captureTime" : "2026-12-20 21:06:55.5138 +0000" "procLaunch" : "2026-12-20 21:06:48.2720 +0000"
