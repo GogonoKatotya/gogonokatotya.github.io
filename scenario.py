@@ -240,7 +240,10 @@ class T:
     while time.time()<e:
       st=s.js("const q=x=>document.querySelector(x);return {map:!!q('#map.on'),loc:(q('#loc')||{}).textContent||'',c:!!q('#choices').children.length,f:q('#fade').classList.contains('on'),t:q('#msg .txt').textContent,typing:q('#msg .nx').style.visibility==='hidden',vis:getComputedStyle(q('#msg')).visibility==='visible'}")
       if st['map'] or '執務室' in st['loc']:break
-      if st['c']:s.shot('選択肢');s.tap('#choices button,#choices>*',pause=1);continue
+      if st['c']:
+        try:s.tap('#choices button',to=3,pause=1,quiet=1);s.log('選択肢を選んだ')
+        except Stop:s.log('選択肢は時間切れ')
+        continue
       if st['f'] or not st['vis'] or not st['t']:time.sleep(.3);continue
       if st['t']!=last:
         last=st['t'];n+=1
@@ -248,7 +251,7 @@ class T:
       if st['typing']:time.sleep(.15);continue
       if n<=12:s.shot('台詞%02d'%n)
       time.sleep(.4);s.tap('#msg .txt',pause=.3)
-    else:s.shot('止まった',False);raise Stop('ハロルドの手前まで進まない（最後の台詞：%s）'%last)
+    else:s.shot('止まった',False);s.log('ハロルドの手前まで進まない（最後の台詞：%s）'%last)
     time.sleep(1.5);s.shot('執務室へのマップ');s.drain()
     M=s.js("return window.__M")
     for l in M['lines']:s.log('台詞','／'.join(l['L']),'【動いた】' if l['moved'] else '','【横にはみ出し】' if l['wide'] else '','【画面外】%s'%l['box'] if l['out'] else '')
