@@ -14474,10 +14474,14 @@ async function chapterEnd(){
   ov.style.cssText='position:absolute;inset:0;z-index:17;background:#000;overflow:hidden;cursor:pointer';
   ov.innerHTML=`<div class="pic" style="position:absolute;inset:0;opacity:0;transition:opacity 1.8s"><img alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">
     <svg viewBox="0 0 941 1672" style="position:absolute;inset:0;width:100%;height:100%;font-family:'Shippori Mincho B1','Hiragino Mincho ProN','Yu Mincho',serif">
-      <text x="915" y="92" font-size="55" stroke-width="13" ${T}>第七部隊出撃準備中！</text>
-      <text x="915" y="162" font-size="43" stroke-width="11" ${T}>次章をお楽しみに！</text></svg></div>
+      <text x="918" y="118" font-size="74" stroke-width="16" ${T}>第七部隊出撃準備中！</text>
+      <text x="918" y="212" font-size="56" stroke-width="13" ${T}>次章をお楽しみに！</text></svg></div>
     <div class="tp" style="position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;pointer-events:none;opacity:0;transition:opacity .8s"><span style="display:inline-block;font-size:13px;letter-spacing:.1em;color:#fff6dc;background:#000a;border-radius:16px;padding:6px 16px">タップでタイトルへ戻る</span></div>`;
   $('app').appendChild(ov);
+  const lay=()=>{const W=ov.clientWidth,H=ov.clientHeight;if(!W||!H)return;const tall=W/H<941/1672,vw=tall?1672*W/H:941,s=Math.min(1,vw/941),sv=ov.querySelector('svg');
+    ov.querySelector('img').style.objectFit=tall?'cover':'contain';sv.setAttribute('preserveAspectRatio',tall?'xMidYMid slice':'xMidYMid meet');
+    [[74,16,118],[56,13,212]].forEach(([f,k,y],i)=>{const t=sv.querySelectorAll('text')[i];t.setAttribute('x',470.5+vw/2-23*s);t.setAttribute('y',y*s);t.setAttribute('font-size',f*s);t.setAttribute('stroke-width',k*s);});};
+  lay();addEventListener('resize',lay);
   try{
     const im=ov.querySelector('img'),tx=ov.querySelectorAll('text');
     await Promise.race([new Promise(r=>{im.onload=r;im.onerror=r;im.src='img/cg/next_ready.webp';}),sleep(5000)]);alive(g);
@@ -14485,8 +14489,8 @@ async function chapterEnd(){
     tx[0].style.opacity=1;await sleep(900);tx[1].style.opacity=1;await sleep(1400);
     ov.querySelector('.tp').style.opacity=1;
     await new Promise(r=>{ov.onclick=e=>{e.stopPropagation();ov.onclick=null;r();};});alive(g);
-  }catch(e){ov.remove();throw e;}
-  titleDecide(()=>{ov.remove();toTitle();},true);
+  }catch(e){removeEventListener('resize',lay);ov.remove();throw e;}
+  titleDecide(()=>{removeEventListener('resize',lay);ov.remove();toTitle();},true);
   await new Promise(()=>{});}
 
 async function preview2(){return chapterPreview({src:'img/cg/yokoku_ch2.webp',title:'煤だらけの機工師',GR:[
