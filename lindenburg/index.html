@@ -13907,7 +13907,7 @@ async function c2a(){
   stand('celes','l');stand('nasha','r');await sleep(500);
   await sayS('nasha','happy','おはようございます、ノアさん。');
   await sayS('nasha','smile','今日こそ、ゆっくり食べられるといいですね。');
-  await sayS('noa','shy','はは……昨日は、結局ほとんど食べられなかったからね。');
+  await sayS('noa','komari','はは……昨日は、結局ほとんど食べられなかったからね。');
   await sayS('celes','neutral','……そうだな。');
   await sayS(null,null,'しばらく、食器の触れ合う音だけが続いた。やがてナーシャが、匙を置いた。');
   await sayS('nasha','serious','……ノアさん。昨日、言いかけたことなんですけど。');
@@ -14273,7 +14273,7 @@ async function c2yard(){const a=A2();
   await sayS('celes','neutral','……貴公か。');
   if(a._trC)await sayS('celes','neutral','今朝の打ち込みは、少しは様になっていた。……少しはな。');
   else if(a._trN){await sayS('celes','exasperated','ナーシャに教わったのか。……あいつの説明は、『ふわっと』だの『じんわり』だの、さっぱり分からんだろう。');
-    await sayS('noa','shy','……確かに、少しね。');await sayS('celes','smile','ふっ。');}
+    await sayS('noa','komari','……確かに、少しね。');await sayS('celes','smile','ふっ。');}
   else{await sayS('celes','think','あの男と訓練したそうだな。何か得るものはあったのか？');
     await sayS('noa','exasperated','撃たれないこと、かな。');await sayS('celes','exasperated','……妙なことを教える男だ。');}
   await sayS('noa','think','ずいぶん大事に扱うんだね。');
@@ -14408,7 +14408,7 @@ async function c2theoEnd(){await preChars('theo');theoArmed(true);$('bgimg').sty
   await sayS(null,null,'木人の前に、テオドールが立っていた。矢をつがえ、ゆっくりと弦を引き絞る。');
   await sayS(null,null,'けれど、矢は放たれなかった。引き絞られた弦は、音もなく戻された。');
   await sayS('theo','lazy','……覗き見とは、趣味が悪いぜ、隊長さん。');
-  await sayS('noa','shy','ごめん。声をかけそびれて。');
+  await sayS('noa','komari','ごめん。声をかけそびれて。');
   await sayS('noa','resolve','セレスの手当て、ありがとう。君の薬がなかったら……。');
   await sayS('theo','tease','礼ならナーシャに言いな。俺は瓶の蓋を開けただけだ。');
   await sayS(null,null,'テオドールは弓を下ろし、灯りの消えた医務室のほうへ目をやった。');
@@ -14739,7 +14739,7 @@ document.addEventListener('visibilitychange',()=>{if(!AC)return;document.hidden?
  ['pointerdown','touchend'].forEach(t=>document.addEventListener(t,wake,{passive:true,capture:true}));
  addEventListener('pageshow',wake);addEventListener('focus',wake);window.acWake=wake;}
 $('go').addEventListener('click',()=>BGM.unlock());$('loadstart').addEventListener('click',()=>BGM.unlock());
-const FACEPRE={noa:['smile','laugh','surprise','troubled','serious','soothe','shy','angry','think','relief','wry','sad','resolve','panic','frustrated','exasperated','shocked'],
+const FACEPRE={noa:['komari','smile','laugh','surprise','troubled','serious','soothe','shy','angry','think','relief','wry','sad','resolve','panic','frustrated','exasperated','shocked'],
   nasha:['smile','happy','puzzled','surprise','wry','pray','shy','worried','lonely','serious','pout','wink','resolve','holdtears'],
   celes:['neutral','cold','surprise','apology','angry','think','relief','smile','sad','fear','smirk','exasperated','resolve'],
   mina:['smile','laugh','scold','worried']};
