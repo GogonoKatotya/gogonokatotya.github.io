@@ -288,7 +288,7 @@ body.st1 .bossOnly{display:none}
     <div class="rw"><i style="background:#7fd7ff"></i><b>水色</b><span>移動できる</span></div><div class="rw"><i style="background:#ff6b5e"></i><b>赤</b><span>攻撃が届く（1体を選ぶ）</span></div><div class="rw"><i style="background:#ffa04a"></i><b>橙</b><span>まとめて攻撃する範囲</span></div><div class="rw"><i style="background:#5fe08a"></i><b>緑</b><span>回復が届く</span></div><div class="rw"><i style="background:#ffd23c"></i><b>黄</b><span>かばう・薬などの支援が届く</span></div>
     <h3>敵の範囲を見る</h3>
     <p>敵をタップすると、動いて攻撃できる範囲が出る。もう一度タップすると、今いる場所から届く範囲に変わる。</p></div>
-<div class="rpg"><div class="mem"><div class="mh"><b>ノア</b><small>隊長・タンク</small></div><p>仲間の盾になる。</p><div class="sk"><b>かばう</b><em>―</em><span>隣の仲間1人の身代わりになる</span></div><div class="sk"><b>引きつける</b><em>―</em><span>4マス内の敵の狙いを、<br>次の番だけ自分に向ける</span></div><div class="sk"><b>盾の構え</b><em>TP3</em><span>次の敵のターンまで防御が上がる</span></div></div><div class="mem"><div class="mh"><b>セレス</b><small>近距離アタッカー</small></div><p>攻撃力が高い。隣の敵と戦う。</p><div class="sk"><b>薙ぎ払い</b><em>TP5</em><span>前の3マスを強く攻撃する</span></div></div><div class="mem"><div class="mh"><b>ナーシャ</b><small>ヒーラー</small></div><p>打たれ弱いので、敵から離して動かそう。</p><div class="sk"><b>光の矢</b><em>―</em><span>2〜3マス先の敵を攻撃<br>（隣は撃てない）</span></div><div class="sk"><b>癒しの祈り</b><em>TP2</em><span>2マス内の仲間を回復する</span></div></div><div class="mem"><div class="mh"><b>テオドール</b><small>バッファー</small><u>第二章から</u></div><p>打たれ弱い。仲間の隣で支える。</p><div class="sk"><b>弓</b><em>―</em><span>2〜3マス先の敵を攻撃<br>（隣は撃てない）</span></div><div class="sk"><b>薬草</b><em>TP3</em><span>隣の仲間を回復する</span></div><div class="sk"><b>紅蓮薬</b><em>TP4</em><span>隣の仲間の攻撃力が1.4倍<br>（使ったターンから3ターン）</span></div></div></div>
+<div class="rpg"><div class="mem"><div class="mh"><b>ノア</b><small>隊長・タンク</small></div><p>仲間の盾になる。</p><div class="sk"><b>かばう</b><em>―</em><span>隣の仲間1人の身代わりになる</span></div><div class="sk"><b>引きつける</b><em>―</em><span>4マス内の敵の狙いを、<br>次の番だけ自分に向ける</span></div><div class="sk"><b>盾の構え</b><em>TP3</em><span>次の敵のターンまで防御が上がる</span></div></div><div class="mem"><div class="mh"><b>セレス</b><small>近距離アタッカー</small></div><p>攻撃力が高い。隣の敵と戦う。</p><div class="sk"><b>薙ぎ払い</b><em>TP5</em><span>前の3マスを強く攻撃する</span></div></div><div class="mem"><div class="mh"><b>ナーシャ</b><small>ヒーラー</small></div><p>打たれ弱いので、敵から離して動かそう。</p><div class="sk"><b>光の矢</b><em>―</em><span>2〜3マス先の敵を攻撃<br>（隣は撃てない）</span></div><div class="sk"><b>癒しの祈り</b><em>TP2</em><span>2マス内の仲間を回復する</span></div></div><div class="mem"><div class="mh"><b>テオドール</b><small>バッファー</small><u>第二章から</u></div><p>打たれ弱い。仲間の隣で支える。</p><div class="sk"><b>弓</b><em>―</em><span>2〜3マス先の敵を攻撃<br>（隣は撃てない）</span></div><div class="sk"><b>薬草</b><em>TP3</em><span>自分か隣の仲間を回復する</span></div><div class="sk"><b>紅蓮薬</b><em>TP4</em><span>隣の仲間の攻撃力が1.4倍<br>（使ったターンから3ターン）</span></div></div></div>
 <div class="rpg"><h3>川<u>第二章から</u></h3>
     <ul><li>川に入ると、そこで移動が止まる</li><li>川の中からは、1マスしか動けない</li><li>橋の上は、普通に通れる</li></ul>
     <h3>空を飛ぶ敵<u>第二章から</u></h3>
@@ -409,7 +409,7 @@ function rangeTiles(from,rmin,rmax){const out=new Set();
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const m=Math.abs(x-from.x)+Math.abs(y-from.y);if(m>=rmin&&m<=rmax&&!ROCKS.has(k(x,y)))out.add(k(x,y));}return out;}
 function hereTiles(v){return rangeTiles(v,v.rmin,v.rmax);}
 function threatTiles(v,s){const out=new Set();for(const kk of reach(v,s).keys()){const [x,y]=kk.split(',').map(Number);for(const t of rangeTiles({x,y},v.rmin,v.rmax))out.add(t);}return out;}
-const SKILL_RANGE={blast:[2,4],heal:[0,HEAL_RANGE],buff:[1,1],link:[1,1],guard:[1,1],herb:[1,1],ember:[1,1]};
+const SKILL_RANGE={blast:[2,4],heal:[0,HEAL_RANGE],buff:[1,1],link:[1,1],guard:[1,1],herb:[0,1],ember:[1,1]};
 function guardOf(s,t){
   return s.units.find(o=>o.side==='A'&&o.hp>0&&o!==t&&o.guardId===t.id&&man(o,t)===1)||null;
 }
@@ -708,7 +708,7 @@ function targetsFor(u,mode){
   if(mode==='heal')return allies(S).filter(a=>man(a,u)<=HEAL_RANGE&&a.hp<a.max);
   if(mode==='guard')return allies(S).filter(a=>a!==u&&man(a,u)===1);
   if(mode==='blast')return enemies(S).filter(e=>{const m=man(u,e);return m>=2&&m<=4;});
-  if(mode==='herb')return allies(S).filter(a=>a!==u&&man(a,u)===1&&a.hp<a.max);
+  if(mode==='herb')return allies(S).filter(a=>man(a,u)<=1&&a.hp<a.max);
   if(mode==='ember')return allies(S).filter(a=>a!==u&&man(a,u)===1);
   return [];
 }
@@ -1433,7 +1433,7 @@ function renderPanel(){
         row('heal',u.id==='nasha'?'癒しの祈り':'癒し',`2マス内・HP+${healAmt(u)}・TP${COST.heal}`,th.length?`${th.length}人`:'なし',()=>{S.mode='skill';S.skill='heal';render();},!th.length||u.tp<COST.heal);}
       if(u.id==='ordin'){const tb=targetsFor(u,'blast');row('atk','高圧縮加農砲',`圧力を溜めて撃つ・周り9マスに爆風・TP${COST.blast}`,tb.length?`${tb.length}体`:'なし',()=>{S.mode='skill';S.skill='blast';render();},!tb.length||u.tp<COST.blast);}
       if(u.id==='theo'){const th=targetsFor(u,'herb'),te=targetsFor(u,'ember');
-        row('heal','薬草',`隣の仲間・HP+${herbAmt(u)}・TP${COST.herb}`,th.length?`${th.length}人`:'なし',()=>{S.mode='skill';S.skill='herb';render();},!th.length||u.tp<COST.herb);
+        row('heal','薬草',`自分か隣の仲間・HP+${herbAmt(u)}・TP${COST.herb}`,th.length?`${th.length}人`:'なし',()=>{S.mode='skill';S.skill='herb';render();},!th.length||u.tp<COST.herb);
         row('buff','紅蓮薬',`隣の仲間の攻撃×1.4（3ターン）・TP${COST.ember}`,te.length?`${te.length}人`:'なし',()=>{S.mode='skill';S.skill='ember';render();},!te.length||u.tp<COST.ember);}
       if(u.id==='noa')row('guard','盾の構え',`次の敵のターンまで防御+${stanceAmt(u)}・TP${COST.stance}`,'自分',()=>{S.mode='confirm';S.confirm='stance';render();},u.tp<COST.stance);
       if(u.id==='celestia'){const best=Math.max(...DIRS.map(([dx,dy])=>sweepHits(u,dx,dy).length));
@@ -1459,7 +1459,7 @@ function renderPanel(){
       else{tip('赤のマスが射程。狙う敵をタップすると、爆風の範囲が橙で表示される。');
         small([['キャンセル',()=>{S.mode='act';S.skill=null;render();}]]);}
     }else if(S.mode==='target'||S.mode==='skill'){
-      const sk={buff:'加護をかける仲間',link:'もう一度動かす仲間',heal:'癒す仲間',guard:'かばう仲間',herb:'薬草を渡す仲間',ember:'紅蓮薬を渡す仲間'}[S.skill];
+      const sk={buff:'加護をかける仲間',link:'もう一度動かす仲間',heal:'癒す仲間',guard:'かばう仲間',herb:'薬草を使う仲間',ember:'紅蓮薬を渡す仲間'}[S.skill];
       tip(`${S.mode==='target'?'攻撃する敵':sk}をタップ。${S.mode==='target'?'敵の上の数字は、与えるダメージ。':S.skill==='heal'||S.skill==='herb'?'仲間の上の数字は、回復するHP。':''}`);
       small([['キャンセル',()=>{S.mode='act';S.skill=null;render();}]]);
     }
