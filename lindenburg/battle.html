@@ -1398,6 +1398,7 @@ function hint(){
   const p=S.preview;
   const dead=allies(S).filter(a=>p.hp[a.id]===0);
   if(S.tele&&S.tele.kind==='all'){const dd=allies(S).filter(a=>p.hp[a.id]===0);return dd.length?`⚠ <b>回避できない全体攻撃が来る！</b> ${dd.map(a=>a.name).join('・')}が耐えられない。ナーシャの癒しやノアの盾の構えで備えよう。`:'⚠ <b>回避できない全体攻撃が来る！</b> 全員が受ける。HPの低い仲間を回復して備えよう。';}
+  if(S.tele&&S.tele.bid==='b1'){const b=unit(S,'b1'),t=b&&b.hp>0&&S.units.find(u=>u.id===b.intent&&u.hp>0);if(t)return `⚠ <b>親玉が${t.name}を狙っている！</b> 仲間を巻き込まないように離れ、攻撃に備えよう。`;}
   if(S.tele){const inside=allies(S).filter(a=>S.tele.tiles.some(([x,y])=>x===a.x&&y===a.y));if(inside.length)return `⚠ <b>${S.tele.bid==='b1'?'親玉':'魔獣'}の大技が来る！</b> 赤く光るマスにいる${inside.map(a=>a.name).join('・')}を外へ逃がそう。`;}
   if(p.hp[LEADER]===0)return '⚠ <b>隊長のノアが倒れる予測！</b> ノアが倒れると敗北。ノアを赤い線の届かない場所へ下げよう。';
   if(dead.length)return `⚠ <b>${dead.map(a=>a.name).join('・')}</b>が倒される予測！ ノアに「かばう」を頼むか、赤い線が薄い点線に変わる場所へ下がらせよう。`;
