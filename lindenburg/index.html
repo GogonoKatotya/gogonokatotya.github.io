@@ -13177,7 +13177,7 @@ async function tour3(){
   stand('nasha','c');await sleep(500);
   await sayS('nasha','smile','大浴場です。手前が男湯で、奥が女湯です。');
   await sayS('nasha','wink','……間違えないでくださいね？');
-  const r=await pick({timed:true,opts:[{t:'気をつけるよ。',face:'smile'},{t:'間違えたら、どうなるのかな？',face:'shy'}],to:null});
+  const r=await pick({timed:true,opts:[{t:'気をつけるよ。',face:'smile'},{t:'間違えたら、どうなるのかな？',face:'shy'}],to:['think','…………']});
   if(r===0)await sayS('nasha','smile','はい、お願いしますね。');
   else if(r===1){await sayS(null,null,'ナーシャが、じとっとした目でノアを見た。');
     await sayS('nasha','pout','……何を想像してるんですか……？');
@@ -13209,7 +13209,7 @@ async function tour4(){
   stand('nasha','c');await sleep(500);
   await sayS('nasha','smile','ここが食堂です。奥が厨房になっています。');
   await sayS('nasha','smile','食事は当番制なんです。そのうちノアさんにも回ってきますからね。');
-  const r=await pick({timed:true,opts:[{t:'料理は得意だよ。',face:'smile'},{t:'料理は、したことがなくて……。',face:'troubled'}]});
+  const r=await pick({timed:true,opts:[{t:'料理は得意だよ。',face:'smile'},{t:'料理は、したことがなくて……。',face:'troubled'}],to:['troubled','…………']});
   if(r===0){addAff('nasha',1);await sayS('nasha','happy','本当ですか？　楽しみにしてますね！',1);}
   else if(r===1){addAff('nasha',1);await sayS('nasha','happy','大丈夫です、私が教えますから！',1);}
   else{await sayS('nasha','puzzled','……もしかして、苦手ですか？');await sayS('noa','shy','あはは……。');}
@@ -13743,7 +13743,7 @@ async function loungeCeles(){const aff=G.aff;aff._lc=1;
   await sayS('celes','smile','……首席というのも、飾りではないらしい。');
   await sayS('celes','cold','だが、私をかばったのは余計だ。');
   await sayS('celes','neutral','隊長が倒れれば、部隊は終わる。二度とするな。');
-  const r=await pick({timed:true,opts:[{t:'仲間を守るのも、隊長の務めだ。',face:'serious'},{t:'わかった。気をつけるよ。',face:'smile'}]});
+  const r=await pick({timed:true,opts:[{t:'仲間を守るのも、隊長の務めだ。',face:'serious'},{t:'わかった。気をつけるよ。',face:'smile'}],to:['troubled','…………']});
   if(r===0){aff._celesCover=1;await sayS(null,null,'カップが、卓に強く置かれた。');aff.celes-=1;await sayS('celes','angry','私は、守られるためにここにいるのではない！',-1);
     await sayS(null,null,'鋭い声が、談話室に響いた。暖炉の火が、ぐらりと揺れる。');
     await sayS(null,null,'セレスは、はっとしたように口をつぐんだ。');
@@ -14158,7 +14158,7 @@ async function c2sword(){A2()._sSw=1;theoArmed(false);
   await sayS('theo','sharp','……なんだ、この剣。普通じゃないぞ。');
   await sayS(null,null,'射手の目が、刀身を隅々までなぞる。刻まれた文字に気づいて、片眉が上がった。――『第百二十期　王立士官学校　優秀卒業生』。');
   await sayS('theo','tease','ノア、これ盗んできたのか？');
-  const r=await pickO([1,0,2],{timed:true,opts:[{t:'国王陛下から手渡されたんだ。',face:'firm'},{t:'士官学校の卒業祝いだよ。',face:'smile'},{t:'実は、そうなんだ。',face:'shy'}]});
+  const r=await pickO([1,0,2],{timed:true,opts:[{t:'国王陛下から手渡されたんだ。',face:'firm'},{t:'士官学校の卒業祝いだよ。',face:'smile'},{t:'実は、そうなんだ。',face:'shy'}],to:['troubled','…………']});
   if(r===0){addAff('theo',1);await sayS('theo','laugh','はっはっは！　ノアも冗談を言うんだな！',1);await sayS('noa','exasperated','（……本当なんだけどな。）');}
   else if(r===1)await sayS('theo','think','……へぇ。祝いにしちゃ、ずいぶん出来すぎてるがな。');
   else if(r===2){await sayS('theo','surprise','……は？');addAff('theo',-1);await sayS('theo','exasperated','おいおい……隊長さんがそれじゃ、洒落にならねぇぞ。',-1);
