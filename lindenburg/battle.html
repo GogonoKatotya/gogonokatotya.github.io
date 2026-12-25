@@ -213,6 +213,15 @@ body.st1 .bossOnly{display:none}
 #menuBtn .mc:before{content:"";position:absolute;right:15px;top:-9px;border:8px solid transparent;border-bottom-color:#b8862b;border-top:0}
 @keyframes mbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 #rules{z-index:10}#overRule{display:block;margin:10px auto 0}
+#gcov{position:fixed;inset:0;z-index:6}
+#gcov .gb{position:absolute;text-align:center;color:#fff;padding:12px 0 14px;background:linear-gradient(90deg,transparent,#5a3d0cf0 12%,#a87a22f0 50%,#5a3d0cf0 88%,transparent);text-shadow:0 2px 6px #0009;animation:gbIn .28s ease-out both}
+#gcov .gb small{display:block;font-size:11px;letter-spacing:.4em;font-weight:800;margin-bottom:4px}
+#gcov .gb b{display:block;font-size:26px;font-weight:900;letter-spacing:.14em}
+#gcov .gb span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;margin-top:6px}
+#gcov .gb em{display:block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.1em;margin-top:10px;opacity:.85;animation:gbTap 1.6s ease-in-out infinite}
+@keyframes gbTap{50%{opacity:.4}}
+#gcov.out .gb{opacity:0;transition:opacity .25s;animation:none}
+@keyframes gbIn{from{opacity:0;transform:scaleY(.4)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -258,7 +267,7 @@ body.st1 .bossOnly{display:none}
     <div class="rpgs"><div class="rpg on"><h3>1ターンの流れ</h3>
     <ol><li>動かす仲間をタップ</li><li>水色のマスをタップして移動<small>動かないときは「その場で行動」</small></li><li>攻撃・技・待機から選ぶ<small>届く敵を2回タップしても攻撃できる</small></li><li>全員が動いたら「ターン終了」</li></ol>
     <h3>勝ち負け</h3>
-    <p>敵をすべて倒せば勝利。<br><b class="hl">★ノアが倒れると敗北</b><br>ほかの仲間が倒れても、戦闘は続く。</p>
+    <p id="goalTxt"></p>
     <h3>TP</h3>
     <p>技を使うと減る。溜められるのは10まで。</p>
     <div class="two"><div>行動する<b>＋1</b></div><div>待機する<b>＋3</b></div></div>
@@ -472,6 +481,25 @@ const NAMEKEY={'エイダ':'ada','ペトラ':'petra','テオドール':'theo','�
 const HEAD={ada:[33,7,256],theo:[33,6,256],petra:[33,9,256],noa:[32,8,256],celestia:[30,8,256],nasha:[32,10,256],imp:[33,22,256],beast:[66,19,512]};
 function faceCss(key,w,h,sc){const sp=SPRITES[key],hd=HEAD[key];if(!sp||!hd)return '';
   return `background-image:url(${U0(sp.idle)});background-size:${hd[2]*sc}px auto;background-position:${-(hd[0]*sc-w/2)}px ${-(hd[1]*sc-2)}px`;}
+const goalWin=()=>S.goal||('敵の全滅'),goalLose=()=>S.goalL||'ノアの戦闘不能';
+let GOALB=0,GPRE='';
+let OPT=0,OPW=0;
+function bkOpen(){let c=!OLREADY;const dark=(w,id)=>{const e=w.document.getElementById(id);return !!e&&(e.classList.contains('on')||+w.getComputedStyle(e).opacity>.02);};
+  if(!c){c=dark(window,'sfade');if(!c)try{if(parent!==window)c=dark(parent,'fade')||dark(parent,'bcCov');}catch(e){}}
+  const n=Date.now();if(c){OPT=0;if(!OLREADY)return false;if(!OPW)OPW=n;return n-OPW>8000;}
+  OPW=0;if(!OPT)OPT=n;return n-OPT>=250;}
+function goalRules(){const e=$('goalTxt');if(e&&S)e.innerHTML=`<b>勝利条件</b>　${goalWin()}<br><b class="hl">敗北条件</b>　${goalLose().replace('ノア','★ノア')}<br>ほかの仲間が倒れても、戦闘は続く。`;}
+function goalBand(chg){return new Promise(res=>{document.querySelectorAll('#gcov').forEach(e=>e.remove());const c=document.createElement('div'),r=$('boardWrap').getBoundingClientRect();c.id='gcov';
+  c.innerHTML=`<div class="gb" style="top:${Math.round(r.top+r.height*.32)}px;left:${r.left}px;width:${r.width}px"><small>${chg?'勝利条件変更':'勝利条件'}</small><b>${goalWin()}</b><span>敗北条件：${goalLose()}</span><em>タップして進む</em></div>`;
+  document.body.appendChild(c);const t0=Date.now();let done=false;const fin=()=>{if(done)return;done=true;c.classList.add('out');setTimeout(()=>{c.remove();res();},260);};
+  c.onclick=e=>{e.stopPropagation();if(Date.now()-t0>400)fin();};});}
+async function setGoal(w,l){S.goal=w;if(l)S.goalL=l;goalRules();await goalBand(true);}
+function goalIntro(){const n=++GOALB,s0=S,t0=Date.now();let ok=0;const turnB=()=>banner(`<small>TURN ${S.turn}</small>味方のターン`,'p');
+  const go=async()=>{if(n!==GOALB)return;if(S!==s0||S.phase!=='player'){GOALB=0;return;}const now=Date.now();
+    if(dialogOpen()||S.busy&&!s0.goalHold||S.mode==='anim'||!bkOpen()||now-t0<800){ok=0;setTimeout(go,60);return;}
+    if(!ok)ok=now;if(now-ok<200){setTimeout(go,60);return;}
+    if(GPRE){const m=GPRE;GPRE='';banner(m,'e');await new Promise(r=>setTimeout(r,1350));if(n!==GOALB||S!==s0)return;}
+    await goalBand();if(n!==GOALB)return;GOALB=0;if(S===s0&&S.phase==='player')turnB();};go();}
 let BNN=0;function banner(text,cls){const b=$('banner');if(!b)return;const n=++BNN;b.className='hidden';b.innerHTML=text;void b.offsetWidth;b.className=cls;setTimeout(()=>{if(BNN===n)b.className='hidden';},1300);}
 function renderHUD(){
   $('turnNo').innerHTML='ターン '+S.turn+(STAGE===2?`<small style="font-size:11px;font-weight:500;margin-left:6px;color:${S.turn>GOAL_TURNS?'#8a8478':'#d4ad55'}">目標${GOAL_TURNS}</small>`:'');
@@ -513,7 +541,7 @@ function renderDialog(){
   if(S.units&&$('sheet'))renderPanel();
   menuCue();
   if(!S.dlg.length){d.classList.add('hidden');return;}
-  d.classList.remove('hidden');
+  if(TYB.cur!==S.dlg[0]&&!bkOpen()){d.classList.add('hidden');clearTimeout(TYB.w);const s0=S;TYB.w=setTimeout(()=>{if(S===s0)renderDialog();},50);return;}  d.classList.remove('hidden');
   d.querySelector('.who').textContent=S.dlg[0][0];
   const pf=PFACE[S.dlg[0][0]];const fe=d.querySelector('.face');
   if(pf){const fk=S.dlg[0][2]||pf[1];fe.style.cssText=`background-image:url(${U0(PIMG[`face_${pf[0]}_${fk}`]||`img/f/${pf[0]}_${fk}.webp`)});background-size:cover;background-position:center;image-rendering:auto;display:block`;}else fe.style.cssText='display:none';
@@ -532,7 +560,7 @@ function renderDialog(){
 const TYB={t:0,cur:null,typing:false,fin:()=>{}};
 $('dialog').addEventListener('click',()=>{
   if(TYB.typing){TYB.fin();return;}
-  S.dlg.shift();TYB.cur=null;renderDialog();
+  if(S.dlg.length&&TYB.cur!==S.dlg[0])return;  S.dlg.shift();TYB.cur=null;renderDialog();
   if(!S.dlg.length&&S.units)render();
   if(!S.dlg.length&&S.dlgDone){const f=S.dlgDone;S.dlgDone=null;f();}
 });
@@ -554,7 +582,7 @@ function startPlayerTurn(){
     if(!S.fanTut){S.fanTut=true;setTimeout(()=>showDialog([[NR,'――親玉が、ナーシャに狙いを定めて力を溜めている！'],[NR,'――次の敵のターン、赤く光る範囲に衝撃波が放たれる。ナーシャがまともに受ければ、ただでは済まない。'],[NR,'――ノアを親玉に近づけて「引きつける」を使えば、狙いをノアに向けさせられる。']]),1300);}}
   const rf=spawnReinforcements();
   refresh();
-  banner(`<small>TURN ${S.turn}</small>味方のターン`,'p');
+  if(S.turn===1)goalIntro();else banner(`<small>TURN ${S.turn}</small>味方のターン`,'p');
   runEvents('turn');tutTurnStart();recordTurn();
 }
 const REINF=[{turn:3,msg:'敵の増援！',units:[{id:'r1',spr:'imp',ai:'rush',name:'下級悪魔',short:'魔',hp:14,max:14,atk:9,def:1,mov:3,rmin:1,rmax:1,at:[[6,0],[5,0],[7,0]]},
@@ -632,7 +660,7 @@ function runEvents(on){
   return false;
 }
 function checkBossTalk(){runEvents('act');}
-function refresh(){S.preview=simulate();render();}
+function refresh(){S.preview=simulate();render();goalRules();}
 const selU=()=>S.sel?unit(S,S.sel):null;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
@@ -1108,8 +1136,8 @@ function evalHTML(){const t=EV[2].turns,ok=[t<=GOAL_TURNS,!EV[2].rw,!EV[2].down]
   const m=v=>v?'<b style="color:#3f8a4a">達成</b>':'<span style="color:#9a8f80">未達成</span>';
   return `<b style="color:#b8902e;font-size:18px;letter-spacing:.1em">${'★'.repeat(n)}${'☆'.repeat(3-n)}</b><br>親玉戦のターン数（${GOAL_TURNS}ターン以内）：${m(ok[0])}　${t}ターン<br>巻き戻しなし：${m(ok[1])}<br>全員生存：${m(ok[2])}`;}
 function tryResume(){if(!BON.resume)return false;let d=null;try{d=JSON.parse(localStorage.getItem(BKEY));}catch(e){}if(!d||!d.cur||(BON.ch&&d.bk!==BON.bk))return false;
-  RW=d.rw;HIST=d.hist||[];S={units:[],fx:[],tmp:[],dlg:[]};restore(d.cur);
-  if(d.end){const s0=S;S.busy=true;const go=()=>{if(S!==s0||S.phase!=='player')return;if(dialogOpen()||!OLREADY){setTimeout(go,300);return;}S.busy=false;endTurn();};setTimeout(go,1800);}
+  RW=d.rw;HIST=d.hist||[];S={units:[],fx:[],tmp:[],dlg:[]};restore(d.cur);BNN++;$('banner').className='hidden';goalIntro();
+  if(d.end){const s0=S;S.busy=S.goalHold=true;const go=()=>{if(S!==s0||S.phase!=='player')return;if(dialogOpen()||!OLREADY||GOALB){setTimeout(go,300);return;}S.busy=S.goalHold=false;endTurn();};setTimeout(go,1800);}
   return true;}
 const dlgP=l=>new Promise(r=>showDialog(l,r));
 const DOWN={celestia:['セレス','ここまでか……！','fear'],nasha:['ナーシャ','ごめんなさい……あとは……','holdtears']};
