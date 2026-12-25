@@ -1031,10 +1031,30 @@ async function animateMove(u,path){
   delete u.rx;delete u.ry;u.walking=false;S.busy=false;
 }
 const atkLabel=u=>({name:u.id==='nasha'?'光の矢':u.id==='theo'?'弓':'攻撃',desc:`攻${u.atk}${u.buff?'+'+u.buff:''}・射程${u.rmin===u.rmax?u.rmax:u.rmin+'〜'+u.rmax}`});
+let PEEK=null;const PKIMG=new Map();
+const pkImg=src=>{if(!PKIMG.has(src))PKIMG.set(src,new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=src;}));return PKIMG.get(src);};
+async function pkDraw(c,v,f=animFrame){const sc=T/64;c.imageSmoothingEnabled=false;c.save();
+  {const SP=SPRITES[KEY(v)];
+    if(SP){const fw=SP.fw||64,fh=SP.fh||64,i=await pkImg(SP.idle);c.drawImage(i,f*fw,(v.dir||0)*fh,fw,fh,v.x*T+T/2-fw*sc/2,v.y*T-2+T-fh*sc,fw*sc,fh*sc);}}
+  c.restore();}
+async function peekAt(v){const s=S,ix=s.units.indexOf(v),B=s.units.filter((o,i)=>o!==v&&o.boss&&o.hp>0&&(o.y>v.y||o.y===v.y&&i>ix)&&o.y-v.y<=3&&Math.abs(o.x-v.x)<=3);if(!B.length)return;
+  const N=176,R=2,ox=v.x*T+T/2-N/2,oy=v.y*T+T-N+24,mk=()=>{const e=document.createElement('canvas');e.width=e.height=N*R;return e;},P={s,turn:s.turn,id:v.id,x:v.x,y:v.y,b:B.map(o=>[o,o.x,o.y])};PEEK=P;
+  try{const lay=async(l,f)=>{const e=mk(),c=e.getContext('2d');c.setTransform(R,0,0,R,-ox*R,-oy*R);for(const o of l)await pkDraw(c,o,f);return e;};
+    const a=await lay([v]),px=e=>e.getContext('2d').getImageData(0,0,N*R,N*R).data,da=px(a);P.cover=0;
+    for(let f=0;f<4;f++){const db=px(await lay(B,f));let n=0,h=0;for(let i=3;i<da.length;i+=4)if(da[i]>128){n++;if(db[i]>128)h++;}P.cover=Math.max(P.cover,n?h/n:0);}
+    if(PEEK!==P)return;if(P.cover<.3){PEEK=null;return;}
+    const sil=mk(),q=sil.getContext('2d');q.drawImage(a,0,0);q.globalCompositeOperation='source-in';q.fillStyle=v.side==='A'?'#5dff8a':'#ff4030';q.fillRect(0,0,N*R,N*R);
+    const e=mk(),c=e.getContext('2d');for(let i=0;i<16;i++)c.drawImage(sil,Math.round(4*Math.cos(i*Math.PI/8)),Math.round(4*Math.sin(i*Math.PI/8)));
+    c.globalCompositeOperation='destination-out';c.drawImage(a,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=.25;c.drawImage(sil,0,0);
+    P.url=e.toDataURL();P.ox=ox;P.oy=oy;P.n=N;render();}catch(e){if(PEEK===P)PEEK=null;}}
+function peekDraw(s,g){const p=PEEK;if(!p||!p.url||p.s!==s||s.phase!=='player'||s.busy||s.turn!==p.turn)return;const v=unit(s,p.id);
+  if(!v||v.hp<=0||v.x!==p.x||v.y!==p.y||p.b.some(([o,x,y])=>o.hp<=0||o.x!==x||o.y!==y))return;
+  g.push(`<image pointer-events="none" href="${p.url}" x="${p.ox}" y="${p.oy}" width="${p.n}" height="${p.n}"/>`);}
 function onTile(x,y){
   if(S.phase!=='player'||dialogOpen()||S.busy||S.mode==='anim'||WHOLD===S)return;
   if(tutActive()&&!tutTile(x,y))return;
   const u=selU(),o=at(S,x,y);
+  if(PEEK){PEEK=null;render();}if(o)peekAt(o);
   if(S.mode==='move'&&u){
     const r=reach(u,S);
     if(r.has(k(x,y))){S.orig={x:u.x,y:u.y,dir:u.dir};const path=findPath(u,x,y,S);S.mode='act';animateMove(u,path).then(()=>{refresh();tutDone('move');});return;}
@@ -1092,9 +1112,9 @@ async function endTurn(){
   banner(`<small>TURN ${S.turn}</small>敵のターン`,'e');await wait(900);
   if(S.wedge){S.wedge.rem--;if(!WATK)await sabGuard();if(S.wedge.rem<=0){await fireWedge();return;}}
   S.sabAtk=false;
-  const down0=allies(S).map(a=>a.id);
+  const s0=S,down0=allies(S).map(a=>a.id);
   if(S.tele){const b=unit(S,S.tele.bid||'boss');if(b&&b.hp>0){await camGo(b.x);await bossUlt(b);}const ul=S.tele.ult;S.tele=null;S.bossRest=true;if(b){b.btp=ul.after;if(ul.after)setTimeout(()=>popup(b,'TP+'+ul.after,'tp'),300);}render();await wait(300);
-    if(unit(S,LEADER).hp<=0){lose(true);return;}if(!allies(S).length){lose();return;}}
+    if(unit(S,LEADER).hp<=0){lose(true);return;}if(!allies(S).length){lose();return;}await downLines(down0);if(S!==s0)return;S.busy=true;}
   S.bossActed=false;
   for(const e of S.units.filter(v=>v.side==='E')){
     if(e.hp<=0)continue;
@@ -1114,6 +1134,7 @@ async function endTurn(){
     else await wait(250);
     if(S.spNow){const su=unit(S,S.spNow);S.spNow=null;if(su&&su.hp>0)await endureScene(su);S.busy=true;}
     if(!allies(S).length||unit(S,LEADER).hp<=0)break;
+    await downLines(down0);if(S!==s0)return;S.busy=true;
   }
   if(unit(S,LEADER).hp<=0){lose(true);return;}
   if(!allies(S).length){lose();return;}
@@ -1336,7 +1357,7 @@ function render(){document.body.classList.toggle('st1',STAGE===1);if(S.mode!=='m
   for(const o of s.units.filter(v=>v.side==='A'&&v.hp>0&&v.guardId)){{const t=unit(s,o.guardId);if(t&&t.hp>0){const ox=o.x*T+T/2,oy=o.y*T+T/2,tx=t.x*T+T/2,ty=t.y*T+T/2;
     LN.push(`<line x1="${ox}" y1="${oy}" x2="${tx}" y2="${ty}" stroke="#ffd76a" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/><path d="M${tx+10} ${t.y*T+4} l7 3 v5 c0 5 -4 7 -7 9 c-3 -2 -7 -4 -7 -9 v-5z" fill="#ffd76a" stroke="#4a3a10" stroke-width="1"/>`);}}}
   if(s.phase==='player'&&u&&s.mode==='target'&&!s.busy)for(const t of targetsFor(u,'attack'))LN.push(arc(u,t,'ally'));
-  g.push(...LN);
+  g.push(...LN);peekDraw(s,g);
   if(s.phase==='player'&&s.preview&&!s.busy){
     for(const id in dmgOn){
       const v=unit(s,id);const dead=s.preview.hp[id]===0;
