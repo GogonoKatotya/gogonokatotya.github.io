@@ -177,6 +177,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #htip label{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:#7a6a52;margin-top:10px}
 #htip .sh{display:inline-block;vertical-align:-3px;width:16px;height:16px}
 html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
+body{position:fixed;left:0;top:0;width:100%}
 #start{position:absolute;inset:0;z-index:20;display:block;padding:0;background:#fff;container-type:size;overflow:hidden;color:#3a2f24;
  font-family:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;--gold1:#f3dc9a;--gold2:#b8862f;--gold3:#7a5418;--ink:#3a2f24}
 #start .t-frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100cqw,calc(100cqh*941/1672));aspect-ratio:941/1672;container-type:inline-size}
@@ -14745,6 +14746,12 @@ const FACEPRE={noa:['komari','smile','laugh','surprise','troubled','serious','so
   mina:['smile','laugh','scold','worried']};
 const PREIMG=[];
 $('app').addEventListener('scroll',()=>{const a=$('app');a.scrollTop=0;a.scrollLeft=0;});
+{const V=window.visualViewport,typing=()=>{const e=document.activeElement;return !!e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&!/^(range|checkbox|radio|file|button)$/.test(e.type)));};
+ const home=()=>{if(typing()||(V&&V.scale>1.01))return;scrollTo(0,0);const h=document.documentElement,b=document.body;if(h.scrollTop)h.scrollTop=0;if(b.scrollTop)b.scrollTop=0;};
+ let q=0;const soon=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;if(scrollY||scrollX||document.body.scrollTop||(V&&V.offsetTop>.5))home();});};
+ addEventListener('scroll',soon,{passive:true});if(V){V.addEventListener('scroll',soon);V.addEventListener('resize',soon);}
+ addEventListener('focusout',()=>setTimeout(home,80));addEventListener('pageshow',home);addEventListener('click',home,true);
+ const mo=new MutationObserver(home);mo.observe($('fade'),{attributes:true,attributeFilter:['class']});mo.observe($('app'),{childList:true});}
 function preFaces(){if(PREIMG.length)return;for(const [c,l] of Object.entries(FACEPRE))for(const e of l){const v=F[c+'_'+e];if(v&&!v.startsWith('img/'))continue;const i=new Image();i.src=v||'img/f/'+c+'_'+e+'.webp';PREIMG.push(i);}}
 $('go').addEventListener('click',()=>setTimeout(preFaces,600));$('loadstart').addEventListener('click',()=>setTimeout(preFaces,600));
 const SEF={};
