@@ -1442,7 +1442,7 @@ function unitInfo(v){
   if(ev&&ev.idle)aim='<span class="dim">じっと様子をうかがっている……</span>';
   if(ev&&t)aim=(v.taunted?'<span style="color:#ff4a3a">引きつけられている</span><br>':'')+(ev.alt?'<span class="dim">本来の狙いに届かないため、近くの相手を攻撃</span><br>':'')+(ev.vid?`狙い：${t.name} → <span style="color:#ff6b5e">届く（${unit(S,ev.vid).name}に${ev.d}ダメージ${ev.guard?'・かばう':''}）</span>`:`狙い：${t.name} → <span class="dim">届かない</span>`);
   if(v.aoe)aim='<span style="color:#ffb040">✸範囲攻撃：狙った相手と上下左右も巻き込む</span><br>'+aim;
-  if(v.fly)aim='<span style="color:#9fd0ff">飛行：岩や木を越えて動く</span><br>'+aim;
+  if(v.fly)aim='<span style="color:#9fd0ff">飛行：岩や木を越えて動く。弓がよく効く</span><br>'+aim;
   if(v.id==='sab')aim=(S.wedge?`<span style="color:#ff7a3a">楔の発動まで あと${S.wedge.rem}ターン</span><br>`:'')+(S.wedge&&(!WATK||S.wedge.rem<=1)?(WATK?'':`<span style="color:#ffb040">守りを固めている</span><br>`):`<span style="color:#ffb040">次の攻撃：${S.sbNext==='fan'?'扇（その場から動かず、上下左右のどれかへ1・3・5・7マスと広がる範囲。範囲内でHPのいちばん低い相手の方向へ撃つ）':'単体攻撃（近くの相手を狙う）'}</span><br>`)+(S.wedge&&(!WATK||S.wedge.rem<=1)?'':aim);
   if(v.btpMax)aim=(S.tele?`<span style="color:#ff7a3a">次の敵のターンに大技「${TELE_NAME[S.tele.kind]}」！ ${S.tele.kind==='all'?'回避できない。HPを高く保って耐えろ':'赤く光るマスから逃げろ'}</span><br>`:`<span style="color:#ffb040">TP ${v.btp}/${v.btpMax}　30で大技。行動で+1、待機で+3。HP半分でTP+${BOSS_HALF_TP}</span><br>`)+aim;
   return `<b>${v.name}</b><br>HP ${v.hp}/${v.max}　<span class="dim">攻 ${v.atk}　防 ${v.def}　移動 ${v.mov}</span><br>${aim}`;
