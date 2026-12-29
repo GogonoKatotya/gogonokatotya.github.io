@@ -13044,7 +13044,7 @@ async function room(bg,loc,clear,night,nightSt){
   show('adv');await sleep(200);$('fade').classList.remove('on');await sleep(650);
   if(clear){const tp=await sleepTap(2600);$('app').classList.remove('clearbg');await sleep(tp?600:900);$('msg').style.visibility='';}}
 const se=k=>{if(!replaying())SFX[k]();};
-function sayK(t){if(!replaying())TY.nk=t.indexOf('コンコン');return sayS(null,null,t);}
+function sayK(t){if(!replaying())TY.nk=Math.max(0,t.search(/コンコン|叩/));return sayS(null,null,t);}
 const addAff=(k,n)=>{G.aff[k]=(G.aff[k]||0)+n;};
 
 async function myroom(){
@@ -13057,7 +13057,7 @@ async function myroom(){
   await sayS(null,null,'ノアはしばらくそれを見つめてから、正面の壁に掛けた。');
   $('fade').classList.add('on');await sleep(900);$('bgimg').src=RB.noa;$('msg').querySelector('.txt').textContent='';await sleep(300);$('fade').classList.remove('on');await sleep(700);
   await sayS('noa','think','（……ここが、僕の新しい居場所か。）');
-  await sayK('コンコン。扉を叩く音がした。');
+  await sayK('コンコン、と扉を叩く音がした。');
   await sayS('nasha','smile','ノアさん、ナーシャです。少しよろしいですか？');
   se('doorOpen');await sayS(null,null,'扉を開けると、ナーシャがにこりと微笑んでいた。');
   stand('nasha','c');await sleep(500);
@@ -13460,7 +13460,7 @@ async function morning(){
   await sayS(null,null,'窓から差し込む朝の光で、ノアは目を覚ました。');
   await sayS(null,null,'どこかで小鳥がさえずっている。昨日あれほど重かった頭は、すっかり軽くなっていた。');
   await sayS('noa','smile','（……よく眠れたな。）');
-  await sayK('コンコン、と控えめに扉が鳴った。');
+  await sayK('控えめに、扉を叩く音がした。');
   await sayS('nasha','smile','ノアさん、おはようございます。ナーシャです。');
   await sayS('nasha','smile','朝ご飯ができていますよ。食堂で一緒に食べましょう。');
   await sayS('noa','smile','ありがとう。すぐ行くよ。');
