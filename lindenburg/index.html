@@ -54,6 +54,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #msg .nx{position:absolute;right:14px;bottom:8px;font-size:12px;color:#8d7a58;animation:nx 1s ease-in-out infinite}
 @keyframes nx{50%{transform:translateY(3px)}}
 #fade{position:absolute;inset:-2px;background:#000;opacity:0;pointer-events:none;z-index:5;transition:opacity .6s}
+#app.loading #fade{opacity:1!important;transition:none!important}
 #fade.on{opacity:1}
 #choices{position:absolute;left:10px;right:10px;bottom:178px;z-index:4;display:flex;flex-direction:column;gap:8px}
 .cbox{background:#1c1913ee;border:2px solid #8d8475;border-radius:12px;padding:10px}
@@ -14518,7 +14519,12 @@ const RUN={pro:async()=>{await prologue();$('ctitle').classList.add('out');await
   walk1:()=>walk('d_r0','d_store'),walk2:()=>walk('d_war','h_stair'),walk3:()=>walk('d_clerk','d_inf'),walk4:()=>walk('d_men','d_lib'),walk5:()=>walk('d_dining','c_r4'),wake:wake,bath:bath,free:freeStart,freetime:freeTime,morning:morning,briefing:briefing,sortie:sortie,after1:after1,c2a:c2a,c2brief:c2brief,c2b:c2b,c2c:c2c,c2d:c2d,c2e:c2e,c2f:c2f,c2g:c2g,c2h:c2h,c2i:c2i,
   walk6:async()=>{await assetsReady;show('map');$('fade').classList.remove('on');const p=route('d_r0','d_men');p.night=true;p.markAt=[218,748];await mapScene(p,[]);$('fade').classList.add('on');await sleep(700);}};
 const LOCNAME={pro:'プロローグ',ext:'宿舎の外観',map:'宿舎マップ',greet:'宿舎　玄関（ナーシャの出迎え）',map2:'宿舎マップ（執務室へ）',office:'宿舎　執務室（団長への挨拶）',map3:'宿舎マップ（執務室の前）',corridor:'宿舎　正面広間（セレスとの出会い）',myroom:'宿舎　隊長室（荷ほどき）',walk1:'宿舎マップ（倉庫へ）',tour1:'宿舎の案内（倉庫・工房・作戦司令室・中庭）',walk2:'宿舎マップ（物見台へ）',tour2:'宿舎の案内（物見台・事務室）',walk3:'宿舎マップ（医務室へ）',tour3:'宿舎の案内（医務室・大浴場）',walk4:'宿舎マップ（書庫へ）',tour4:'宿舎の案内（書庫・談話室・食堂）',walk5:'宿舎マップ（居住棟へ）',tour5:'宿舎　居住棟（二人だけの部隊）',wake:'宿舎　隊長室（夜、目が覚める）',walk6:'宿舎マップ（夜、大浴場へ）',bath:'宿舎　大浴場（一日を振り返る）',free:'自由時間のはじまり',freetime:'自由時間（夜〜消灯前）',morning:'宿舎　食堂（二日目の朝）',briefing:'宿舎　作戦司令室（出撃前）',sortie:'北の街道沿い（出撃）',after1:'北の街道沿い（帰還）',c2a:'第二章　食堂（朝食）',c2brief:'第二章　作戦司令室（新隊員の知らせ）',c2b:'第二章　朝の自由時間',c2c:'第二章　正面広間（視察）',c2d:'第二章　正面広間（テオドール到着）',c2e:'第二章　一日目の夜の自由時間',c2f:'第二章　中庭（訓練）',c2g:'第二章　二日目の自由時間',c2h:'第二章　出撃（サブナック）',c2i:'第二章　医務室（章の締め）',end:'第一章　出撃前'};
-async function runFrom(scene,save){GEN++;const g=GEN;unlockByScene(scene,save);
+let LDG=0;
+function loadCover(s,t0=Date.now()){const g=GEN;(function chk(){
+    if(g!==GEN||!LDG)return;
+    if((LDG===1&&!replaying())||$('nextready')||Date.now()-t0>15000){LDG=0;$('app').classList.remove('loading');if(ADVS.includes(s.scene)||s.scene==='ext')$('fade').classList.remove('on');return;}
+    setTimeout(chk,50);})();}
+async function runFrom(scene,save){GEN++;if(!save){LDG=0;$('app').classList.remove('loading');}const g=GEN;unlockByScene(scene,save);
   await Promise.race([window.EMBREADY||Promise.resolve(),new Promise(r=>setTimeout(r,8000))]);if(g!==GEN)return;if(save||scene==='pro')BLOG.length=0;$('blog').classList.remove('on');
   clearTimeout(TY.timer);wait=null;cancelAnimationFrame(TM.raf);$('choices').innerHTML='';$('app').classList.remove('choosing');$('end').classList.remove('on');$('app').classList.remove('talkover');$('msg').style.visibility='';
   clearStage();
@@ -14526,14 +14532,14 @@ async function runFrom(scene,save){GEN++;const g=GEN;unlockByScene(scene,save);
     if(cs.length&&scene!=='c2c'&&scene!=='c2d'&&scene!=='c2h')await preCharsF(...cs);if(g!==GEN)return;}
   try{for(let i=SCENES.indexOf(scene);i<SCENES.length;i++){const s=SCENES[i];
       G.scene=s;G.step=0;G.li=0;
-      if(save&&s===scene){G.log=save.log.slice();G.aff={...save.aff0};G.target=save.step;}else{G.log=[];G.target=0;}
+      if(save&&s===scene){G.log=save.log.slice();G.aff={...save.aff0};G.target=save.step;if(LDG){LDG=1;$('bgimg').removeAttribute('src');}}else{G.log=[];G.target=0;if(LDG){LDG=0;$('fade').classList.add('on');$('app').classList.remove('loading');}}
       if(!(save&&s===scene)&&s==='greet')G.aff={nasha:0,harold:0,celes:0,mina:0};
       G.aff0={...G.aff};$('tod').textContent=(s.startsWith('c2')?'第二章　':'第一章　')+(NIGHT.includes(s)?'夜':'昼');if(!NIGHT.includes(s))$('app').classList.remove('night');
       if(!(save&&s===scene)&&s!=='pro')autoPut({scene:s});
       BGM.scene(s);await RUN[s]();alive(g);}
   }catch(e){if(e!==ABORT)console.error(e);}}
 
-function toTitle(){GEN++;battleResumeBtn();BLOG.length=0;$('blog').classList.remove('on');
+function toTitle(){GEN++;LDG=0;$('app').classList.remove('loading');battleResumeBtn();BLOG.length=0;$('blog').classList.remove('on');
   {const bf=$('battle');if(bf)bf.remove();$('app').classList.remove('inbattle');const r=$('bres');if(r)r.remove();}
   clearTimeout(TY.timer);wait=null;cancelAnimationFrame(TM.raf);$('choices').innerHTML='';
   ['choosing','talkover','night','adv'].forEach(c=>$('app').classList.remove(c));$('end').classList.remove('on');$('msg').style.visibility='';
@@ -14564,7 +14570,7 @@ function doLoad(slot){if(!canSave()&&!$('app').classList.contains('ontitle')){to
   const m=slot==='q'?'クイックロードしました':slot==='a'?'自動セーブをロードしました':`スロット${slot}をロードしました`;
   if($('app').classList.contains('ontitle'))titleDecide(()=>startLoad(s,m));else startLoad(s,m);}
 function startLoad(s0,msg){$('start').style.display='none';const s={...s0};if(s.ver!==VER){s.step=0;s.log=[];}
-  closeMenu();$('fade').classList.add('on');setTimeout(()=>{runFrom(s.scene,s).catch(()=>{});setTimeout(()=>{if(ADVS.includes(s.scene)||s.scene==='ext')$('fade').classList.remove('on');},400);},350);
+  closeMenu();$('fade').classList.add('on');setTimeout(()=>{LDG=2;$('app').classList.add('loading');runFrom(s.scene,s).catch(()=>{});const g=GEN;setTimeout(()=>{if(g===GEN)loadCover(s);},400);},350);
   toast(msg);}
 let MENU='save';
 function fmt(t){const d=new Date(t),p=n=>String(n).padStart(2,'0');return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;}

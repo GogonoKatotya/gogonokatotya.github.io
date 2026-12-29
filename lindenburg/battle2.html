@@ -1218,7 +1218,7 @@ const DOWN={celestia:['セレス','ここまでか……！','fear'],nasha:['ナ
 const downAll=()=>[...new Set([...(EV[1].ids||[]),...(EV[2].ids||[])])].map(i=>i==='celestia'?'celes':i);
 const ENDURE={nasha:[['ノア','ナーシャ！','shocked'],['ナーシャ','ノアさんを一人になんて……させませんから……！','resolve'],['ナーシャ','ノアさんと一緒なら……力が湧いてきます……！','resolve']],
   celestia:[['ノア','セレス！','shocked'],['セレス','……案ずるな。この程度で、膝はつかん。','resolve'],['セレス','貴公が隊を率いている限り……私が先に倒れるわけには、いかない……！','resolve']],
-  theo:[['ノア','テオドール！','shocked'],['テオドール','……っと。そんな顔すんなよ、隊長さん。','sharp'],['テオドール','あんたを置いて先に寝ちまうほど、薄情じゃねぇさ。','tease']]};
+  theo:[['ノア','テオドール！','shocked'],['テオドール','……っと。そんな顔すんなよ、隊長さん。','bitter'],['テオドール','あんたを置いて先に寝ちまうほど、薄情じゃねぇさ。','tease']]};
 function spUnit(){if(!BON.sp||S.spUsed)return null;const u=unit(S,BON.sp);return u&&u.hp>0?u:null;}
 async function endureScene(u){S.busy=true;await camGo(u.x);render();
   const cx=u.x*T+T/2,cy=u.y*T+T/2-4,r=34;
