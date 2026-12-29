@@ -12774,16 +12774,17 @@ function playBlip(f,v){const t=AC.currentTime,g=AC.createGain(),lp=AC.createBiqu
   o.connect(og).connect(lp);o.start(t);o.stop(t+0.1);});
  lp.connect(g).connect(BUS('voice'));}
 function blip(c){const f=VOICE[c];if(!f||!AC)return;const now=performance.now();if(now-lastBlip<BLIP_GAP)return;lastBlip=now;playBlip(f,0.95);}
-const TY={timer:0,full:'',done:true};
+const TY={timer:0,full:'',done:true,k:-1,nk:-1};
+function fireK(){if(TY.k>=0){TY.k=-1;SFX.knock();}}
 function hlText(t){const esc=x=>x.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));return {p:t.replace(/[【】]/g,''),h:esc(t).replace(/【([^】]*)】/g,'<span class="hl">$1</span>')};}
-function typeText(el,t,c){clearTimeout(TY.timer);const P=PHR.lay(el,t,'hl');TY.full=t.replace(/[【】]/g,'');TY.P=P;const ms=SPEEDS[speedIdx].ms;
- if(!ms){P.all();TY.done=true;$('msg').querySelector('.nx').style.visibility='';return;}
+function typeText(el,t,c){clearTimeout(TY.timer);TY.k=TY.nk;TY.nk=-1;const P=PHR.lay(el,t,'hl');TY.full=t.replace(/[【】]/g,'');TY.P=P;const ms=SPEEDS[speedIdx].ms;
+ if(!ms){P.all();fireK();TY.done=true;$('msg').querySelector('.nx').style.visibility='';return;}
  TY.done=false;let i=0;
  const step=()=>{if(i>=P.n){TY.done=true;$('msg').querySelector('.nx').style.visibility='';return;}
-  const ch=P.chars[i];P.show(i++);if(c&&!QUIET.test(ch))blip(c);
+  const ch=P.chars[i];P.show(i++);if(i>TY.k)fireK();if(c&&!QUIET.test(ch))blip(c);
   TY.timer=setTimeout(step,/[。！？!?…]/.test(ch)?ms*4:/[、]/.test(ch)?ms*2.5:ms);};
  $('msg').querySelector('.nx').style.visibility='hidden';step();}
-function finishType(){clearTimeout(TY.timer);if(TY.P)TY.P.all();TY.done=true;$('msg').querySelector('.nx').style.visibility='';}
+function finishType(){clearTimeout(TY.timer);if(TY.P)TY.P.all();fireK();TY.done=true;$('msg').querySelector('.nx').style.visibility='';}
 $('msg').onclick=()=>{if(!TY.done){finishType();return;}if(wait){const w=wait;wait=null;SFX.next();w();}};
 {let dn=null;const now=()=>TY.done?wait:TY,ok=()=>{const a=$('app').classList,m=$('msg');
    return (a.contains('adv')||a.contains('talkover'))&&!a.contains('inbattle')&&!a.contains('ontitle')&&m.offsetParent!==null&&getComputedStyle(m).visibility==='visible'&&!$('fade').classList.contains('on')
@@ -12952,7 +12953,7 @@ async function greet(){
   $('msg').style.visibility='';
   se('doorOpen');await sayS(null,null,'重い扉を押し開けると、しんと静まり返った玄関が広がっていた。');
   await sayS('noa','think','（……誰もいない、のかな？）');
-  await sayS(null,null,'奥のほうから、ぱたぱたと駆けてくる足音が聞こえる。');
+  await sayS(null,null,'奥のほうから、パタパタと駆けてくる足音が聞こえる。');
   await sayS('nasha','surprise','は、はーい！　ただいま参ります！');
   stand('nasha','c');await sleep(500);
   await sayS('nasha','surprise','あらあら……もう着いていらしたんですね。');
@@ -13043,6 +13044,7 @@ async function room(bg,loc,clear,night,nightSt){
   show('adv');await sleep(200);$('fade').classList.remove('on');await sleep(650);
   if(clear){const tp=await sleepTap(2600);$('app').classList.remove('clearbg');await sleep(tp?600:900);$('msg').style.visibility='';}}
 const se=k=>{if(!replaying())SFX[k]();};
+function sayK(t){if(!replaying())TY.nk=t.indexOf('コンコン');return sayS(null,null,t);}
 const addAff=(k,n)=>{G.aff[k]=(G.aff[k]||0)+n;};
 
 async function myroom(){
@@ -13055,7 +13057,7 @@ async function myroom(){
   await sayS(null,null,'ノアはしばらくそれを見つめてから、正面の壁に掛けた。');
   $('fade').classList.add('on');await sleep(900);$('bgimg').src=RB.noa;$('msg').querySelector('.txt').textContent='';await sleep(300);$('fade').classList.remove('on');await sleep(700);
   await sayS('noa','think','（……ここが、僕の新しい居場所か。）');
-  se('knock');await sleep(600);
+  await sayK('コンコン。扉を叩く音がした。');
   await sayS('nasha','smile','ノアさん、ナーシャです。少しよろしいですか？');
   se('doorOpen');await sayS(null,null,'扉を開けると、ナーシャがにこりと微笑んでいた。');
   stand('nasha','c');await sleep(500);
@@ -13295,7 +13297,7 @@ async function bath(){
   await sayS(null,null,'ノアは、物見台から見た景色を思い出した。城壁の外に広がる家並み。畑。煙を上げる工房。壁に守られることのない、人々の暮らし。');
   await sayS(null,null,'あの景色を、彼女たちは守ってきた。');
   await sayS('noa','firm','（だったら、僕のやることは決まっている。）');
-  await sayS(null,null,'ノアは湯をすくって、ぱしゃりと顔を洗った。');
+  await sayS(null,null,'ノアは湯をすくって、パシャリと顔を洗った。');
   await sayS(null,null,'胸の奥にあったざわつきは、いつの間にか、静かな火に変わっていた。');
   $('fade').classList.add('on');await sleep(700);}
 
@@ -13458,7 +13460,7 @@ async function morning(){
   await sayS(null,null,'窓から差し込む朝の光で、ノアは目を覚ました。');
   await sayS(null,null,'どこかで小鳥がさえずっている。昨日あれほど重かった頭は、すっかり軽くなっていた。');
   await sayS('noa','smile','（……よく眠れたな。）');
-  se('knock');await sleep(600);
+  await sayK('コンコン、と控えめに扉が鳴った。');
   await sayS('nasha','smile','ノアさん、おはようございます。ナーシャです。');
   await sayS('nasha','smile','朝ご飯ができていますよ。食堂で一緒に食べましょう。');
   await sayS('noa','smile','ありがとう。すぐ行くよ。');
@@ -13731,7 +13733,7 @@ async function towerNight2(){const aff=G.aff;
   await sayS(null,null,'二人はしばらく黙ったまま、街外れの灯りを眺めていた。');}
 async function loungeCeles(){const aff=G.aff;aff._lc=1;
   await room(RB.lounge,'談話室',false,true);
-  await sayS(null,null,'談話室の扉を開けると、暖炉の火がぱちりと爆ぜた。');
+  await sayS(null,null,'談話室の扉を開けると、暖炉の火がパチリと爆ぜた。');
   stand('celes','c');await sleep(500);
   await sayS(null,null,'ソファに、セレスが一人で腰かけていた。湯気の立つカップを、黙って見つめている。');
   await sayS('celes','neutral','……何だ、貴公か。');
@@ -13988,7 +13990,7 @@ async function c2harM(){
   await fadeOut();}
 async function c2nashaM(){
   await room(RB.empty,'空き部屋');
-  await sayS(null,null,'居住棟の廊下を歩いていると、半開きの扉の向こうから、ぱたぱたと布をはたく音が聞こえてきた。ノアが着任した日に見た、空っぽの部屋のひとつだ。');
+  await sayS(null,null,'居住棟の廊下を歩いていると、半開きの扉の向こうから、パタパタと布をはたく音が聞こえてきた。ノアが着任した日に見た、空っぽの部屋のひとつだ。');
   stand('nasha','c');await sleep(500);
   await sayS('nasha','happy','あ、ノアさん！');
   await sayS(null,null,'ナーシャは両腕いっぱいに、洗いたての敷布を抱えていた。');
