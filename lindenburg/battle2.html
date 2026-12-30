@@ -624,7 +624,7 @@ function startPlayerTurn(){
   for(const u of S.units)if(u.side==='A'){u.acted=false;u.guardId=null;u.stance=false;u.steam=false;if(S.turn>1&&!S.noTick&&u.ember>0)u.ember--;}S.noTick=false;
   for(const e of enemies(S)){e.taunted=false;e.intent=chooseTarget(e,S);}
   if(S.tele&&S.tele.bid==='b1'){const b1=unit(S,'b1'),na=unit(S,'nasha');if(b1&&na&&na.hp>0)b1.intent='nasha';
-    if(!S.fanTut){S.fanTut=true;setTimeout(()=>showDialog([[NR,'――親玉が、ナーシャに狙いを定めて力を溜めている！'],[NR,'――次の敵のターン、赤く光る範囲に衝撃波が放たれる。ナーシャがまともに受ければ、ただでは済まない。'],[NR,'――ノアを親玉に近づけて「引きつける」を使えば、狙いをノアに向けさせられる。']]),1300);}}
+    if(!S.fanTut){S.fanTut=true;pendSay([[NR,'――親玉が、ナーシャに狙いを定めて力を溜めている！'],[NR,'――次の敵のターン、赤く光る範囲に衝撃波が放たれる。ナーシャがまともに受ければ、ただでは済まない。'],[NR,'――ノアを親玉に近づけて「引きつける」を使えば、狙いをノアに向けさせられる。']],1300);}}
   const rf=spawnReinforcements();
   refresh();
   if(S.turn===1)goalIntro();else banner(`<small>TURN ${S.turn}</small>味方のターン`,'p');
@@ -696,8 +696,8 @@ function tutTurnStart(){
   if(TI<0&&S.turn===1&&!TDONE){tutStart(0);return;}
   if(tutOn()&&TUT[TI].turn===S.turn){tutStart(TI);return;}
   if(ch2TurnStart())return;
-  if(STAGE===2&&S.turn===1&&!S.s2said){S.s2said=true;setTimeout(()=>showDialog(S2INTRO),400);return;}
-  if(!CH2&&STAGE===1&&TDONE&&S.turn===3&&!S.freeSaid){S.freeSaid=true;setTimeout(()=>showDialog(FREE),400);}
+  if(!CH2&&STAGE===2&&S.turn===1&&!S.s2said){S.s2said=true;pendSay(S2INTRO,400);return;}
+  if(!CH2&&STAGE===1&&TDONE&&S.turn===3&&!S.freeSaid){S.freeSaid=true;pendSay(FREE,400);}
 }
 function runEvents(on){
   S.seen=S.seen||{};
@@ -1191,11 +1191,13 @@ function autoSave(end){try{localStorage.setItem(BKEY,JSON.stringify({cur:snapAll
 function clearAuto(){try{localStorage.removeItem(BKEY);}catch(e){}}
 function markDown(){if(S.units.some(u=>u.side==='A'&&u.hp<=0))EV[STAGE].down=true;}
 function recordTurn(){markDown();HIST=HIST.filter(h=>h.s.turn<S.turn);HIST.push(snapAll());autoSave();}
+function pendDone(){S.pend=null;const h=HIST[HIST.length-1];if(h)delete h.s.pend;try{const d=JSON.parse(localStorage.getItem(BKEY));if(d&&d.cur&&d.cur.s.pend){delete d.cur.s.pend;d.hist=HIST;localStorage.setItem(BKEY,JSON.stringify(d));}}catch(e){}}
+function pendSay(lines,ms){S.pend=lines;const s0=S;setTimeout(()=>{if(S===s0)showDialog(lines,()=>{if(S===s0)pendDone();});},ms);}
 function restore(sn){setStage(sn.stage);CARRY=sn.carry;if(!TDONE){TI=sn.ti;TDONE=sn.tdone;}else TI=TUT.length;EV=JSON.parse(JSON.stringify(sn.ev));
   S=Object.assign(JSON.parse(JSON.stringify(sn.s)),{fx:[],tmp:[],dlg:[],dlgDone:null,preview:null,inspect:null,busy:false,phase:'player',sel:null,mode:null});
   $('over').classList.add('hidden');$('fx').innerHTML='';$('overRule').classList.add('hidden');refresh();renderDialog();
   if(STAGE===2){try{parent.postMessage({bgm:CH2?'boss2':'boss'},'*');}catch(e){}}
-  banner(`<small>TURN ${S.turn}</small>味方のターン`,'p');tutTurnStart();}
+  banner(`<small>TURN ${S.turn}</small>味方のターン`,'p');if(S.pend)pendSay(S.pend,400);else tutTurnStart();}
 const turnHead=()=>HIST.find(h=>h.s.turn===S.turn&&h.stage===STAGE);
 const canRedo=()=>S.phase==='player'&&!S.busy&&S.mode!=='anim'&&!dialogOpen()&&!tutActive()&&!!turnHead()&&S.units.some(u=>u.side==='A'&&(u.acted||u.steam||(u.id===S.sel&&S.mode&&S.mode!=='move')));
 function redoTurn(){if(!canRedo())return;const ev=JSON.parse(JSON.stringify(EV)),said={...S.said};restore(turnHead());EV=ev;if(S.said)Object.assign(S.said,said);}
@@ -1637,7 +1639,7 @@ const WEDGE_LINES=[['？？？','ふはははは！　果たして耐えられ�
 DOWN.theo=['テオドール','後は頼んだぜ……','bitter'];
 const SCREAM={celestia:['セレス','貴公！','fear'],nasha:['ナーシャ','ノアさん！','surprise'],theo:['テオドール','隊長さん！','surprise']};
 function ch2TurnStart(){
-  if(S.turn===1&&!S.said.intro){S.said.intro=1;setTimeout(()=>showDialog(STAGE===1?INTRO_Z2:INTRO2),400);return true;}
+  if(S.turn===1&&!S.said.intro){S.said.intro=1;pendSay(STAGE===1?INTRO_Z2:INTRO2,400);return true;}
   if(S.sbNext==='fan'&&!S.wedge&&!S.said.fan){S.said.fan=1;setTimeout(()=>showDialog(FAN_TUT),400);return true;}
   if(S.wedge&&S.wedge.rem===1&&!S.said.gather&&unit(S,'celestia').hp>0&&!wedgeIn(S).some(a=>a.id!=='celestia'&&a.id!=='noa')){S.said.gather=1;setTimeout(()=>showDialog([['ノア','皆、集まってくれ！　皆でセレスを守るんだ！','angry']]),400);return true;}
   return false;}

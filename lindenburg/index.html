@@ -55,6 +55,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes nx{50%{transform:translateY(3px)}}
 #fade{position:absolute;inset:-2px;background:#000;opacity:0;pointer-events:none;z-index:5;transition:opacity .6s}
 #app.loading #fade{opacity:1!important;transition:none!important}
+#app.loading .st,#app.loading #bgimg{transition:none!important}
+#app.refit .st{transition:opacity .45s,filter .3s!important}
 #fade.on{opacity:1}
 #choices{position:absolute;left:10px;right:10px;bottom:178px;z-index:4;display:flex;flex-direction:column;gap:8px}
 .cbox{background:#1c1913ee;border:2px solid #8d8475;border-radius:12px;padding:10px}
@@ -12754,7 +12756,8 @@ function stand(c,pos){let el=document.querySelector(`.st[data-c="${c}"]:not(.off
   if(pos===null){if(el){el.classList.add('off');el.classList.remove('on');schedLayout();setTimeout(()=>el.remove(),460);}return;}
   if(!el){el=document.createElement('div');el.className='st';el.dataset.c=c;el.dataset.pos=pos;el.dataset.fresh='1';el.style.transition='none';el.innerHTML=`<img src="${FB[c]}" alt="">`;$('stage').appendChild(el);schedLayout();}
   else{el.dataset.pos=pos;schedLayout();}}
-addEventListener('resize',relayout);
+{let h=0,w=0,q=0;const fit=()=>{const S=$('stage'),H=S.clientHeight,W=S.clientWidth;if(!H||!W||(H===h&&W===w))return;h=H;w=W;const a=$('app');a.classList.add('refit');relayout();clearTimeout(q);q=setTimeout(()=>a.classList.remove('refit'),120);};
+ addEventListener('resize',fit);new ResizeObserver(fit).observe($('stage'));}
 function clearStage(){document.querySelectorAll('.st').forEach(e=>e.remove());clearInterval(FTK);const f=document.getElementById('field');if(f)f.style.display='none';const pp=document.getElementById('prep');if(pp)pp.classList.remove('on');const bf=document.getElementById('battle');if(bf){bf.remove();$('app').classList.remove('inbattle');}}
 let FTK=0;
 let wait=null;
@@ -13735,7 +13738,7 @@ async function loungeCeles(){const aff=G.aff;aff._lc=1;
   await room(RB.lounge,'談話室',false,true);
   await sayS(null,null,'談話室の扉を開けると、暖炉の火がパチリと爆ぜた。');
   stand('celes','c');await sleep(500);
-  await sayS(null,null,'ソファに、セレスが一人で腰かけていた。湯気の立つカップを、黙って見つめている。');
+  await sayS(null,null,'ソファに、セレスが一人で腰かけていた。湯気の立つ茶を、黙って見つめている。');
   await sayS('celes','neutral','……何だ、貴公か。');
   await sayS('noa','soothe','邪魔だったかな。');
   await sayS('celes','neutral','談話室は皆の場所だ。好きにしろ。');
@@ -13748,7 +13751,7 @@ async function loungeCeles(){const aff=G.aff;aff._lc=1;
   await sayS('celes','cold','だが、私をかばったのは余計だ。');
   await sayS('celes','neutral','隊長が倒れれば、部隊は終わる。二度とするな。');
   const r=await pick({timed:true,opts:[{t:'仲間を守るのも、隊長の務めだ。',face:'serious'},{t:'わかった。気をつけるよ。',face:'smile'}],to:['troubled','…………']});
-  if(r===0){aff._celesCover=1;await sayS(null,null,'カップが、卓に強く置かれた。');aff.celes-=1;await sayS('celes','angry','私は、守られるためにここにいるのではない！',-1);
+  if(r===0){aff._celesCover=1;await sayS(null,null,'茶器が、卓に強く置かれた。');aff.celes-=1;await sayS('celes','angry','私は、守られるためにここにいるのではない！',-1);
     await sayS(null,null,'鋭い声が、談話室に響いた。暖炉の火が、ぐらりと揺れる。');
     await sayS(null,null,'セレスは、はっとしたように口をつぐんだ。');
     await sayS('celes','surprise','……っ。');
@@ -13758,7 +13761,7 @@ async function loungeCeles(){const aff=G.aff;aff._lc=1;
   else if(r===1){aff._lcOK=1;await sayS('celes','neutral','……ああ。それでいい。');}
   else{aff.celes-=1;await sayS('celes','exasperated','……返事もできんのか。',-1);}
   await sayS('noa','firm','そういえば、君は悪魔のことをよく知っているみたいだったね。');
-  await sayS(null,null,'セレスは、カップに目を落としたまま答えた。');
+  await sayS(null,null,'セレスは、手元の茶に目を落としたまま答えた。');
   await sayS('celes','cold','……この仕事を続けていれば、嫌でも覚える。');
   await sayS('celes','neutral','それより、明日も早い。貴公も休め。');
   stand('celes',null);await sleep(400);}
@@ -14010,7 +14013,7 @@ async function c2nashaM(){
   await fadeOut();}
 async function c2lib(){const night=$('tod').textContent.includes('夜');A2()._sLib=1;
   await room(RB.lib,'書庫',false,night);
-  await sayS(null,null,'書庫の奥の机に、セレスが一人で座っていた。古い報告書の束を、一枚ずつめくっている。');
+  await sayS(null,null,'書庫の真ん中の卓に、セレスが一人で座っていた。古い報告書の束を、一枚ずつめくっている。');
   stand('celes','c');await sleep(500);
   await sayS('celes','neutral','……貴公か。');
   await sayS('noa','think','何を読んでいるんだい？');
@@ -14522,9 +14525,12 @@ const RUN={pro:async()=>{await prologue();$('ctitle').classList.add('out');await
   walk6:async()=>{await assetsReady;show('map');$('fade').classList.remove('on');const p=route('d_r0','d_men');p.night=true;p.markAt=[218,748];await mapScene(p,[]);$('fade').classList.add('on');await sleep(700);}};
 const LOCNAME={pro:'プロローグ',ext:'宿舎の外観',map:'宿舎マップ',greet:'宿舎　玄関（ナーシャの出迎え）',map2:'宿舎マップ（執務室へ）',office:'宿舎　執務室（団長への挨拶）',map3:'宿舎マップ（執務室の前）',corridor:'宿舎　正面広間（セレスとの出会い）',myroom:'宿舎　隊長室（荷ほどき）',walk1:'宿舎マップ（倉庫へ）',tour1:'宿舎の案内（倉庫・工房・作戦司令室・中庭）',walk2:'宿舎マップ（物見台へ）',tour2:'宿舎の案内（物見台・事務室）',walk3:'宿舎マップ（医務室へ）',tour3:'宿舎の案内（医務室・大浴場）',walk4:'宿舎マップ（書庫へ）',tour4:'宿舎の案内（書庫・談話室・食堂）',walk5:'宿舎マップ（居住棟へ）',tour5:'宿舎　居住棟（二人だけの部隊）',wake:'宿舎　隊長室（夜、目が覚める）',walk6:'宿舎マップ（夜、大浴場へ）',bath:'宿舎　大浴場（一日を振り返る）',free:'自由時間のはじまり',freetime:'自由時間（夜〜消灯前）',morning:'宿舎　食堂（二日目の朝）',briefing:'宿舎　作戦司令室（出撃前）',sortie:'北の街道沿い（出撃）',after1:'北の街道沿い（帰還）',c2a:'第二章　食堂（朝食）',c2brief:'第二章　作戦司令室（新隊員の知らせ）',c2b:'第二章　朝の自由時間',c2c:'第二章　正面広間（視察）',c2d:'第二章　正面広間（テオドール到着）',c2e:'第二章　一日目の夜の自由時間',c2f:'第二章　中庭（訓練）',c2g:'第二章　二日目の自由時間',c2h:'第二章　出撃（サブナック）',c2i:'第二章　医務室（章の締め）',end:'第一章　出撃前'};
 let LDG=0;
-function loadCover(s,t0=Date.now()){const g=GEN;(function chk(){
+async function loadSettle(){document.querySelectorAll('.st').forEach(e=>{if(e.classList.contains('off'))e.remove();else{delete e.dataset.fresh;e.style.transition='';e.classList.add('on');}});relayout();
+  const w=ms=>new Promise(r=>setTimeout(r,ms)),raf=()=>Promise.race([new Promise(r=>requestAnimationFrame(r)),w(200)]);
+  await Promise.race([Promise.all([...document.querySelectorAll('.st img')].map(i=>i.decode?i.decode().catch(()=>{}):0)),w(1500)]);await raf();await raf();}
+function loadCover(s,t0=Date.now()){const g=GEN;(async function chk(){
     if(g!==GEN||!LDG)return;
-    if((LDG===1&&!replaying())||$('nextready')||Date.now()-t0>15000){LDG=0;$('app').classList.remove('loading');if(ADVS.includes(s.scene)||s.scene==='ext')$('fade').classList.remove('on');return;}
+    if((LDG===1&&!replaying())||$('nextready')||Date.now()-t0>15000){await loadSettle();if(g!==GEN||!LDG)return;LDG=0;$('app').classList.remove('loading');if(ADVS.includes(s.scene)||s.scene==='ext')$('fade').classList.remove('on');return;}
     setTimeout(chk,50);})();}
 async function runFrom(scene,save){GEN++;if(!save){LDG=0;$('app').classList.remove('loading');}const g=GEN;unlockByScene(scene,save);
   await Promise.race([window.EMBREADY||Promise.resolve(),new Promise(r=>setTimeout(r,8000))]);if(g!==GEN)return;if(save||scene==='pro')BLOG.length=0;$('blog').classList.remove('on');
