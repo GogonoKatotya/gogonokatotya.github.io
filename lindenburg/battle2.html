@@ -419,8 +419,9 @@ function rangeTiles(from,rmin,rmax){const out=new Set();
 function hereTiles(v){return rangeTiles(v,v.rmin,v.rmax);}
 function threatTiles(v,s){const out=new Set();for(const kk of reach(v,s).keys()){const [x,y]=kk.split(',').map(Number);for(const t of rangeTiles({x,y},v.rmin,v.rmax))out.add(t);}return out;}
 const SKILL_RANGE={blast:[2,4],heal:[0,HEAL_RANGE],buff:[1,1],link:[1,1],guard:[1,1],herb:[0,1],ember:[1,1]};
+const guardR=o=>o.gr||1;
 function guardOf(s,t){
-  return s.units.find(o=>o.side==='A'&&o.hp>0&&o!==t&&o.guardId===t.id&&man(o,t)===1)||null;
+  return s.units.find(o=>o.side==='A'&&o.hp>0&&o!==t&&o.guardId===t.id&&man(o,t)<=guardR(o))||null;
 }
 function hitTiles(e,t,r){
   const out=[];
@@ -734,7 +735,7 @@ function targetsFor(u,mode){
   if(mode==='buff')return allies(S).filter(a=>a!==u&&man(a,u)===1);
   if(mode==='link')return allies(S).filter(a=>a!==u&&man(a,u)===1&&a.acted);
   if(mode==='heal')return allies(S).filter(a=>man(a,u)<=HEAL_RANGE&&a.hp<a.max);
-  if(mode==='guard')return allies(S).filter(a=>a!==u&&man(a,u)===1);
+  if(mode==='guard')return allies(S).filter(a=>a!==u&&man(a,u)<=guardR(u));
   if(mode==='blast')return enemies(S).filter(e=>{const m=man(u,e);return m>=2&&m<=4;});
   if(mode==='herb')return allies(S).filter(a=>man(a,u)<=1&&a.hp<a.max);
   if(mode==='ember')return allies(S).filter(a=>a!==u&&man(a,u)===1);
@@ -1302,7 +1303,7 @@ function render(){document.body.classList.toggle('st1',STAGE===1);if(S.mode!=='m
       for(const t of sweepHits(u,dx,dy)){const d=sweepDmg(u,t,u.buff);const txt=t.hp-d<=0?`-${d} 撃破`:`-${d}`;const w=txt.length*7+12,x=Math.min(W*T-w-1,t.x*T+T/2-w/2),y=Math.max(1,t.y*T-12);
         g.push(`<g pointer-events="none"><rect x="${x}" y="${y}" width="${w}" height="16" rx="4" fill="#ff4d3f" stroke="#fff" stroke-width="1.2"/><text x="${x+w/2}" y="${y+12}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${txt}</text></g>`);}}
     if(s.mode==='target'||s.mode==='skill'){
-      const rg=s.mode==='target'?[u.rmin,u.rmax]:(SKILL_RANGE[s.skill]||[1,1]);
+      const rg=s.mode==='target'?[u.rmin,u.rmax]:(s.skill==='guard'?[1,guardR(u)]:SKILL_RANGE[s.skill]||[1,1]);
       const pal=s.mode==='target'?['rgba(255,30,40,.28)','#ff3040','rgba(255,60,60,.55)']:(s.skill==='heal'||s.skill==='herb')?['rgba(70,220,110,.22)','#4fdc7a','rgba(80,230,120,.55)']:s.skill==='blast'?['rgba(255,30,40,.28)','#ff3040','rgba(255,60,60,.55)']:['rgba(255,210,60,.22)','#ffd23c','rgba(255,215,90,.55)'];
       const rc=pal[0],sc=pal[1];
       const ring=rangeTiles(u,rg[0],rg[1]);
@@ -1384,8 +1385,8 @@ function render(){document.body.classList.toggle('st1',STAGE===1);if(S.mode!=='m
       g.push(`<image href="${U(ob.src)}" x="${x*T+T/2-w/2}" y="${y*T+T-2-h}" width="${w}" height="${h}" opacity="${behind?.55:1}" style="image-rendering:pixelated"/>`);}
     g.push(...rows[y]);
   }
-  for(const o of s.units.filter(v=>v.side==='A'&&v.hp>0&&v.guardId)){{const t=unit(s,o.guardId);if(t&&t.hp>0){const ox=o.x*T+T/2,oy=o.y*T+T/2,tx=t.x*T+T/2,ty=t.y*T+T/2;
-    LN.push(`<line x1="${ox}" y1="${oy}" x2="${tx}" y2="${ty}" stroke="#ffd76a" stroke-width="2" stroke-dasharray="3 3" opacity=".8"/><path d="M${tx+10} ${t.y*T+4} l7 3 v5 c0 5 -4 7 -7 9 c-3 -2 -7 -4 -7 -9 v-5z" fill="#ffd76a" stroke="#4a3a10" stroke-width="1"/>`);}}}
+  for(const o of s.units.filter(v=>v.side==='A'&&v.hp>0&&v.guardId)){{const t=unit(s,o.guardId);if(t&&t.hp>0){const ox=o.x*T+T/2,oy=o.y*T+T/2,tx=t.x*T+T/2,ty=t.y*T+T/2,on=man(o,t)<=guardR(o);
+    LN.push(`<line class="gdln" x1="${ox}" y1="${oy}" x2="${tx}" y2="${ty}" stroke="${on?'#ffd76a':'#3d3520'}" stroke-width="2" stroke-dasharray="3 3" opacity="${on?.8:.6}"/><path d="M${tx+10} ${t.y*T+4} l7 3 v5 c0 5 -4 7 -7 9 c-3 -2 -7 -4 -7 -9 v-5z" fill="${on?'#ffd76a':'#6b6350'}" stroke="${on?'#4a3a10':'#2a2415'}" stroke-width="1" opacity="${on?1:.75}"/>`);}}}
   if(s.phase==='player'&&u&&s.mode==='target'&&!s.busy)for(const t of targetsFor(u,'attack'))LN.push(arc(u,t,'ally'));
   g.push(...LN);peekDraw(s,g);
   if(s.phase==='player'&&s.preview&&!s.busy){

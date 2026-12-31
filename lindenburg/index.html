@@ -12788,7 +12788,7 @@ function typeText(el,t,c){clearTimeout(TY.timer);TY.k=TY.nk;TY.nk=-1;const P=PHR
   TY.timer=setTimeout(step,/[。！？!?…]/.test(ch)?ms*4:/[、]/.test(ch)?ms*2.5:ms);};
  $('msg').querySelector('.nx').style.visibility='hidden';step();}
 function finishType(){clearTimeout(TY.timer);if(TY.P)TY.P.all();fireK();TY.done=true;$('msg').querySelector('.nx').style.visibility='';}
-$('msg').onclick=()=>{if(!TY.done){finishType();return;}if(wait){const w=wait;wait=null;SFX.next();w();}};
+$('msg').onclick=()=>{if($('app').classList.contains('loading'))return;if(!TY.done){finishType();return;}if(wait){const w=wait;wait=null;SFX.next();w();}};
 {let dn=null;const now=()=>TY.done?wait:TY,ok=()=>{const a=$('app').classList,m=$('msg');
    return (a.contains('adv')||a.contains('talkover'))&&!a.contains('inbattle')&&!a.contains('ontitle')&&m.offsetParent!==null&&getComputedStyle(m).visibility==='visible'&&!$('fade').classList.contains('on')
      &&!$('choices').children.length&&!document.querySelector('#tut.on,#ask.on,#confirm.on,#menu.on,#opt.on,#blog.on,#prep.on,#htip.on,#bres,#nextready');};
@@ -13866,10 +13866,11 @@ function npcDraw(cx,n,f){const w=IMG[NWALK[n.c]],id=IMG[NIDLE[n.c]];if(!w&&!id)r
 loadImg('harold_w','img/dot/harold_walk.webp');loadImg('mina_w','img/dot/mina_walk.webp');loadImg('theo_w','img/dot/theo_walk.webp');['bed','book','sword'].forEach(k=>loadImg('ic_'+k,'img/icon/'+k+'.webp'));loadImg('theo_i','img/dot/theo_idle.webp');
 async function pickO(ord,c){const o=c.opts;c.opts=ord.map(i=>o[i]);const r=await pick(c);return r<0?r:ord[r];}
 function preChars(...cs){if(replaying())return Promise.resolve();return preCharsF(...cs);}
+let PREALL=null;
 function preCharsF(...cs){const srcs=[];
   cs.forEach(c=>{if(c==='theo')srcs.push(THEO_PLAIN);if(ARMS[c])srcs.push(ARMS[c][0]);if(FB[c]&&!String(FB[c]).startsWith('data:'))srcs.push(FB[c]);Object.keys(F).forEach(k=>{if(k.startsWith(c+'_')&&typeof F[k]==='string'&&!F[k].startsWith('data:'))srcs.push(F[k]);});});
   const one=s=>new Promise(r=>{const i=new Image();i.onload=()=>{(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(r);};i.onerror=r;i.src=s;PREIMG.push(i);});
-  return Promise.race([Promise.all(srcs.map(one)),sleep(5000)]);}
+  PREALL=Promise.all(srcs.map(one));return Promise.race([PREALL,sleep(5000)]);}
 const AT={harold:{img:'harold',dot:[880,1225]},mina:{img:'mina',dot:[180,1160]},nashaR:{img:'nasha',dot:[595,205]},celesL:{img:'celes',dot:[125,455]},nashaK:{img:'nasha',dot:[905,470]},celesY:{img:'celes',dot:[500,800]}};
 async function chTitle(a,b){if(replaying())return;
   const ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;z-index:17;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;color:#fff3d6;opacity:1';
@@ -14526,8 +14527,8 @@ const RUN={pro:async()=>{await prologue();$('ctitle').classList.add('out');await
 const LOCNAME={pro:'プロローグ',ext:'宿舎の外観',map:'宿舎マップ',greet:'宿舎　玄関（ナーシャの出迎え）',map2:'宿舎マップ（執務室へ）',office:'宿舎　執務室（団長への挨拶）',map3:'宿舎マップ（執務室の前）',corridor:'宿舎　正面広間（セレスとの出会い）',myroom:'宿舎　隊長室（荷ほどき）',walk1:'宿舎マップ（倉庫へ）',tour1:'宿舎の案内（倉庫・工房・作戦司令室・中庭）',walk2:'宿舎マップ（物見台へ）',tour2:'宿舎の案内（物見台・事務室）',walk3:'宿舎マップ（医務室へ）',tour3:'宿舎の案内（医務室・大浴場）',walk4:'宿舎マップ（書庫へ）',tour4:'宿舎の案内（書庫・談話室・食堂）',walk5:'宿舎マップ（居住棟へ）',tour5:'宿舎　居住棟（二人だけの部隊）',wake:'宿舎　隊長室（夜、目が覚める）',walk6:'宿舎マップ（夜、大浴場へ）',bath:'宿舎　大浴場（一日を振り返る）',free:'自由時間のはじまり',freetime:'自由時間（夜〜消灯前）',morning:'宿舎　食堂（二日目の朝）',briefing:'宿舎　作戦司令室（出撃前）',sortie:'北の街道沿い（出撃）',after1:'北の街道沿い（帰還）',c2a:'第二章　食堂（朝食）',c2brief:'第二章　作戦司令室（新隊員の知らせ）',c2b:'第二章　朝の自由時間',c2c:'第二章　正面広間（視察）',c2d:'第二章　正面広間（テオドール到着）',c2e:'第二章　一日目の夜の自由時間',c2f:'第二章　中庭（訓練）',c2g:'第二章　二日目の自由時間',c2h:'第二章　出撃（サブナック）',c2i:'第二章　医務室（章の締め）',end:'第一章　出撃前'};
 let LDG=0;
 async function loadSettle(){document.querySelectorAll('.st').forEach(e=>{if(e.classList.contains('off'))e.remove();else{delete e.dataset.fresh;e.style.transition='';e.classList.add('on');}});relayout();
-  const w=ms=>new Promise(r=>setTimeout(r,ms)),raf=()=>Promise.race([new Promise(r=>requestAnimationFrame(r)),w(200)]);
-  await Promise.race([Promise.all([...document.querySelectorAll('.st img')].map(i=>i.decode?i.decode().catch(()=>{}):0)),w(1500)]);await raf();await raf();}
+  const w=ms=>new Promise(r=>setTimeout(r,ms)),raf=()=>Promise.race([new Promise(r=>requestAnimationFrame(r)),w(200)]),dec=i=>i.decode&&i.getAttribute('src')?i.decode().catch(()=>{}):0;
+  await Promise.race([Promise.all([...[...document.querySelectorAll('.st img')].map(dec),...($('field')&&$('field').style.display!=='none'?[...document.querySelectorAll('#field img'),...FKEEP].map(dec):[]),dec($('bgimg')),PREALL]),w(20000)]);await raf();await raf();}
 function loadCover(s,t0=Date.now()){const g=GEN;(async function chk(){
     if(g!==GEN||!LDG)return;
     if((LDG===1&&!replaying())||$('nextready')||Date.now()-t0>15000){await loadSettle();if(g!==GEN||!LDG)return;LDG=0;$('app').classList.remove('loading');if(ADVS.includes(s.scene)||s.scene==='ext')$('fade').classList.remove('on');return;}
