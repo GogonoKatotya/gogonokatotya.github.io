@@ -597,7 +597,9 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   </div>
 </div>
 <script>
-window.EMBIMG=[];window.EMBREADY=Promise.all(["img/emb/BG.webp", "img/emb/CELES_IDLE.webp", "img/emb/CELES_WALK.webp", "img/emb/EXT.webp", "img/emb/HAROLD_IDLE.webp", "img/emb/MAPIMG.webp", "img/emb/MAP_NIGHT.webp", "img/emb/MINA_IDLE.webp", "img/emb/NASHA_IDLE.webp", "img/emb/NASHA_WALK.webp", "img/emb/NOA_IDLE.webp", "img/emb/NOA_WALK.webp", "img/emb/OFFICE_BG.webp", "img/emb/PBG.webp", "img/emb/bath.webp", "img/emb/celes.webp", "img/emb/celes_cold.webp", "img/emb/celes_exasperated.webp", "img/emb/celes_neutral.webp", "img/emb/celes_smirk.webp", "img/emb/clerk.webp", "img/emb/dining.webp", "img/emb/empty.webp", "img/emb/hall5.webp", "img/emb/harold.webp", "img/emb/harold_laugh.webp", "img/emb/harold_serious.webp", "img/emb/harold_smile.webp", "img/emb/harold_surprise.webp", "img/emb/harold_worried.webp", "img/emb/harold_wry.webp", "img/emb/inf.webp", "img/emb/lib.webp", "img/emb/lounge.webp", "img/emb/mina.webp", "img/emb/mina_laugh.webp", "img/emb/mina_smile.webp", "img/emb/nasha.webp", "img/emb/nasha_happy.webp", "img/emb/nasha_lonely.webp", "img/emb/nasha_pout.webp", "img/emb/nasha_puzzled.webp", "img/emb/nasha_serious.webp", "img/emb/nasha_shy.webp", "img/emb/nasha_smile.webp", "img/emb/nasha_surprise.webp", "img/emb/nasha_wink.webp", "img/emb/nasha_worried.webp", "img/emb/nasha_wry.webp", "img/emb/noa.webp", "img/emb/noaNight.webp", "img/emb/noa_panic.webp", "img/emb/noa_relief.webp", "img/emb/noa_resolve.webp", "img/emb/noa_firm.webp", "img/emb/noa_serious.webp", "img/emb/noa_shocked.webp", "img/emb/noa_shy.webp", "img/emb/noa_smile.webp", "img/emb/noa_surprise.webp", "img/emb/noa_think.webp", "img/emb/noa_troubled.webp", "img/emb/noa_wry.webp", "img/emb/store.webp", "img/emb/tower.webp", "img/emb/towerNight.webp", "img/emb/war.webp", "img/emb/work.webp", "img/emb/yard.webp"].map(s=>new Promise(r=>{const i=new Image();i.onload=r;i.onerror=r;i.src=s;window.EMBIMG.push(i);})));
+window.EMBIMG=[];{const Q=[];let n=0,h=0,t=0;const go=()=>{while(!h&&n<6&&Q.length){const [s,r]=Q.shift(),i=new Image(),f=()=>{n--;r();go();};n++;i.onload=f;i.onerror=f;i.src=s;window.EMBIMG.push(i);}};
+ window.embAdd=s=>new Promise(r=>{Q.push([s,r]);go();});window.embHold=b=>{h=b;clearTimeout(t);if(b)t=setTimeout(()=>embHold(0),25000);else go();};}
+window.EMBREADY=Promise.all(["img/emb/BG.webp", "img/emb/CELES_IDLE.webp", "img/emb/CELES_WALK.webp", "img/emb/EXT.webp", "img/emb/HAROLD_IDLE.webp", "img/emb/MAPIMG.webp", "img/emb/MAP_NIGHT.webp", "img/emb/MINA_IDLE.webp", "img/emb/NASHA_IDLE.webp", "img/emb/NASHA_WALK.webp", "img/emb/NOA_IDLE.webp", "img/emb/NOA_WALK.webp", "img/emb/OFFICE_BG.webp", "img/emb/PBG.webp", "img/emb/bath.webp", "img/emb/celes.webp", "img/emb/celes_cold.webp", "img/emb/celes_exasperated.webp", "img/emb/celes_neutral.webp", "img/emb/celes_smirk.webp", "img/emb/clerk.webp", "img/emb/dining.webp", "img/emb/empty.webp", "img/emb/hall5.webp", "img/emb/harold.webp", "img/emb/harold_laugh.webp", "img/emb/harold_serious.webp", "img/emb/harold_smile.webp", "img/emb/harold_surprise.webp", "img/emb/harold_worried.webp", "img/emb/harold_wry.webp", "img/emb/inf.webp", "img/emb/lib.webp", "img/emb/lounge.webp", "img/emb/mina.webp", "img/emb/mina_laugh.webp", "img/emb/mina_smile.webp", "img/emb/nasha.webp", "img/emb/nasha_happy.webp", "img/emb/nasha_lonely.webp", "img/emb/nasha_pout.webp", "img/emb/nasha_puzzled.webp", "img/emb/nasha_serious.webp", "img/emb/nasha_shy.webp", "img/emb/nasha_smile.webp", "img/emb/nasha_surprise.webp", "img/emb/nasha_wink.webp", "img/emb/nasha_worried.webp", "img/emb/nasha_wry.webp", "img/emb/noa.webp", "img/emb/noaNight.webp", "img/emb/noa_panic.webp", "img/emb/noa_relief.webp", "img/emb/noa_resolve.webp", "img/emb/noa_firm.webp", "img/emb/noa_serious.webp", "img/emb/noa_shocked.webp", "img/emb/noa_shy.webp", "img/emb/noa_smile.webp", "img/emb/noa_surprise.webp", "img/emb/noa_think.webp", "img/emb/noa_troubled.webp", "img/emb/noa_wry.webp", "img/emb/store.webp", "img/emb/tower.webp", "img/emb/towerNight.webp", "img/emb/war.webp", "img/emb/work.webp", "img/emb/yard.webp"].map(embAdd));
 </script>
 <script>//---------------------------------------------------------------------
 
@@ -12754,7 +12756,7 @@ function schedLayout(){if(LAYQ)return;LAYQ=true;queueMicrotask(()=>{LAYQ=false;r
   document.querySelectorAll('.st[data-fresh]').forEach(e=>{e.offsetHeight;e.style.transition='';delete e.dataset.fresh;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('on')));});});}
 function stand(c,pos){let el=document.querySelector(`.st[data-c="${c}"]:not(.off)`);
   if(pos===null){if(el){el.classList.add('off');el.classList.remove('on');schedLayout();setTimeout(()=>el.remove(),460);}return;}
-  if(!el){el=document.createElement('div');el.className='st';el.dataset.c=c;el.dataset.pos=pos;el.dataset.fresh='1';el.style.transition='none';el.innerHTML=`<img src="${FB[c]}" alt="">`;$('stage').appendChild(el);schedLayout();}
+  if(!el){el=document.createElement('div');el.className='st';el.dataset.c=c;el.dataset.pos=pos;el.dataset.fresh='1';el.style.transition='none';el.innerHTML=`<img ${$('app').classList.contains('loading')?'data-s':'src'}="${FB[c]}" alt="">`;$('stage').appendChild(el);schedLayout();}
   else{el.dataset.pos=pos;schedLayout();}}
 {let h=0,w=0,q=0;const fit=()=>{const S=$('stage'),H=S.clientHeight,W=S.clientWidth;if(!H||!W||(H===h&&W===w))return;h=H;w=W;const a=$('app');a.classList.add('refit');relayout();clearTimeout(q);q=setTimeout(()=>a.classList.remove('refit'),120);};
  addEventListener('resize',fit);new ResizeObserver(fit).observe($('stage'));}
@@ -12837,10 +12839,10 @@ const ABORT={abort:true};
 const alive=g=>{if(g!==GEN)throw ABORT;};
 const sleep=ms=>{const g=GEN;return new Promise((r,j)=>setTimeout(()=>g===GEN?r():j(ABORT),G.step<G.target?0:ms));};
 const replaying=()=>G.step<G.target;
-async function sayS(c,e,t,aff){const g=GEN;G.step++;BLOG.push([c,t.replace(/[【】]/g,'')]);if(BLOG.length>400)BLOG.shift();
+async function sayS(c,e,t,aff){const g=GEN;G.step++;LASTSAY=[c,e,t];BLOG.push([c,t.replace(/[【】]/g,'')]);if(BLOG.length>400)BLOG.shift();
   if(replaying()){if(aff){}return;}
   if(G.step===G.target){G.target=0;}
-  await say(c,e,t,aff);alive(g);}
+  if(BGP)BGP.skip=0;await say(c,e,t,aff);alive(g);}
 async function chooseS(c){const g=GEN;G.step++;
   if(replaying())return G.log[G.li++];
   if(G.step===G.target)G.target=0;
@@ -12892,7 +12894,7 @@ async function exterior(){
   $('app').classList.remove('talkover');}
 
 const MAPW=1024,MAPH=1535,SP=84;
-const IMG={};function loadImg(k,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r();};i.src=src;});}
+const mapReady=()=>{embHold(0);return assetsReady;};const IMG={};function loadImg(k,src){return (src.startsWith('img/emb/')?embAdd(src):Promise.resolve()).then(()=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r();};i.src=src;}));}
 function mark(cx,x,y,clock,adv,icon){const bob=Math.sin(clock*3.2)*7,sc=1+Math.sin(clock*6.4)*.04;
  cx.save();cx.translate(x,y+bob);cx.scale(sc,sc);
  if(adv){const p=.8+.2*Math.sin(clock*3),rg=cx.createRadialGradient(0,-10,18,0,-10,72);rg.addColorStop(0,`rgba(255,232,150,${.95*p})`);rg.addColorStop(.5,`rgba(255,205,95,${.5*p})`);rg.addColorStop(1,'rgba(255,190,80,0)');cx.fillStyle=rg;cx.beginPath();cx.arc(0,-10,72,0,Math.PI*2);cx.fill();}
@@ -13040,8 +13042,8 @@ async function corridor(){
 function sleepTap(ms){let h;const t=new Promise(r=>{h=e=>{if(!e.target.closest('button,#sys,#menu,#opt,#blog,#confirm'))r(true);};$('app').addEventListener('click',h);});
   return Promise.race([sleep(ms),t]).finally(()=>$('app').removeEventListener('click',h));}
 async function room(bg,loc,clear,night,nightSt){
-  $('fade').classList.add('on');await sleep(700);
-  clearStage();$('bgimg').src=bg;try{await $('bgimg').decode();}catch(e){}$('app').classList.toggle('night',!!night);$('loc').textContent=loc[0]==='!'?loc.slice(1):'リンデンブルク郊外　自警団宿舎　'+loc;
+  $('fade').classList.add('on');await sleep(700);await bgWait();
+  clearStage();$('bgimg').src=bg;if(!replaying())try{await $('bgimg').decode();}catch(e){}$('app').classList.toggle('night',!!night);$('loc').textContent=loc[0]==='!'?loc.slice(1):'リンデンブルク郊外　自警団宿舎　'+loc;
   $('msg').classList.add('nar');$('msg').querySelector('.txt').textContent='';$('msg').querySelector('.nx').style.display='none';
   $('app').classList.toggle('clearbg',!!clear);if(clear)$('msg').style.visibility='hidden';
   show('adv');await sleep(200);$('fade').classList.remove('on');await sleep(650);
@@ -13070,7 +13072,7 @@ async function myroom(){
   stand('nasha',null);await sleep(400);
   $('fade').classList.add('on');await sleep(700);}
 
-async function walk(from,to){await assetsReady;show('map');$('fade').classList.remove('on');
+async function walk(from,to){await mapReady();show('map');$('fade').classList.remove('on');
   const P=route(from,to);const n=P.length;const noa=P.slice();
   const [ax,ay]=P[n-2],[bx,by]=P[n-1],L=Math.hypot(bx-ax,by-ay)||1,k=Math.min(46,L*.6);
   noa[n-1]=[bx-(bx-ax)/L*k,by-(by-ay)/L*k];noa.delay=.3;noa.noMark=true;
@@ -13320,7 +13322,7 @@ function banner(a,b){if(replaying())return Promise.resolve();BNL=1;$('banner').i
 async function chooseMap(evs,noaAt){const g=GEN;G.step++;
   if(replaying())return G.log[G.li++];
   if(G.step===G.target)G.target=0;else autoPut({scene:G.scene,step:G.step,log:G.log.slice()});
-  const r=await mapPick(evs,noaAt);alive(g);G.log.push(r);G.li=G.log.length;return r;}
+  await mapReady();alive(g);const r=await mapPick(evs,noaAt);alive(g);G.log.push(r);G.li=G.log.length;return r;}
 function mapPick(evs,noaAt){const g=GEN,mt=++MAPT;show('map');$('fade').classList.remove('on');
   const cv=$('mapcv'),cx=cv.getContext('2d');let S;const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;S={W:r.width,H:r.height,d};};fit();
   const onR=()=>fit();addEventListener('resize',onR);
@@ -13444,7 +13446,7 @@ async function freeTime(){
   await tut(['進行は、場面が変わるたびに自動で保存されています。好きなところで残したいときは、画面の上の「セーブ」をどうぞ。']);
   await saveBreak('第一章　一日目の終わり');}
 
-async function freeStart(){await assetsReady;
+async function freeStart(){await mapReady();
   show('map');$('fade').classList.remove('on');
   const p=[[218,818]];p.dir=0;p.night=true;p.noMark=true;const run=mapScene(p,[]);
   await sleep(600);$('banner').classList.add('on');await sleep(2600);$('banner').classList.remove('on');await run;
@@ -13539,7 +13541,7 @@ async function battleScene(resume){const b={nasha:(G.aff.nasha||0)>=3,celes:(G.a
   $('fade').classList.add('on');await sleep(800);f.remove();$('app').classList.remove('inbattle');return d.turn;}
 function bkRaf2(){return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}
 async function bkCover(){const f=$('fade');if(!f.classList.contains('on')){f.classList.add('on');await sleep(750);}}
-function bkImg(...srcs){return Promise.race([Promise.all(srcs.map(s=>new Promise(r=>{const i=new Image();i.onload=()=>{(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(r);};i.onerror=r;i.src=s;}))),sleep(8000)]);}
+function bkImg(...srcs){if(replaying()){BGX.push(...srcs);return Promise.resolve();}return Promise.race([Promise.all(srcs.map(s=>new Promise(r=>{const i=new Image();i.onload=()=>{(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(r);};i.onerror=r;i.src=s;}))),sleep(8000)]);}
 function bkFrame(f,ms=20000){return new Promise(r=>{let done=false;const fin=()=>{if(done)return;done=true;removeEventListener('message',h);r();};
   const h=e=>{if(e.source===f.contentWindow&&e.data&&e.data.ready)fin();};addEventListener('message',h);
   f.addEventListener('load',()=>setTimeout(fin,1500),{once:true});setTimeout(fin,ms);});}
@@ -13612,7 +13614,7 @@ function fieldBuild(){let f=$('field');if(!f){f=document.createElement('div');f.
   F.cam=y=>{cam.style.transform=`translateY(${-y}px)`;};
   return F;}
 async function sortie(){
-  await Promise.all([sleep(1500),Promise.race([fieldPreload(),sleep(10000)])]);
+  await Promise.all([sleep(1500),bgWait(),Promise.race([fieldPreload(),sleep(10000)])]);
   clearStage();$('app').classList.remove('night');$('loc').textContent='リンデンブルク郊外　北の街道沿い';$('tod').textContent='第一章　朝';
   const m=$('msg');m.classList.add('nar');m.querySelector('.txt').textContent='';m.querySelector('.nx').style.display='none';m.style.visibility='hidden';
   const F=fieldBuild();
@@ -13773,7 +13775,7 @@ async function after1(){
   await sayS('celes','smile','貴公も、なかなかの手腕だったな。');
   await sayS('nasha','happy','全員無事で、よかった……！');
   await sayS('noa','smile','さあ、宿舎へ帰ろう！');
-  $('fade').classList.add('on');await sleep(700);clearStage();unlock('cg','pose_ch1');$('bgimg').src='img/cg/pose_ch1.webp';try{await $('bgimg').decode();}catch(e){}
+  $('fade').classList.add('on');await sleep(700);clearStage();unlock('cg','pose_ch1');$('bgimg').src='img/cg/pose_ch1.webp';if(!replaying())try{await $('bgimg').decode();}catch(e){}
   $('app').classList.remove('night');$('app').classList.add('clearbg');$('msg').style.visibility='hidden';$('fade').classList.remove('on');await sleep(replaying()?0:2200);
   $('msg').style.visibility='';await sayS('noa','smile','第七部隊、帰還する！');
   {const fd=$('fade');fd.style.transition='opacity 2.8s';fd.classList.add('on');await sleep(replaying()?0:3000);await sleep(replaying()?0:1800);fd.style.transition='';}
@@ -13801,7 +13803,7 @@ async function after1(){
 const THEO_PLAIN='img/stand/theo.webp';
 const ARMS={celes:['img/full/celes.webp',1.043],theo:['img/full/theo.webp',1]};
 function standA(c,pos){const A=ARMS[c];if(!A)return stand(c,pos);const k=FB[c];FB[c]=A[0];stand(c,pos);FB[c]=k;
-  const el=document.querySelector(`.st[data-c="${c}"]:not(.off)`);if(el&&el.querySelector('img').getAttribute('src')===A[0]){el.dataset.sc=A[1];schedLayout();}}
+  const el=document.querySelector(`.st[data-c="${c}"]:not(.off)`);if(el&&(i=>i.dataset.s||i.getAttribute('src'))(el.querySelector('img'))===A[0]){el.dataset.sc=A[1];schedLayout();}}
 new Image().src=ARMS.celes[0];
 function theoArmed(b){FB.theo=b||!THEO_PLAIN?'img/full/theo.webp':THEO_PLAIN;}
 const tod2=t=>{$('tod').textContent='第二章　'+t;};
@@ -14515,40 +14517,61 @@ function openLog(){const el=$('blog'),l=el.querySelector('.bl');const esc=x=>x.r
   el.classList.add('on');requestAnimationFrame(()=>l.scrollTop=l.scrollHeight);SFX.open();}
 const ADVS=['greet','office','corridor','myroom','tour1','tour2','tour3','tour4','tour5','wake','bath','freetime','morning','briefing','sortie','after1','c2a','c2brief','c2b','c2c','c2d','c2e','c2f','c2g','c2h','c2i'];const NIGHT=['wake','walk6','bath','free','freetime','c2e','c2i'];
 const RUN={pro:async()=>{await prologue();$('ctitle').classList.add('out');await sleep(1400);$('fade').classList.add('on');await sleep(700);},
-  ext:async()=>{await assetsReady;show('ext');$('fade').classList.remove('on');await exterior();$('fade').classList.add('on');await sleep(700);},
+  ext:async()=>{await mapReady();show('ext');$('fade').classList.remove('on');await exterior();$('fade').classList.add('on');await sleep(700);},
   map:async()=>{show('map');$('fade').classList.remove('on');await mapScene();$('fade').classList.add('on');await sleep(700);},
   greet:greet,
-  map2:async()=>{await assetsReady;show('map');$('fade').classList.remove('on');await mapScene([[500,1290],[500,1235],[640,1235],[729,1208]],[{img:'harold',x:880,y:1220,dir:0},{img:'nasha',path:[[500,1240],[500,1208],[640,1208],[690,1160]],end:0}]);$('fade').classList.add('on');await sleep(700);},
+  map2:async()=>{await mapReady();show('map');$('fade').classList.remove('on');await mapScene([[500,1290],[500,1235],[640,1235],[729,1208]],[{img:'harold',x:880,y:1220,dir:0},{img:'nasha',path:[[500,1240],[500,1208],[640,1208],[690,1160]],end:0}]);$('fade').classList.add('on');await sleep(700);},
   office:office,
-  map3:async()=>{await assetsReady;show('map');$('fade').classList.remove('on');const p=[[729,1208]];p.dir=DIRV.left;p.wait=1500;await mapScene(p,[{img:'celes',path:[[500,1040],[500,1208],[660,1208]],end:DIRV.right}]);$('fade').classList.add('on');await sleep(700);},
+  map3:async()=>{await mapReady();show('map');$('fade').classList.remove('on');const p=[[729,1208]];p.dir=DIRV.left;p.wait=1500;await mapScene(p,[{img:'celes',path:[[500,1040],[500,1208],[660,1208]],end:DIRV.right}]);$('fade').classList.add('on');await sleep(700);},
   corridor:corridor,myroom:myroom,tour1:tour1,tour2:tour2,tour3:tour3,tour4:tour4,tour5:tour5,
   walk1:()=>walk('d_r0','d_store'),walk2:()=>walk('d_war','h_stair'),walk3:()=>walk('d_clerk','d_inf'),walk4:()=>walk('d_men','d_lib'),walk5:()=>walk('d_dining','c_r4'),wake:wake,bath:bath,free:freeStart,freetime:freeTime,morning:morning,briefing:briefing,sortie:sortie,after1:after1,c2a:c2a,c2brief:c2brief,c2b:c2b,c2c:c2c,c2d:c2d,c2e:c2e,c2f:c2f,c2g:c2g,c2h:c2h,c2i:c2i,
-  walk6:async()=>{await assetsReady;show('map');$('fade').classList.remove('on');const p=route('d_r0','d_men');p.night=true;p.markAt=[218,748];await mapScene(p,[]);$('fade').classList.add('on');await sleep(700);}};
+  walk6:async()=>{await mapReady();show('map');$('fade').classList.remove('on');const p=route('d_r0','d_men');p.night=true;p.markAt=[218,748];await mapScene(p,[]);$('fade').classList.add('on');await sleep(700);}};
 const LOCNAME={pro:'プロローグ',ext:'宿舎の外観',map:'宿舎マップ',greet:'宿舎　玄関（ナーシャの出迎え）',map2:'宿舎マップ（執務室へ）',office:'宿舎　執務室（団長への挨拶）',map3:'宿舎マップ（執務室の前）',corridor:'宿舎　正面広間（セレスとの出会い）',myroom:'宿舎　隊長室（荷ほどき）',walk1:'宿舎マップ（倉庫へ）',tour1:'宿舎の案内（倉庫・工房・作戦司令室・中庭）',walk2:'宿舎マップ（物見台へ）',tour2:'宿舎の案内（物見台・事務室）',walk3:'宿舎マップ（医務室へ）',tour3:'宿舎の案内（医務室・大浴場）',walk4:'宿舎マップ（書庫へ）',tour4:'宿舎の案内（書庫・談話室・食堂）',walk5:'宿舎マップ（居住棟へ）',tour5:'宿舎　居住棟（二人だけの部隊）',wake:'宿舎　隊長室（夜、目が覚める）',walk6:'宿舎マップ（夜、大浴場へ）',bath:'宿舎　大浴場（一日を振り返る）',free:'自由時間のはじまり',freetime:'自由時間（夜〜消灯前）',morning:'宿舎　食堂（二日目の朝）',briefing:'宿舎　作戦司令室（出撃前）',sortie:'北の街道沿い（出撃）',after1:'北の街道沿い（帰還）',c2a:'第二章　食堂（朝食）',c2brief:'第二章　作戦司令室（新隊員の知らせ）',c2b:'第二章　朝の自由時間',c2c:'第二章　正面広間（視察）',c2d:'第二章　正面広間（テオドール到着）',c2e:'第二章　一日目の夜の自由時間',c2f:'第二章　中庭（訓練）',c2g:'第二章　二日目の自由時間',c2h:'第二章　出撃（サブナック）',c2i:'第二章　医務室（章の締め）',end:'第一章　出撃前'};
+let LASTSAY=null,BGP=null,NSRC='';const BGX=[];
+const realWait=ms=>new Promise(r=>setTimeout(r,ms));
+const bgWait=()=>!BGP||BGP.skip||replaying()?Promise.resolve():Promise.race([BGP.p,realWait(8000)]);
+const NCUT=/[{}]|await (?:room|fadeOut|prepScreen|cgRoom|bkCover|clearTx|freeLoop|free3|mapScene|chapterEnd|battleScene\w*)\(|classList\.add\('on'\)|sayS\(|standA?\(|\n(?:async )?function /g;
+function needSpan(i,all){const T=NSRC;NCUT.lastIndex=i;let d=0,seen=false,m;while((m=NCUT.exec(T))){const x=m[0];if(x==='{')d++;else if(x==='}')d--;else if(x[0]==='\n')return T.slice(i,m.index);else if(/^(sayS|stand)/.test(x))seen=true;else if(!all&&seen&&d<=0)return T.slice(i,m.index);}return T.slice(i,i+20000);}
+function needOf(scene,say){if(!NSRC)NSRC=[...document.scripts].filter(e=>!e.src).map(e=>e.textContent).join('\n');const T=NSRC,at=[],find=k=>{for(let i=T.indexOf(k);i>=0&&at.length<12;i=T.indexOf(k,i+k.length))at.push(i);};
+  const q=x=>x?`'${x}'`:'null',def=n=>{const i=n?T.search(new RegExp('\\n(?:async )?function '+n+'\\(')):-1;return i<0?-1:T.indexOf('{',i)+1;};let out=[];
+  if(say){find('sayS('+q(say[0])+','+q(say[1])+`,'${say[2]}'`);if(!at.length)find(`'${say[2]}'`);out=at.map(i=>needSpan(i));}
+  if(!out.length){const i=def(RUN[scene]&&RUN[scene].name);if(i>0)out=[needSpan(i,!!say)];}
+  for(const p of out.slice())for(const m of p.matchAll(/await (\w+)\(/g))if(!/^(sayS|sayK|pick|pickO|chooseS|sleep|room|fadeOut|preChars|bkImg|tut|banner|say|mapPick|chooseMap)$/.test(m[1])){const i=def(m[1]);if(i>0)out.push(needSpan(i));}
+  const S=out.join('\n'),img=new Set(),packs=new Set(),face=k=>{img.add(F[k]||'img/f/'+k+'.webp');};
+  if(say&&say[0]&&say[1])face(say[0]+'_'+say[1]);
+  for(const m of S.matchAll(/sayS\('(\w+)','(\w+)'/g))face(m[1]+'_'+m[2]);for(const m of S.matchAll(/face:'(\w+)'/g))face('noa_'+m[1]);
+  for(const m of S.matchAll(/stand(A?)\('(\w+)','/g)){if(m[1]&&ARMS[m[2]])img.add(ARMS[m[2]][0]);else if(FB[m[2]])img.add(FB[m[2]]);}
+  for(const m of S.matchAll(/(theo)Armed\(/g)){img.add('img/full/'+m[1]+'.webp');img.add('img/stand/'+m[1]+'.webp');}
+  for(const m of S.matchAll(/'(img\/[^'$]+\.(?:webp|png))'/g))img.add(m[1]);for(const m of S.matchAll(/RB\.(\w+)/g))if(RB[m[1]])img.add(RB[m[1]]);
+  return {img:[...img].filter(x=>typeof x==='string'&&!x.startsWith('data:')),packs:[...packs]};}
+function needWait(scene,say){let n;try{n=needOf(scene,say);}catch(e){console.error(e);return Promise.resolve();}
+  return Promise.all([...n.img.map(s=>new Promise(r=>{const i=new Image();i.fetchPriority='high';i.onload=()=>{(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(r);};i.onerror=r;i.src=s;PREIMG.push(i);})),0]);}
+function bgStart(cs,skip){embHold(0);if(!cs)return;const x=BGX.splice(0);const b={skip,p:Promise.all([window.EMBREADY,preCharsF(...cs).then(()=>PREALL),bkImg(...x)])};BGP=b;b.p=b.p.catch(()=>{});b.p.then(()=>{if(BGP===b)BGP=null;});}
+let BGC=null;
 let LDG=0;
-async function loadSettle(){document.querySelectorAll('.st').forEach(e=>{if(e.classList.contains('off'))e.remove();else{delete e.dataset.fresh;e.style.transition='';e.classList.add('on');}});relayout();
+async function loadSettle(){document.querySelectorAll('.st').forEach(e=>{if(e.classList.contains('off'))e.remove();else{delete e.dataset.fresh;e.style.transition='';e.classList.add('on');}});document.querySelectorAll('.st img[data-s]').forEach(i=>{i.src=i.dataset.s;delete i.dataset.s;});relayout();
   const w=ms=>new Promise(r=>setTimeout(r,ms)),raf=()=>Promise.race([new Promise(r=>requestAnimationFrame(r)),w(200)]),dec=i=>i.decode&&i.getAttribute('src')?i.decode().catch(()=>{}):0;
-  await Promise.race([Promise.all([...[...document.querySelectorAll('.st img')].map(dec),...($('field')&&$('field').style.display!=='none'?[...document.querySelectorAll('#field img'),...FKEEP].map(dec):[]),dec($('bgimg')),PREALL]),w(20000)]);await raf();await raf();}
+  await Promise.race([Promise.all([...[...document.querySelectorAll('.st img')].map(dec),...($('field')&&$('field').style.display!=='none'?[...document.querySelectorAll('#field img'),...FKEEP].map(dec):[]),dec($('bgimg')),$('map').classList.contains('on')?mapReady():needWait(G.scene,LASTSAY)]),w(20000)]);await raf();await raf();}
 function loadCover(s,t0=Date.now()){const g=GEN;(async function chk(){
     if(g!==GEN||!LDG)return;
-    if((LDG===1&&!replaying())||$('nextready')||Date.now()-t0>15000){await loadSettle();if(g!==GEN||!LDG)return;LDG=0;$('app').classList.remove('loading');if(ADVS.includes(s.scene)||s.scene==='ext')$('fade').classList.remove('on');return;}
+    if((LDG===1&&!replaying())||$('nextready')||Date.now()-t0>25000){await loadSettle();if(g!==GEN||!LDG)return;LDG=0;bgStart(BGC);BGC=null;$('app').classList.remove('loading');if(ADVS.includes(s.scene)||s.scene==='ext')$('fade').classList.remove('on');return;}
     setTimeout(chk,50);})();}
 async function runFrom(scene,save){GEN++;if(!save){LDG=0;$('app').classList.remove('loading');}const g=GEN;unlockByScene(scene,save);
-  await Promise.race([window.EMBREADY||Promise.resolve(),new Promise(r=>setTimeout(r,8000))]);if(g!==GEN)return;if(save||scene==='pro')BLOG.length=0;$('blog').classList.remove('on');
+  LASTSAY=null;BGC=null;BGX.length=0;BGP=null;embHold(save?1:0);if(!save)await Promise.race([window.EMBREADY||Promise.resolve(),new Promise(r=>setTimeout(r,8000))]);if(g!==GEN)return;if(save||scene==='pro')BLOG.length=0;$('blog').classList.remove('on');
   clearTimeout(TY.timer);wait=null;cancelAnimationFrame(TM.raf);$('choices').innerHTML='';$('app').classList.remove('choosing');$('end').classList.remove('on');$('app').classList.remove('talkover');$('msg').style.visibility='';
   clearStage();
   {const k=SCENES.indexOf(scene),at=n=>k>=SCENES.indexOf(n),cs=[];if(at('c2c'))cs.push('gideon','lucius');if(at('c2d'))cs.push('theo');if(at('c2h'))cs.push('sabnock');
-    if(cs.length&&scene!=='c2c'&&scene!=='c2d'&&scene!=='c2h')await preCharsF(...cs);if(g!==GEN)return;}
+    if(save)BGC=cs;else if(cs.length&&scene!=='c2c'&&scene!=='c2d'&&scene!=='c2h')await preCharsF(...cs);if(g!==GEN)return;}
   try{for(let i=SCENES.indexOf(scene);i<SCENES.length;i++){const s=SCENES[i];
       G.scene=s;G.step=0;G.li=0;
-      if(save&&s===scene){G.log=save.log.slice();G.aff={...save.aff0};G.target=save.step;if(LDG){LDG=1;$('bgimg').removeAttribute('src');}}else{G.log=[];G.target=0;if(LDG){LDG=0;$('fade').classList.add('on');$('app').classList.remove('loading');}}
+      if(save&&s===scene){G.log=save.log.slice();G.aff={...save.aff0};G.target=save.step;if(!save.step&&s!=='pro'){$('fade').classList.add('on');await Promise.race([ADVS.includes(s)?needWait(s,null):mapReady(),realWait(20000)]);if(g!==GEN)return;LDG=0;$('bgimg').removeAttribute('src');$('app').classList.remove('loading');bgStart(BGC||[],1);BGC=null;}else if(LDG){LDG=1;$('bgimg').removeAttribute('src');}}else{G.log=[];G.target=0;if(LDG&&BGC){await Promise.race([ADVS.includes(s)?needWait(s,null):mapReady(),realWait(20000)]);if(g!==GEN)return;bgStart(BGC,1);BGC=null;}else await bgWait();if(g!==GEN)return;if(LDG){LDG=0;$('fade').classList.add('on');$('app').classList.remove('loading');}}
       if(!(save&&s===scene)&&s==='greet')G.aff={nasha:0,harold:0,celes:0,mina:0};
       G.aff0={...G.aff};$('tod').textContent=(s.startsWith('c2')?'第二章　':'第一章　')+(NIGHT.includes(s)?'夜':'昼');if(!NIGHT.includes(s))$('app').classList.remove('night');
       if(!(save&&s===scene)&&s!=='pro')autoPut({scene:s});
       BGM.scene(s);await RUN[s]();alive(g);}
   }catch(e){if(e!==ABORT)console.error(e);}}
 
-function toTitle(){GEN++;LDG=0;$('app').classList.remove('loading');battleResumeBtn();BLOG.length=0;$('blog').classList.remove('on');
+function toTitle(){GEN++;LDG=0;embHold(0);$('app').classList.remove('loading');battleResumeBtn();BLOG.length=0;$('blog').classList.remove('on');
   {const bf=$('battle');if(bf)bf.remove();$('app').classList.remove('inbattle');const r=$('bres');if(r)r.remove();}
   clearTimeout(TY.timer);wait=null;cancelAnimationFrame(TM.raf);$('choices').innerHTML='';
   ['choosing','talkover','night','adv'].forEach(c=>$('app').classList.remove(c));$('end').classList.remove('on');$('msg').style.visibility='';
