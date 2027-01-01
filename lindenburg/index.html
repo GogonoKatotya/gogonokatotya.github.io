@@ -15031,7 +15031,7 @@ function renderOpt(){$('optt').textContent='オプション';
   const bf=$('app').classList.contains('inbattle')?$('battle'):null;let ms=null;try{ms=bf&&bf.contentWindow.menuState&&bf.contentWindow.menuState();}catch(e){}
   $('optb').innerHTML=(ms?'<p class="ocap">戦闘</p>'+it('o_rules','遊び方','指揮のしかた・マスの色・TP など')+it('o_early','ターンを終える','まだ動いていない仲間は待機する',!ms.early)
       +it('o_redo','このターンをやり直す',ms.tut?'チュートリアル中は使えません':'何度でも使えます。評価の★も減りません',!ms.redo)
-      +it('o_rw','巻き戻し',ms.tut?'チュートリアル中は使えません':`前のターンのはじめへ戻る（残り${ms.rwN}回）`,!ms.rw)+it('o_reset','この戦闘を最初からやり直す','巻き戻しの回数も元に戻ります')+(ms.ch?it('o_quit','チャレンジをやめる','中断は残りません'):'')+'<p class="ocap">全般</p>':'')
+      +it('o_rw','巻き戻し',ms.tut?'チュートリアル中は使えません':`前のターンを指定して、そのターンのはじめの状態へ戻せます（残り${ms.rwN}回）`,!ms.rw)+it('o_reset','この戦闘を最初からやり直す','巻き戻しの回数も元に戻ります')+(ms.ch?it('o_quit','チャレンジをやめる','中断は残りません'):'')+'<p class="ocap">全般</p>':'')
     +it('o_spd','文字送り：'+SPEEDS[speedIdx].n,'セリフの文字が出る速さ（押すたびに切り替わる）')
     +it('o_vol','音量','セリフ音・効果音・BGM などの大きさ')
     +($('app').classList.contains('ontitle')?'':it('o_title','タイトルへ戻る',ms?'この戦闘は、あとで続きから再開できます':'セーブしていない進行は失われます'));

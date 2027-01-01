@@ -273,7 +273,7 @@ body.st1 .bossOnly{display:none}
     <div class="two"><div>行動する<b>＋1</b></div><div>待機する<b>＋3</b></div></div>
     <h3>困ったときは</h3>
     <p>右上のメニューから、2つの戻り方を選べる。</p>
-    <ul><li><b>このターンをやり直す</b><small>何度でも使える<span class="bossOnly">。評価の★も減らない</span></small></li><li><b>巻き戻し</b><small>前のターンのはじめへ戻る。1回の戦闘で3回まで</small></li></ul>
+    <ul><li><b>このターンをやり直す</b><small>何度でも使える<span class="bossOnly">。評価の★も減らない</span></small></li><li><b>巻き戻し</b><small>前のターンを指定して、そのターンのはじめの状態へ戻せる。1回の戦闘で3回まで</small></li></ul>
     <div class="bossOnly"><h3>評価の★</h3>
     <ul><li>親玉戦を<span class="goalN">8</span>ターン以内に終える</li><li>巻き戻しを使わない</li><li>全員が倒れずに終える</li></ul></div></div>
 <div class="rpg"><h3>敵から伸びる線</h3>
@@ -1129,7 +1129,7 @@ function redoTurn(){if(!canRedo())return;const ev=JSON.parse(JSON.stringify(EV))
 const rwList=()=>HIST.filter(h=>S.phase!=='player'||h.s.turn<S.turn);
 const canRw=()=>S.phase==='player'&&!S.busy&&!dialogOpen()&&RW>0&&rwList().length>0&&!tutActive();
 function openRewind(){const box=$('rwbox');const list=rwList().reverse();
-  box.innerHTML=`<div class="rwin"><b>巻き戻し</b><p>戻りたいターンを選んでください。<br>残り <em>${RW}</em> 回（この戦闘）</p>${list.map(h=>`<button data-t="${h.s.turn}">ターン${h.s.turn} のはじめへ${h.s.turn===S.turn?'（敵の番の前）':''}</button>`).join('')}<button class="cx">やめる</button></div>`;
+  box.innerHTML=`<div class="rwin"><b>巻き戻し</b><p>選んだターンのはじめの状態へ戻ります。<br>残り <em>${RW}</em> 回（この戦闘）</p>${list.map(h=>`<button data-t="${h.s.turn}">ターン${h.s.turn} のはじめへ${h.s.turn===S.turn?'（敵の番の前）':''}</button>`).join('')}<button class="cx">やめる</button></div>`;
   box.classList.remove('hidden');box.querySelector('.cx').onclick=()=>box.classList.add('hidden');
   box.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{const n=+b.dataset.t,h=HIST.find(x=>x.s.turn===n);if(!h||RW<=0)return;
     RW--;box.classList.add('hidden');HIST=HIST.filter(x=>x.s.turn<=n);restore(h);EV[STAGE].rw=true;HIST[HIST.length-1].ev=JSON.parse(JSON.stringify(EV));autoSave();});}
@@ -1452,7 +1452,7 @@ function fitBoard(){fitShort();const wrap=$('boardWrap');const w=wrap.clientWidt
 addEventListener('resize',fitBoard);
 setTimeout(()=>{fitBoard();camSet(0,true);},0);
 const closeMenu=()=>{$('menu').classList.add('hidden');const r=$('resetBtn');r.classList.remove('warn');r.textContent='最初からやり直す';};
-$('menuBtn').onclick=()=>{$('menu').classList.remove('hidden');$('earlyEnd').disabled=!(S.phase==='player'&&!S.busy&&!dialogOpen());$('redoBtn').disabled=!canRedo();$('rwBtn').disabled=!canRw();$('rwLbl').textContent=tutActive()?'チュートリアル中は使えません':`前のターンのはじめへ戻る（残り${RW}回）`;};
+$('menuBtn').onclick=()=>{$('menu').classList.remove('hidden');$('earlyEnd').disabled=!(S.phase==='player'&&!S.busy&&!dialogOpen());$('redoBtn').disabled=!canRedo();$('rwBtn').disabled=!canRw();$('rwLbl').textContent=tutActive()?'チュートリアル中は使えません':`前のターンを指定して、そのターンのはじめの状態へ戻せます（残り${RW}回）`;};
 $('redoBtn').onclick=()=>{closeMenu();redoTurn();};
 $('rwBtn').onclick=()=>{closeMenu();openRewind();};
 $('menuClose').onclick=closeMenu;
