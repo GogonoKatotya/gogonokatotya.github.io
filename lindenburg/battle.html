@@ -29,7 +29,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .vbub.out{animation:none;opacity:0;transition:opacity .15s}
 @keyframes vb{0%{opacity:0;margin-top:6px}12%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0}}
 .pop{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:18px;text-shadow:0 0 4px #000,0 0 2px #000;animation:rise .9s ease-out forwards;white-space:nowrap}
-.pop.tp{color:#8fd0ff;font-size:13px}.pop.dmg{color:#ff6b5e}.pop.heal{color:#7ee08a}.pop.info{color:#ffd76a;font-size:14px}
+.pop.tp{color:#8fd0ff;font-size:13px}.pop.foe{color:#ff6b5e;font-size:15px}.pop.dmg{color:#ff6b5e}.pop.heal{color:#7ee08a}.pop.info{color:#ffd76a;font-size:14px}
 @keyframes rise{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-28px}}
 #dialog{margin-top:8px;background:#f4efe3;color:#2a2620;border-radius:8px;padding:10px 12px;cursor:pointer;border:2px solid #b89b5e}
 #dialog .who{font-weight:700;font-size:13px;color:#7a5a1e;margin-bottom:2px}
@@ -592,7 +592,7 @@ function freeAt(list){for(const [x,y] of list){if(inB(x,y)&&!ROCKS.has(k(x,y))&&
 function addUnit(o,side){const p=freeAt(o.at);if(!p)return null;const b={...o,x:p[0],y:p[1]};delete b.at;
   const u=side==='A'?Object.assign({side:'A',acted:true,buff:0,tp:10,tpMax:10,dir:2},b):Object.assign({side:'E',intent:null},b);S.units.push(u);return u;}
 function spawnReinforcements(){const r=REINF.filter(r=>r.turn===S.turn&&(r.stage||1)===STAGE&&!(S.reinfDone||{})[r.turn]);if(!r.length)return false;
-  S.reinfDone=S.reinfDone||{};for(const w of r){S.reinfDone[w.turn]=true;for(const o of w.units){const e=addUnit(o,'E');if(e){e.intent=chooseTarget(e,S);setTimeout(()=>popup(e,'増援','tp'),200);}}
+  S.reinfDone=S.reinfDone||{};for(const w of r){S.reinfDone[w.turn]=true;for(const o of w.units){const e=addUnit(o,'E');if(e){e.intent=chooseTarget(e,S);setTimeout(()=>popup(e,'増援','foe'),200);}}
   setTimeout(()=>banner(w.msg,'e'),1400);}return true;}
 const EVENTS=[
   {id:'intro',on:'turn',test:s=>false,lines:()=>INTRO},
