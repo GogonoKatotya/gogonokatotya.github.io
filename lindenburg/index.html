@@ -13524,11 +13524,11 @@ async function briefing(){
 const HEALF=a=>Math.round(a*1.7),STANCEF=d=>Math.round(d*0.5),HERBF=a=>Math.round(a*0.8);
 const PREP={
   noa:{n:'ノア',role:'隊長・タンク',note:'味方を守る盾役。ノアが倒れると敗北',face:'serious',hp:38,tp:10,atk:8,def:5,mov:3,rng:'1',
-    sk:[['攻撃','','剣で、隣の敵1体を攻撃する。'],['盾の構え','TP3',`次の敵のターンまで、防御が${STANCEF(5)}上がる。`],['かばう','','隣にいる味方1人の盾になり、攻撃を代わりに受ける。'],['引きつける','','見えている4マス内の敵の狙いを、次のターンだけ自分に向ける。']]},
+    sk:[['攻撃','','隣の敵1体を、剣で攻撃する。'],['盾の構え','TP3',`自分の防御力を、次の敵のターンまで${STANCEF(5)}上げる。`],['かばう','','隣の味方1人の盾になり、攻撃を代わりに受ける。'],['引きつける','','4マス内の見えている敵すべての狙いを、次の敵のターンだけ自分に向ける。']]},
   nasha:{n:'ナーシャ',role:'ヒーラー',note:'祈りの力で仲間を癒やし、光の矢で離れた敵を射る',face:'serious',hp:18,tp:10,atk:7,def:2,mov:3,rng:'2〜3',
-    sk:[['光の矢','','2〜3マス先の敵1体を、光の矢で射る。'],['癒しの祈り','TP2',`2マス内の味方1人のHPを${HEALF(7)}回復する。`]]},
+    sk:[['光の矢','','2〜3マス先の敵1体を、光の矢で攻撃する。'],['癒しの祈り','TP2',`自分か、2マス内の味方1人のHPを${HEALF(7)}回復する。`]]},
   celes:{n:'セレス',role:'近距離アタッカー',note:'ハルバードで、まとめて敵をなぎ倒す',face:'neutral',hp:30,tp:10,atk:13,def:5,mov:3,rng:'1',
-    sk:[['攻撃','','ハルバードで、隣の敵1体を攻撃する。'],['薙ぎ払い','TP5','前の3マスの敵を、まとめて攻撃する。通常の攻撃より強力（攻撃力+30%）。']]}};
+    sk:[['攻撃','','隣の敵1体を、ハルバードで攻撃する。'],['薙ぎ払い','TP5','前の3マスの敵すべてを、攻撃力の1.3倍で攻撃する。']]}};
 async function battleScene(resume){const b={nasha:(G.aff.nasha||0)>=3,celes:(G.aff.celes||0)>=3,rest:!!G.aff._rest,resume:!!resume};if(window.DBG_BOSS)b.boss=true;
   try{localStorage.setItem('v7-ch1-battle-p',JSON.stringify({aff:G.aff}));}catch(e){}
   BGM.play('battle1');
@@ -13559,11 +13559,11 @@ async function battleScene2(st,sabHp,onWin){const a=G.aff;const rs=B2RESUME===st
   if(st===1&&res.res)await showResult(res.res);
   $('fade').classList.add('on');await sleep(800);f.remove();$('app').classList.remove('inbattle');return res;}
 const PREP2={
-  noa:{...PREP.noa,hp:42,atk:9,def:6,sk:[['攻撃','','剣で、隣の敵1体を攻撃する。'],['盾の構え','TP3',`次の敵のターンまで、防御が${STANCEF(6)}上がる。`],['かばう','','隣にいる味方1人の盾になり、攻撃を代わりに受ける。'],['引きつける','','見えている4マス内の敵の狙いを、次のターンだけ自分に向ける。']]},
-  nasha:{...PREP.nasha,hp:20,atk:8,def:3,sk:[['光の矢','','2〜3マス先の敵1体を、光の矢で射る。'],['癒しの祈り','TP2',`2マス内の味方1人のHPを${HEALF(8)}回復する。`]]},
+  noa:{...PREP.noa,hp:42,atk:9,def:6,sk:[['攻撃','','隣の敵1体を、剣で攻撃する。'],['盾の構え','TP3',`自分の防御力を、次の敵のターンまで${STANCEF(6)}上げる。`],['かばう','','隣の味方1人の盾になり、攻撃を代わりに受ける。'],['引きつける','','4マス内の見えている敵すべての狙いを、次の敵のターンだけ自分に向ける。']]},
+  nasha:{...PREP.nasha,hp:20,atk:8,def:3,sk:[['光の矢','','2〜3マス先の敵1体を、光の矢で攻撃する。'],['癒しの祈り','TP2',`自分か、2マス内の味方1人のHPを${HEALF(8)}回復する。`]]},
   celes:{...PREP.celes,hp:33,atk:14,def:6},
   theo:{n:'テオドール',role:'バッファー',note:'薬で仲間を支え、空を飛ぶ敵は弓で射抜く',face:'sharp',hp:24,tp:10,atk:10,def:3,mov:3,rng:'2〜3',
-    sk:[['弓','','2〜3マス先の敵1体を、弓で射る。'],['薬草','TP3','自分か、隣の味方1人のHPを{HERB}回復する。'],['紅蓮薬','TP4','隣の味方1人の攻撃力を、3ターンのあいだ1.4倍にする（使ったターンを含む）。']]}};
+    sk:[['弓','','2〜3マス先の敵1体を、弓で攻撃する。'],['薬草','TP3','自分か、隣の味方1人のHPを{HERB}回復する。'],['紅蓮薬','TP4','隣の味方1人の攻撃力を、3ターンのあいだ1.4倍にする（使ったターンを含む）。']]}};
 let PCH=1;const PD=()=>PCH===2?PREP2:PREP;
 const restN=()=>PCH===2?((G.aff._rest||G.aff._rest2)?1:0)+(G.aff._rest3?1:0):(G.aff._rest?1:0);
 const AFFB={nasha:{tp:2},celes:{hp:3,atk:1},theo:{atk:2}},AFF_MIN={1:3,2:4};
