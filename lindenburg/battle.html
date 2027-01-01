@@ -280,11 +280,15 @@ body.st1 .bossOnly{display:none}
     <div class="ln"><svg width="46" height="10"><path d="M2 5H44" stroke="#ff6b5e" stroke-width="3.5"/></svg><span><b>赤い線</b>　次の敵のターンに届く攻撃。数字は受けるダメージ。</span></div>
     <div class="ln"><svg width="46" height="10"><path d="M2 5H44" stroke="#ff8a80" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/></svg><span><b>薄い点線</b>　狙われているが、届かない攻撃。</span></div>
     <p>数字のとおりに攻撃が来る。線の届かない場所へ動かすか、受けても倒れないようにしよう。</p>
+    <h3>「かばう」の線</h3>
+    <div class="ln"><svg width="46" height="22" viewBox="0 0 46 22" style="margin-top:1px"><path d="M2 11H29" stroke="#ffd633" stroke-width="3.5"/><path d="M37 2 l7 3 v5 c0 5 -4 7 -7 9 c-3 -2 -7 -4 -7 -9 v-5z" fill="#ffd633" stroke="#4a3a10" stroke-width="1.2"/></svg><span style="word-break:keep-all"><b>明るい線</b>　敵の攻撃を、<wbr>ノアが<wbr>代わりに受ける。</span></div>
+    <div class="ln"><svg width="46" height="22" viewBox="0 0 46 22" style="margin-top:1px"><path d="M2 11H29" stroke="#ffe9a8" stroke-width="1.5" opacity=".6"/><path d="M37 2 l7 3 v5 c0 5 -4 7 -7 9 c-3 -2 -7 -4 -7 -9 v-5z" fill="none" stroke="#ffe08a" stroke-width="1.6"/></svg><span style="word-break:keep-all"><b>薄い線</b>　かばえる状態だが、<wbr>今は<wbr>代わりに受ける<wbr>攻撃がない。</span></div>
+    <div class="ln"><svg width="46" height="22" viewBox="0 0 46 22" style="margin-top:1px"><path d="M2 11H44" stroke="#d9b64a" stroke-width="2.2" stroke-dasharray="6 5"/></svg><span style="word-break:keep-all"><b>点線</b>　離れているので、<wbr>かばえない。</span></div>
     <h3>マスの色</h3>
     <div class="rw"><i style="background:#7fd7ff"></i><b>水色</b><span>移動できる</span></div><div class="rw"><i style="background:#ff6b5e"></i><b>赤</b><span>攻撃が届く（1体を選ぶ）</span></div><div class="rw"><i style="background:#ffa04a"></i><b>橙</b><span>まとめて攻撃する範囲</span></div><div class="rw"><i style="background:#5fe08a"></i><b>緑</b><span>回復が届く</span></div><div class="rw"><i style="background:#ffd23c"></i><b>黄</b><span>かばうなどの支援が届く</span></div>
     <h3>敵の範囲を見る</h3>
     <p>敵をタップすると、動いて攻撃できる範囲が出る。もう一度タップすると、今いる場所から届く範囲に変わる。</p><h3>敵の動き</h3><p>敵には、それぞれ動き方の癖がある。<br>戦いながら見抜こう。</p></div>
-<div class="rpg"><div class="mem"><div class="mh"><b>ノア</b><small>隊長・タンク</small></div><p>仲間の盾になる。</p><div class="sk"><b>かばう</b><em>―</em><span style='word-break:keep-all'>隣の味方1人の<wbr>身代わりになる</span></div><div class="sk"><b>引きつける</b><em>―</em><span>4マス内の敵の狙いを、<br>次の番だけ自分に向ける</span></div><div class="sk"><b>盾の構え</b><em>TP3</em><span style='word-break:keep-all'>次の敵の<wbr>ターンまで<wbr>防御力を上げる</span></div></div><div class="mem"><div class="mh"><b>セレス</b><small>近距離アタッカー</small></div><p>攻撃力が高い。隣の敵と戦う。</p><div class="sk"><b>薙ぎ払い</b><em>TP5</em><span style='word-break:keep-all'>前の3マスの<wbr>敵すべてを、<wbr>攻撃力の1.3倍で<wbr>攻撃する</span></div></div><div class="mem"><div class="mh"><b>ナーシャ</b><small>ヒーラー</small></div><p>打たれ弱いので、敵から離して動かそう。</p><div class="sk"><b>光の矢</b><em>―</em><span>2〜3マス先の敵を攻撃<br>（隣は撃てない）</span></div><div class="sk"><b>癒しの祈り</b><em>TP2</em><span style='word-break:keep-all'>自分か、<wbr>2マス内の<wbr>味方1人の<wbr>HPを回復する</span></div></div></div>
+<div class="rpg"><div class="mem"><div class="mh"><b>ノア</b><small>隊長・タンク</small></div><p>仲間への攻撃を代わりに受ける。</p><div class="sk"><b>かばう</b><em>―</em><span style='word-break:keep-all'>隣の味方1人への<wbr>単体攻撃を、<wbr>次の敵ターン<wbr>終了まで<wbr>何度でも<wbr>代わりに受ける。<wbr>範囲攻撃は<wbr>かばえない。</span><small style='grid-column:1/-1;word-break:keep-all;color:#b9b4a8;font-size:12.5px'>ダメージは<wbr>ノアの防御力で<wbr>計算されます。<wbr>攻撃を受ける時点で<wbr>隣にいる<wbr>必要があります。</small></div><div class="sk"><b>引きつける</b><em>―</em><span>4マス内の敵の狙いを、<br>次の番だけ自分に向ける</span></div><div class="sk"><b>盾の構え</b><em>TP3</em><span style='word-break:keep-all'>次の敵の<wbr>ターンまで<wbr>防御力を上げる</span></div></div><div class="mem"><div class="mh"><b>セレス</b><small>近距離アタッカー</small></div><p>攻撃力が高い。隣の敵と戦う。</p><div class="sk"><b>薙ぎ払い</b><em>TP5</em><span style='word-break:keep-all'>前の3マスの<wbr>敵すべてを、<wbr>攻撃力の1.3倍で<wbr>攻撃する</span></div></div><div class="mem"><div class="mh"><b>ナーシャ</b><small>ヒーラー</small></div><p>打たれ弱いので、敵から離して動かそう。</p><div class="sk"><b>光の矢</b><em>―</em><span>2〜3マス先の敵を攻撃<br>（隣は撃てない）</span></div><div class="sk"><b>癒しの祈り</b><em>TP2</em><span style='word-break:keep-all'>自分か、<wbr>2マス内の<wbr>味方1人の<wbr>HPを回復する</span></div></div></div>
 </div>
   </div></div>
 </div>
@@ -1192,7 +1196,7 @@ async function toStage2(){
 }
 function lose(leader){
   S.phase='over';render();$('overRule').classList.remove('hidden');{const b=$('againBtn');b.textContent='もう一度';b.onclick=()=>newGame();}
-  $('overTitle').textContent='撤退';$('overText').textContent=leader?'隊長のノアが倒れてしまった。ノアに向かう赤い線を、かばう・引きつける・位置で減らそう。':'全員が倒れてしまった。赤い線の先と、予測HPを見直してみよう。';$('over').classList.remove('hidden');
+  $('overTitle').textContent='撤退';$('overText').textContent=leader?'隊長のノアが倒れてしまった。':'全員が倒れてしまった。';$('over').classList.remove('hidden');
 }
 
 function render(){document.body.classList.toggle('st1',STAGE===1);if(S.mode!=='move')hideVoice();
@@ -1295,7 +1299,10 @@ function render(){document.body.classList.toggle('st1',STAGE===1);if(S.mode!=='m
     g.push(...rows[y]);
   }
   for(const o of s.units.filter(v=>v.side==='A'&&v.hp>0&&v.guardId)){{const t=unit(s,o.guardId);if(t&&t.hp>0){const ox=o.x*T+T/2,oy=o.y*T+T/2,tx=t.x*T+T/2,ty=t.y*T+T/2,on=man(o,t)<=guardR(o);
-    LN.push(`<line class="gdln" x1="${ox}" y1="${oy}" x2="${tx}" y2="${ty}" stroke="${on?'#ffd76a':'#3d3520'}" stroke-width="2" stroke-dasharray="3 3" opacity="${on?.8:.6}"/><path d="M${tx+10} ${t.y*T+4} l7 3 v5 c0 5 -4 7 -7 9 c-3 -2 -7 -4 -7 -9 v-5z" fill="${on?'#ffd76a':'#6b6350'}" stroke="${on?'#4a3a10':'#2a2415'}" stroke-width="1" opacity="${on?1:.75}"/>`);}}}
+    const act=on&&!!s.preview&&s.preview.ev.some(v=>v.guard&&v.tid===t.id&&v.vid===o.id),ln=`x1="${ox}" y1="${oy}" x2="${tx}" y2="${ty}"`,sd=`d="M${tx+10} ${t.y*T+4} l7 3 v5 c0 5 -4 7 -7 9 c-3 -2 -7 -4 -7 -9 v-5z"`;
+    LN.push(act?`<g class="gdln" data-g="2"><line ${ln} stroke="#2a1d00" stroke-width="6" opacity=".55"/><line ${ln} stroke="#ffd633" stroke-width="3.5"/><path ${sd} fill="#ffd633" stroke="#4a3a10" stroke-width="1.2"/></g>`
+      :on?`<g class="gdln" data-g="1"><line ${ln} stroke="#ffe9a8" stroke-width="1.6" opacity=".8"/><path ${sd} fill="#1c1a14" fill-opacity=".55" stroke="#ffe08a" stroke-width="1.6"/></g>`
+      :`<g class="gdln" data-g="0"><line ${ln} stroke="#1a1408" stroke-width="5" stroke-dasharray="6 5" opacity=".6"/><line ${ln} stroke="#d9b64a" stroke-width="2.2" stroke-dasharray="6 5"/></g>`);}}}
   if(s.phase==='player'&&u&&s.mode==='target'&&!s.busy)for(const t of targetsFor(u,'attack'))LN.push(arc(u,t,'ally'));
   g.push(...LN);peekDraw(s,g);
   if(s.phase==='player'&&s.preview&&!s.busy){
@@ -1340,6 +1347,10 @@ function line(a,b,col,dash,mk){
   return `<line x1="${x1+dx/L*s1}" y1="${y1+dy/L*s1}" x2="${x2-dx/L*s2}" y2="${y2-dy/L*s2}" stroke="${col}" stroke-width="${dash?2:3.5}" ${dash?'stroke-dasharray="5 5"':''} marker-end="url(#${mk})" opacity="${dash?.8:.95}"/>`;
 }
 
+const ATK_AREA=new Set(['衝撃波']);
+const atkTag=n=>n+(ATK_AREA.has(n)?'【範囲】':'【単体】');
+function atkLine(v){const L=t=>`<span style="color:#ffb040">${t}</span><br>`,ev=S.preview&&S.preview.ev.find(e=>e.eid===v.id&&!e.tele);
+  if(v.id==='b1'&&S.tele)return L('次の攻撃：'+atkTag('衝撃波'));if(ev&&ev.idle)return '';return L(atkTag(v.rmin>1?'遠距離攻撃':'通常攻撃'));}
 function unitInfo(v){
   if(v.side==='A'){
     const p=S.preview?S.preview.hp[v.id]:v.hp;
@@ -1349,10 +1360,10 @@ function unitInfo(v){
   const ev=S.preview&&S.preview.ev.find(e=>e.eid===v.id);const t=ev&&unit(S,ev.tid);
   let aim='';
   if(ev&&ev.idle)aim='<span class="dim">じっと様子をうかがっている……</span>';
-  if(ev&&t)aim=(v.taunted?'<span style="color:#ff4a3a">引きつけられている</span><br>':'')+(ev.alt?'<span class="dim">本来の狙いに届かないため、近くの相手を攻撃</span><br>':'')+(ev.vid?`狙い：${t.name} → <span style="color:#ff6b5e">届く（${unit(S,ev.vid).name}に${ev.d}ダメージ${ev.guard?'・かばう':''}）</span>`:`狙い：${t.name} → <span class="dim">届かない</span>`);
+  if(ev&&t)aim=(v.taunted?'<span style="color:#ff4a3a">引きつけられている</span><br>':'')+(ev.alt?'<span class="dim">本来の狙いに届かないため、別の相手を攻撃</span><br>':'')+(ev.vid?`狙い：${t.name} → <span style="color:#ff6b5e">届く（${unit(S,ev.vid).name}に${ev.d}ダメージ${ev.guard?'・かばう':''}）</span>`:`狙い：${t.name} → <span class="dim">届かない</span>`);
   if(v.aoe)aim='<span style="color:#ffb040">✸範囲攻撃：狙った相手と上下左右も巻き込む</span><br>'+aim;
   if(v.btpMax)aim=(S.tele?`<span style="color:#ff7a3a">次の敵のターンに大技「${TELE_NAME[S.tele.kind]}」！ ${S.tele.kind==='all'?'回避できない。HPを高く保って耐えろ':'赤く光るマスから逃げろ'}</span><br>`:`<span style="color:#ffb040">TP ${v.btp}/${v.btpMax}　30で大技。行動で+1、待機で+3。HP半分でTP+${BOSS_HALF_TP}</span><br>`)+aim;
-  return `<b>${v.name}</b><br>HP ${v.hp}/${v.max}　<span class="dim">攻 ${v.atk}　防 ${v.def}　移動 ${v.mov}</span><br>${aim}`;
+  return `<b>${v.name}</b><br>HP ${v.hp}/${v.max}　<span class="dim">攻 ${v.atk}　防 ${v.def}　移動 ${v.mov}</span><br>${atkLine(v)}${aim}`;
 }
 function hsHint(h){const f=()=>h.classList.toggle('more',h.scrollLeft+h.clientWidth<h.scrollWidth-4);requestAnimationFrame(f);h.addEventListener('scroll',f,{passive:true});}
 function renderStepbar(){const sb=$('stepbar');if(!sb)return;if(fitTop!==$('boardWrap').offsetTop)fitBoard();
@@ -1392,7 +1403,7 @@ function renderPanel(){
       if(u.id==='celestia'){const best=Math.max(...DIRS.map(([dx,dy])=>sweepHits(u,dx,dy).length));
         row('atk','薙ぎ払い',`前の3マスの敵すべてを攻撃力の1.3倍で攻撃する・TP${COST.sweep}`,best?`最大${best}体`:'なし',()=>{let bd=DV[u.dir||3],bn=-1;for(const d of [DV[u.dir||3],...DIRS]){const n=sweepHits(u,d[0],d[1]).length;if(n>bn){bn=n;bd=d;}}S.sweepDir=bd;u.dir=dirOf(bd[0],bd[1]);S.mode='sweep';render();},!best||u.tp<COST.sweep);}
       if(u.canGuard){const tg=targetsFor(u,'guard'),tt=tauntTargets(u);
-        row('guard','かばう','隣の味方1人の盾になる',tg.length?`${tg.length}人`:'なし',()=>{S.mode='skill';S.skill='guard';render();},!tg.length);
+        row('guard','かばう','隣の味方1人への単体攻撃を代わりに受ける',tg.length?`${tg.length}人`:'なし',()=>{S.mode='skill';S.skill='guard';render();},!tg.length);
         row('taunt','引きつける',`見える${TAUNT_RANGE}マス内の敵`,`${tt.length}体`,()=>{S.mode='confirm';S.confirm='taunt';render();});}
       if(u.id==='lidia'){
         const tb=targetsFor(u,'buff'),tl=targetsFor(u,'link');
@@ -1413,7 +1424,7 @@ function renderPanel(){
         small([['キャンセル',()=>{S.mode='act';S.skill=null;render();}]]);}
     }else if(S.mode==='target'||S.mode==='skill'){
       const sk={buff:'加護をかける仲間',link:'もう一度動かす仲間',heal:'癒す味方',guard:'かばう味方'}[S.skill];
-      tip(`${S.mode==='target'?'攻撃する敵':sk}をタップ。${S.mode==='target'?'敵の上の数字は、与えるダメージ。':S.skill==='heal'||S.skill==='herb'?'味方の上の数字は、回復するHP。':''}`);
+      tip(`${S.mode==='target'?'攻撃する敵':sk}をタップ。${S.mode==='target'?'敵の上の数字は、与えるダメージ。':S.skill==='heal'||S.skill==='herb'?'味方の上の数字は、回復するHP。':S.skill==='guard'?'範囲攻撃はかばえません。':''}`);
       small([['キャンセル',()=>{S.mode='act';S.skill=null;render();}]]);
     }
   }
@@ -1428,14 +1439,11 @@ function hint(){
   if(S.phase==='over')return '戦闘終了';
   const p=S.preview;
   const dead=allies(S).filter(a=>p.hp[a.id]===0);
-  if(S.tele&&S.tele.kind==='all'){const dd=allies(S).filter(a=>p.hp[a.id]===0);return dd.length?`⚠ <b>回避できない全体攻撃が来る！</b> ${dd.map(a=>a.name).join('・')}が耐えられない。ナーシャの癒しやノアの盾の構えで備えよう。`:'⚠ <b>回避できない全体攻撃が来る！</b> 全員が受ける。HPの低い仲間を回復して備えよう。';}
-  if(S.tele&&S.tele.bid==='b1'){const b=unit(S,'b1'),t=b&&b.hp>0&&S.units.find(u=>u.id===b.intent&&u.hp>0);if(t)return `⚠ <b>親玉が${t.name}を狙っている！</b> 仲間を巻き込まないように離れ、攻撃に備えよう。`;}
-  if(S.tele){const inside=allies(S).filter(a=>S.tele.tiles.some(([x,y])=>x===a.x&&y===a.y));if(inside.length)return `⚠ <b>${S.tele.bid==='b1'?'親玉':'魔獣'}の大技が来る！</b> 赤く光るマスにいる${inside.map(a=>a.name).join('・')}を外へ逃がそう。`;}
-  if(p.hp[LEADER]===0)return '⚠ <b>隊長のノアが倒れる予測！</b> ノアが倒れると敗北。ノアを赤い線の届かない場所へ下げよう。';
-  if(dead.length)return `⚠ <b>${dead.map(a=>a.name).join('・')}</b>が倒される予測！ ノアに「かばう」を頼むか、赤い線が薄い点線に変わる場所へ下がらせよう。`;
-  const lid=unit(S,'lidia');
-  if(lid&&lid.hp>0&&!lid.acted&&allies(S).some(a=>(a.id==='kain'||a.id==='celestia')&&!a.acted&&!a.buff))
-    return '攻撃の前に、テオドールをアタッカー（ペトラ・セレス）の隣へ動かして「加護」を。次の攻撃が+6される。';
+  if(S.tele&&S.tele.kind==='all')return '⚠ <b>回避できない全体攻撃が来る！</b>';
+  if(S.tele&&S.tele.bid==='b1'){const b=unit(S,'b1'),t=b&&b.hp>0&&S.units.find(u=>u.id===b.intent&&u.hp>0);if(t)return `⚠ <b>親玉が${t.name}を狙っている！</b>`;}
+  if(S.tele){const inside=allies(S).filter(a=>S.tele.tiles.some(([x,y])=>x===a.x&&y===a.y));if(inside.length)return `⚠ <b>${S.tele.bid==='b1'?'親玉':'魔獣'}の大技が来る！</b>`;}
+  if(p.hp[LEADER]===0)return '⚠ <b>隊長のノアが倒れる予測！</b> ノアが倒れると敗北。';
+  if(dead.length)return `⚠ <b>${dead.map(a=>a.name).join('・')}</b>が倒される予測！`;
   if(allies(S).every(a=>a.acted))return '全員行動した。「ターン終了」で敵が動く。';
   if(unit(S,'nasha').hp<=0)return '回復役が倒れた。これ以上は回復できない。';
   return '赤い線は次の敵ターンに届く攻撃。数字は実際に受けるダメージ。★のノアが倒れると敗北。';
