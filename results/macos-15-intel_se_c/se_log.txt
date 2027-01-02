@@ -1,0 +1,24 @@
+機種 iPhone SE (3rd generation) / iOS 26.2 (23C54)
+[    0s se] == 起動
+[   38s se] 環境 {"ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.2 Mobile/15E148 Safari/604.1", "inner": [375, 549], "dpr": 2}
+[   38s se] -- 起動 OK
+[   38s se] == 第三章の最後の場面〜章の終わり
+[   68s se] 場面 c3q リンデンブルク郊外　草原
+[  133s se] 場面 c3q リンデンブルク郊外　自警団宿舎　正面広間
+[  181s se] 場面 c3q リンデンブルク郊外　自警団宿舎　工房
+[  236s se] 予告の間 15秒
+[  261s se] 予告の間 39秒
+[  286s se] 予告の間 64秒
+[  308s se] 予告の間 86秒
+[  328s se] 予告の間 107秒
+[  364s se] -- 第三章の最後の場面〜章の終わり OK 台詞44、表示の乱れ0
+[  364s se] まとめ {
+ "結果": {
+  "起動": "OK",
+  "第三章の最後の場面〜章の終わり": "OK 台詞44、表示の乱れ0"
+ },
+ "エラー": [],
+ "配置": {}
+}
+落ちた記録 ExcUserFault_MobileSafari-2027-01-02-051234.ips {"is_simulated":1,"app_name":"MobileSafari","timestamp":"2027-01-02 05:12:34.00 +0000","app_version":"26.2","slice_uuid":"cebbdbfa-f927-36b9-82f8-1fa9bfb836aa","build_version":"8623.1.14.10.9","platform":7,"bundleID":"com.apple.mobilesafari","share_with_app_devs":0,"is_first_party":0,"bug_type":"309","os_version":"macOS 15.8.3 (24H241)","roots_installed":0,"name":"MobileSafari","incident_id":"3DC4
+  理由 "exception" : {"codes":"0x600000000000001f, 0x0000000000000000","reason":0,"message":"namespc 31 reason_code 0x0000000000000000","subtype":"GUARD_TYPE_USER","type":"EXC_GUARD","rawCodes":[6917529027641081887,0],"namespc":31} "termination" : {"namespace":"WEBKIT","flags":518,"code":0} 時刻 "captureTime" : "2027-01-02 05:04:19.5756 +0000" "procLaunch" : "2027-01-02 05:04:11.0705 +0000"
