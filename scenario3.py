@@ -9,7 +9,41 @@ const sv=(()=>{try{return JSON.parse(localStorage.getItem('v7-ch1-save')).a||{}}
  ch:cb&&!cb.classList.contains('ready')&&vis(cb)?[...cb.querySelectorAll('.copt')].map(x=>x.textContent):null,map:on('#map')&&!on('#fade')&&!on('#banner'),tod:q('#tod').textContent,
  fade:on('#fade'),adv:on('#adv'),t:vis(q('#msg'))?q('#msg .txt').textContent:'',typing:q('#msg .nx').style.visibility==='hidden'}"""
 LABEL={'nasha':['癒しの祈り'],'celestia':['薙ぎ払い'],'ada':['高圧縮カノン砲'],'theo':[],'noa':[]}
+PROBE="""const L=[];const docs=[document];const f=document.getElementById('battle');try{if(f)docs.push(f.contentDocument)}catch(e){}
+const col=()=>docs.map(d=>{const o=[],w=d.createTreeWalker(d.body,4);let n;while(n=w.nextNode()){const x=n.data.trim();if(!x||/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))continue;const r=d.createRange();r.selectNodeContents(n);const c=r.getClientRects();if(c.length)o.push([x.slice(0,14),Math.round(c[0].height*10)/10,c.length]);}return o;});
+const a=col();const st=docs.map(d=>{const s=d.createElement('style');s.textContent='html,body{-webkit-text-size-adjust:100%!important}';d.head.appendChild(s);return s});const b=col();st.forEach(s=>s.remove());
+const big=[];a.forEach((A,i)=>{A.forEach((v,j)=>{const w=b[i][j];if(w&&w[0]===v[0]&&Math.abs(w[1]-v[1])>.3)big.push([i?'戦闘':'本編',v[0],v[1],w[1]])})});
+const R=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom].map(x=>Math.round(x*10)/10)};const app=R(document.querySelector('#app'));
+const out=[];docs.forEach((d,i)=>{const W=d.defaultView.innerWidth,H=d.defaultView.innerHeight;d.querySelectorAll('button').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||getComputedStyle(e).visibility!=='visible')return;const x=r.left+r.width/2,y=r.top+r.height/2;if(d.elementFromPoint(x,y)&&!(r.bottom<0||r.top>H)&&(r.left<-1||r.right>W+1||r.top<-1||r.bottom>H+1)&&!e.closest('.hs'))out.push([i?'戦闘':'本編',e.textContent.trim().slice(0,12),R(e)])})});
+return {n:a.map(x=>x.length),big:big.slice(0,8),bign:big.length,app,frame:f?R(f):null,view:[innerWidth,innerHeight],scroll:[scrollX,scrollY],out:out.slice(0,6)}"""
 class T(T0):
+  probing=0;quick=0
+  def shot(s,n,*a,**k):
+    r=super().shot(n,*a,**k)
+    if s.probing:
+      try:
+        z=s.js(PROBE);s.pn=getattr(s,'pn',0)+1;bad=[]
+        if z['bign']:bad.append('文字が拡大 %s'%z['big'])
+        if z['out']:bad.append('ボタンが画面外 %s'%z['out'])
+        if abs(z['app'][1])>.6 or abs(z['app'][3]-z['view'][1])>1.1 or z['scroll']!=[0,0]:bad.append('画面がずれている %s %s %s'%(z['app'],z['view'],z['scroll']))
+        # わざとずらして戻るか
+        s.js("window.__mx=0;if(!window.__sl){window.__sl=1;addEventListener('scroll',()=>{window.__mx=Math.max(window.__mx,scrollY)},{capture:true})}const h=document.documentElement;h.style.overflow='visible';h.style.height='calc(100% + 59px)';const d=document.createElement('div');d.id='__sp';d.style.cssText='height:200vh;width:1px';h.appendChild(d);scrollTo(0,59);window.__mx=Math.max(window.__mx,scrollY)")
+        time.sleep(.7);m=s.js("const r=[window.__mx,scrollY];document.querySelector('#__sp').remove();const h=document.documentElement;h.style.overflow='';h.style.height='';return r")
+        if m[1]:bad.append('ずれが戻らない %s'%m)
+        s.log('測定',n,'文字%s 位置%s 枠%s ずらし%s'%(z['n'],z['app'],z['frame'],m),'★'+' / '.join(bad) if bad else 'OK')
+        s.pbad=getattr(s,'pbad',[])+[(n,bad)]*bool(bad)
+      except Stop:raise
+      except Exception as e:s.log('測定できない',n,repr(e)[:200])
+    return r
+  def measure(s):
+    s.probing=1;s.quick=1;A={'nasha':9,'celes':9,'theo':4,'ada':3,'_trN':1}
+    for sc,stop in (('c3a','c3b'),('c3c','c3d'),('c3k','c3l')):
+      s.load3(sc,A);s.been=set();n=[0]
+      def f(z):
+        n[0]+=z['map']==True;return z['sc']==stop or n[0]>1
+      s.go3(f,420)
+    s.load3('c3m',A);s.fight('魔獣戦',700);s.go3(lambda z:z['sc']=='c3p' and z['bat'],700);s.fight('ラウム戦',700);s.finish()
+    return '測定%d回、問題%d %s'%(s.pn,len(getattr(s,'pbad',[])),getattr(s,'pbad',[]))
   def load3(s,scene,aff):
     s.d.goto(URL);s.boot()
     s.js("localStorage.clear();const a={a:{ver:'ch2-36',scene:arguments[0],step:0,log:[],aff0:arguments[1],when:Date.now(),label:'確認用',line:''}};localStorage.setItem('v7-ch1-save',JSON.stringify(a));",scene,aff)
@@ -72,6 +106,7 @@ class T(T0):
     if b and b.get('over') and s.js(BW+"return !/敗北/.test(w.document.getElementById('over').innerText)"):b['over']=False
     if b and b.get('over'):s.lost=getattr(s,'lost',0)+1;s.log('敗北の画面',s.js(BW+"return w.document.getElementById('over').innerText.replace(/\\s+/g,' ')"))
     if b is None and not s.js("return !!document.querySelector('#bres')") and s.js("return !!document.querySelector('#battle')"):return {'bad':'読み込み中'}
+    if s.quick and b and 'bad' not in b and b['phase']=='player' and not b['dlg']:s.js(BW+"w.eval('S.units.filter(u=>u.side===\"E\"&&u.hp>1).forEach(u=>u.hp=1)')")
     if b and 'bad' not in b and getattr(s,'lost',0)>=s.easy and b['phase']=='player':s.js(BW+"w.eval('S.units.filter(u=>u.side===\"A\").forEach(u=>u.hp=u.max);S.units.filter(u=>u.feather&&u.hp>20).forEach(u=>u.hp=20)')")
     return b
   def btap(s,sel,txt=None,pause=.5):
@@ -112,6 +147,7 @@ class T(T0):
   def run3(s,mode):
     s.step('起動',lambda:(s.d.goto(URL),s.boot(),s.log('環境',json.dumps(s.js("return {ua:navigator.userAgent,inner:[innerWidth,innerHeight],dpr:devicePixelRatio}"),ensure_ascii=False)),None)[-1])
     if mode=='c':s.step('第三章の最後の場面〜章の終わり',lambda:(s.load3('c3q',{'nasha':9,'celes':9,'theo':4,'ada':3,'_trN':1}),s.finish())[1])
+    elif mode=='d':s.step('iPhone対策の測定',s.measure)
     elif mode=='a':s.step('第三章の会話（会議〜夜）',s.story)
     else:
       A={'nasha':9,'celes':9,'theo':4,'ada':3,'_trN':1}

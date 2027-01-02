@@ -13,8 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-15-intel, dev: normal, ios: '26', m: c}
-          - {os: macos-15-intel, dev: se, ios: '26', m: c}
+          - {os: macos-15-intel, dev: normal, ios: '26', m: d}
+          - {os: macos-15-intel, dev: se, ios: '26', m: d}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 110
     steps:
