@@ -41,6 +41,9 @@ class T(T0):
       if stop(st):s.mon();return st
       key=json.dumps([st['sc'],st['st'],st['t'],st['ch'],st['map'],st['bat']],ensure_ascii=False)
       if key!=last:last=key;same=time.time()
+      elif time.time()-same>15 and st['t'].startswith('顔じゅうを煤で'):
+        s.pv=getattr(s,'pv',0)+1;s.log('予告の間 %d秒'%(time.time()-same));s.shot('予告%d'%s.pv,False);time.sleep(9)
+        if time.time()-same>300:raise Stop('予告のあと進まない')
       elif time.time()-same>75:s.shot('止まった',False);raise Stop('75秒進まない '+key[:300])
       k=(st['sc'],st['loc'])
       if k!=lc and st['adv'] and not st['fade'] and st['t'] and not st['typing']:
@@ -108,7 +111,8 @@ class T(T0):
     st=s.go3(lambda z:z['end'],900);time.sleep(7);s.shot('章の終わり',False);s.tap('#nextready',pause=3);s.shot('タイトルへ戻った');return '台詞%d、表示の乱れ%d'%(s.nl,len(s.badl))
   def run3(s,mode):
     s.step('起動',lambda:(s.d.goto(URL),s.boot(),s.log('環境',json.dumps(s.js("return {ua:navigator.userAgent,inner:[innerWidth,innerHeight],dpr:devicePixelRatio}"),ensure_ascii=False)),None)[-1])
-    if mode=='a':s.step('第三章の会話（会議〜夜）',s.story)
+    if mode=='c':s.step('第三章の最後の場面〜章の終わり',lambda:(s.load3('c3q',{'nasha':9,'celes':9,'theo':4,'ada':3,'_trN':1}),s.finish())[1])
+    elif mode=='a':s.step('第三章の会話（会議〜夜）',s.story)
     else:
       A={'nasha':9,'celes':9,'theo':4,'ada':3,'_trN':1}
       s.step('魔獣戦',lambda:(s.load3('c3m',A),s.fight('魔獣戦',1800))[1])
