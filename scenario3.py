@@ -69,7 +69,7 @@ class T(T0):
     if b and b.get('over') and s.js(BW+"return !/敗北/.test(w.document.getElementById('over').innerText)"):b['over']=False
     if b and b.get('over'):s.lost=getattr(s,'lost',0)+1;s.log('敗北の画面',s.js(BW+"return w.document.getElementById('over').innerText.replace(/\\s+/g,' ')"))
     if b is None and not s.js("return !!document.querySelector('#bres')") and s.js("return !!document.querySelector('#battle')"):return {'bad':'読み込み中'}
-    if b and 'bad' not in b and getattr(s,'lost',0)>=s.easy and b['phase']=='player':s.js(BW+"w.eval('S.units.filter(u=>u.side===\"A\").forEach(u=>u.hp=u.max)')")
+    if b and 'bad' not in b and getattr(s,'lost',0)>=s.easy and b['phase']=='player':s.js(BW+"w.eval('S.units.filter(u=>u.side===\"A\").forEach(u=>u.hp=u.max);S.units.filter(u=>u.feather&&u.hp>20).forEach(u=>u.hp=20)')")
     return b
   def btap(s,sel,txt=None,pause=.5):
     if sel=='#actions button' and txt in('攻撃','光の矢') and not s.js(BW+"return w.eval('targetsFor(selU(),\"attack\").some(v=>v.side===\"E\"&&v.hp>0)')"):return False
