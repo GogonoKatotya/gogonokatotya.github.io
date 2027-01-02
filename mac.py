@@ -1,6 +1,6 @@
 # GitHub の Mac の中の仮想 iPhone（シミュレータ）を safaridriver で動かす
 import json,subprocess as sp,sys,time,os,base64,urllib.request,urllib.error
-import scenario
+import scenario,scenario3
 OUT='out';os.makedirs(OUT,exist_ok=True);LOG=[]
 def sh(*a,**k):
   try:r=sp.run(a,capture_output=True,text=True,timeout=k.get('t',300))
@@ -24,6 +24,10 @@ class D:
   def tap(s,x,y):
     # 押したあと DELETE で指を離す（まとめて送ると離す動きが届かず、長押しになる）
     rq('POST',s.s+'/actions',{'actions':[{'type':'pointer','id':'f1','parameters':{'pointerType':'touch'},'actions':[{'type':'pointerMove','duration':0,'x':round(x),'y':round(y),'origin':'viewport'},{'type':'pointerDown','button':0},{'type':'pointerUp','button':0}]}]})
+    rq('DELETE',s.s+'/actions')
+  def swipe(s,x0,y,x1):
+    P=lambda x,d:{'type':'pointerMove','duration':d,'x':round(x),'y':round(y),'origin':'viewport'}
+    rq('POST',s.s+'/actions',{'actions':[{'type':'pointer','id':'f1','parameters':{'pointerType':'touch'},'actions':[P(x0,0),{'type':'pointerDown','button':0}]+[P(x0+(x1-x0)*k/5,60) for k in range(1,6)]+[{'type':'pointerUp','button':0}]}]})
     rq('DELETE',s.s+'/actions')
   def shot(s,n):
     f='%s/%s.png'%(OUT,n)
@@ -61,6 +65,8 @@ try:
   D1.shot(which+'_00_タップの確認')
   if 'probe' in sys.argv:
     import probe;probe.run(D1,rq,ud,sh);code=0
+  elif os.environ.get('CH3'):
+    scenario3.T(D1,which,LOG).run3(os.environ['CH3']);code=0
   else:
     t=scenario.T(D1,which,LOG)
     if 'mask' in sys.argv or 'nomask' in sys.argv:

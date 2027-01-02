@@ -188,7 +188,7 @@ class T:
         elif k=='end':s.btap('#endBtn',pause=1) or s.btap('#earlyEnd')
         else:raise Stop('知らない案内 %s'%n)
         continue
-      if not resumed and turn>resume_at and not b['sel']:
+      if not resumed and turn>resume_at and not b['sel'] and not any(u['acted'] for u in al):
         resumed=True;before=(turn,[(u['id'],u['hp']) for u in b['units']])
         s.log('途中で開き直す');s.d.goto('https://gogonokatotya.github.io/');time.sleep(2);s.d.goto(URL);s.boot();s.start();s.shot('途中再開のボタン');s.tap('#brsm',pause=5)
         t=time.time()+40

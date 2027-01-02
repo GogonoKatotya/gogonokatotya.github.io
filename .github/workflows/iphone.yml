@@ -18,7 +18,7 @@ jobs:
           - {os: macos-15-intel, dev: se, ios: '26', m: a}
           - {os: macos-15-intel, dev: se, ios: '26', m: b}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 75
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v5
       - name: Xcode
@@ -26,7 +26,9 @@ jobs:
           sw_vers; ls -d /Applications/Xcode*.app; xcodebuild -version; xcrun simctl list runtimes
           sudo safaridriver --enable
       - name: Test
-        timeout-minutes: 65
+        timeout-minutes: 100
+        env:
+          CH3: ${{ matrix.m }}
         run: python3 -u mac.py ${{ matrix.dev }} 1500 ${{ matrix.ios }}
       - name: Save results
         if: always()
