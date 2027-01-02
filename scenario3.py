@@ -87,7 +87,10 @@ class T(T0):
       elif st['sup'] or st['let3']:time.sleep(1);s.shot('手紙など');s.soft('#supw,.letter3',1)
       elif st['tut']:s.soft('#tut .card',.5)
       elif st['ask']:s.soft('#ask button[data-v="1"]',1)
-      elif st['bres']:time.sleep(.7);s.soft('#bresok',.8)
+      elif st['bres']:
+        time.sleep(1.5)
+        if s.probing:s.shot('戦闘結果の画面')
+        s.soft('#bresok',.8)
       elif st['prep']:time.sleep(1);s.shot('出撃準備');s.soft('#pgo',1)
       elif st['ch']:
         cs+=1
@@ -148,6 +151,10 @@ class T(T0):
     s.step('起動',lambda:(s.d.goto(URL),s.boot(),s.log('環境',json.dumps(s.js("return {ua:navigator.userAgent,inner:[innerWidth,innerHeight],dpr:devicePixelRatio}"),ensure_ascii=False)),None)[-1])
     if mode=='c':s.step('第三章の最後の場面〜章の終わり',lambda:(s.load3('c3q',{'nasha':9,'celes':9,'theo':4,'ada':3,'_trN':1}),s.finish())[1])
     elif mode=='d':s.step('iPhone対策の測定',s.measure)
+    elif mode=='e':
+      def g():
+        s.probing=1;s.quick=1;s.load3('c3p',{'nasha':9,'celes':9,'theo':4,'ada':3,'_trN':1});s.fight('ラウム戦',700);s.finish();return '測定%d回、問題%d %s'%(s.pn,len(getattr(s,'pbad',[])),getattr(s,'pbad',[]))
+      s.step('結果画面の測定',g)
     elif mode=='a':s.step('第三章の会話（会議〜夜）',s.story)
     else:
       A={'nasha':9,'celes':9,'theo':4,'ada':3,'_trN':1}
